@@ -1,4 +1,4 @@
-import { ArrowUpRight, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { COMPANY } from '../data/lushData';
 
 const CURRENT_YEAR = new Date().getFullYear();
@@ -14,16 +14,7 @@ const FOOTER_LINKS = [
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-transparent pt-12 pb-8 text-[#F7F2EA]">
-      {/* Subtle concentric rings on right matching reference */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-24 -top-16 h-[420px] w-[420px] rounded-full border border-white/[0.04]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-8 top-0 h-[280px] w-[280px] rounded-full border border-white/[0.05]"
-      />
+    <footer className="lush-footer-waves relative overflow-hidden pt-12 pb-8 text-[#F7F2EA]">
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Top Editorial CTA Band */}
@@ -67,7 +58,7 @@ export function Footer() {
               <img
                 src="/images/lush-gold-logo.png"
                 alt={COMPANY.name}
-                className="h-20 w-auto object-contain mix-blend-screen sm:h-24"
+                className="h-12 w-auto object-contain mix-blend-screen sm:h-14"
               />
             </div>
 
@@ -85,7 +76,7 @@ export function Footer() {
                   href={COMPANY.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[#2C2620] bg-[#1A1714] px-4 py-2 text-xs font-medium text-[#F7F2EA] transition-colors hover:border-[#F2D06B] hover:text-[#F2D06B]"
+                  className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[#2C2620] bg-[#0B0907]/75 px-4 py-2 text-xs font-medium text-[#F7F2EA] backdrop-blur-xs transition-colors hover:border-[#F2D06B] hover:text-[#F2D06B]"
                 >
                   <span>Instagram</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -94,7 +85,7 @@ export function Footer() {
                   href={COMPANY.whatsappBaseUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[#2C2620] bg-[#1A1714] px-4 py-2 text-xs font-medium text-[#F7F2EA] transition-colors hover:border-[#F2D06B] hover:text-[#F2D06B]"
+                  className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[#2C2620] bg-[#0B0907]/75 px-4 py-2 text-xs font-medium text-[#F7F2EA] backdrop-blur-xs transition-colors hover:border-[#F2D06B] hover:text-[#F2D06B]"
                 >
                   <span>WhatsApp</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -146,25 +137,37 @@ export function Footer() {
             </ul>
           </div>
 
-          <div className="md:col-span-3">
-            <h3 className="font-['JetBrains_Mono'] text-xs font-semibold uppercase tracking-[0.18em] text-[#F2D06B]">
-              EXPLORE
-            </h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
-              {FOOTER_LINKS.map((item) => (
-                <li key={item.href}>
-                  <a
-                    href={item.href}
-                    className="inline-flex items-baseline gap-3 text-[#B9B0A4] transition-colors hover:text-[#F2D06B]"
-                  >
-                    <span className="font-['JetBrains_Mono'] text-[11px] text-[#6B6257]">
-                      {item.num}
-                    </span>
-                    <span>{item.label}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
+          <div className="md:col-span-3 md:border-l md:border-[#2C2620]/80 md:pl-8">
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <h3 className="font-['JetBrains_Mono'] text-xs font-semibold uppercase tracking-[0.18em] text-[#F2D06B]">
+                  EXPLORE
+                </h3>
+                <ul className="mt-4 space-y-2.5 text-sm">
+                  {FOOTER_LINKS.map((item) => (
+                    <li key={item.href}>
+                      <a
+                        href={item.href}
+                        className="inline-flex items-baseline gap-3 text-[#B9B0A4] transition-colors hover:text-[#F2D06B]"
+                      >
+                        <span className="font-['JetBrains_Mono'] text-[11px] text-[#6B6257]">
+                          {item.num}
+                        </span>
+                        <span>{item.label}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <a
+                href="#contact"
+                aria-label="Start a project"
+                className="mt-7 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#F2D06B]/40 bg-[#0B0907]/70 text-[#F2D06B] transition-colors hover:border-[#F2D06B] hover:bg-[#F2D06B] hover:text-[#151311]"
+              >
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </div>
 

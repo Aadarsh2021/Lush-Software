@@ -231,3 +231,17 @@
   background-position: center center;
   background-attachment: fixed;
 }
+
+.lush-footer-waves {
+  background-color: #080705;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(8, 7, 5, 0.35) 0%,
+      rgba(8, 7, 5, 0.18) 50%,
+      rgba(8, 7, 5, 0.45) 100%
+    ),
+    url('/images/lush-gold-waves-bg.jpg');
+  background-size: cover;
+  background-position: center center;
+}
