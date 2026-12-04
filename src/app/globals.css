@@ -124,7 +124,7 @@
 }
 
 .luxury-hero__image {
-  background-image: url('/images/lush-hero-editorial.png');
+  background-image: url('/images/lush-hero-waves-laptop.jpg');
   background-repeat: no-repeat;
   background-position: center center;
   background-size: cover;
@@ -133,11 +133,10 @@
 .luxury-hero__image-wash {
   background: linear-gradient(
     90deg,
-    #12100e 0%,
-    rgba(18, 16, 14, 0.94) 36%,
-    rgba(18, 16, 14, 0.65) 58%,
-    rgba(18, 16, 14, 0.18) 85%,
-    rgba(18, 16, 14, 0.08) 100%
+    rgba(5, 5, 5, 0.88) 0%,
+    rgba(5, 5, 5, 0.55) 38%,
+    rgba(5, 5, 5, 0.12) 62%,
+    rgba(5, 5, 5, 0.04) 100%
   );
 }
 

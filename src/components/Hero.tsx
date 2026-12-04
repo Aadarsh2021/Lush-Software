@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowDown, ArrowRight, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { COMPANY } from '../data/lushData';
 import { MagneticButton } from './MagneticButton';
 
@@ -53,12 +53,12 @@ export function Hero() {
     <section
       ref={heroRef}
       id="top"
-      className="luxury-section-seam relative flex min-h-[calc(100svh-4.25rem)] flex-col justify-between overflow-hidden bg-[#12100E] pt-6 pb-6 text-[#F7F2EA] sm:pt-10 sm:pb-8"
+      className="luxury-section-seam relative flex min-h-[calc(100svh-4.25rem)] flex-col justify-between overflow-hidden bg-[#050505] pt-6 pb-6 text-[#F7F2EA] sm:pt-10 sm:pb-8"
     >
       <div ref={mediaRef} aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="luxury-hero__image absolute inset-0 w-full opacity-90" />
+        <div className="luxury-hero__image absolute inset-0 w-full opacity-95" />
         <div className="luxury-hero__image-wash absolute inset-0" />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(21,19,17,.18)_0%,rgba(21,19,17,.52)_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,5,5,.15)_0%,rgba(5,5,5,.35)_100%)]" />
       </div>
 
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_72%_42%,rgba(215,185,141,.1),transparent_42%)]" />
@@ -80,7 +80,7 @@ export function Hero() {
               </span>
             </span>
             <span className="block overflow-hidden pb-1">
-              <span data-clip-line className="block text-[#F2D06B] sm:whitespace-nowrap">
+              <span data-clip-line className="shiny-gold-text block sm:whitespace-nowrap">
                 Built for Real Growth.
               </span>
             </span>
@@ -93,9 +93,9 @@ export function Hero() {
 
           <div data-enter className="mt-4 flex flex-wrap items-center gap-3 sm:mt-5">
             <MagneticButton>
-              <a href="#contact" data-cursor="ENQUIRE" className="group inline-flex min-h-11 items-center justify-center gap-2.5 rounded-full bg-[#F2D06B] px-5 py-2.5 text-sm font-semibold text-[#151311] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FFE48F] active:scale-[0.98] sm:px-6">
+              <a href="#contact" data-cursor="ENQUIRE" className="shiny-gold-bg group inline-flex min-h-11 items-center justify-center gap-2.5 rounded-full px-5 py-2.5 text-sm font-semibold text-[#151311] transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] sm:px-6">
                 <span>Start a Project</span>
-                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+                <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
               </a>
             </MagneticButton>
 
