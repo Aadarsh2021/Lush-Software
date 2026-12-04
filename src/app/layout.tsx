@@ -7,7 +7,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://lush-software-black.vercel.app'),
+  metadataBase: new URL('https://lushsoftwaredevelopment.com'),
   title: 'Lush Software Development | Web, E-commerce & Mobile App Agency in New Delhi',
   description:
     'Lush Software Development in Greater Kailash-1, New Delhi builds high-converting business websites (from ₹9,999), UPI-ready e-commerce stores, custom web platforms, and Android/iOS mobile apps.',
@@ -72,8 +72,8 @@ const LOCAL_BUSINESS_SCHEMA = {
   '@context': 'https://schema.org',
   '@type': ['LocalBusiness', 'ProfessionalService'],
   name: 'Lush Software Development',
-  url: 'https://lush-software-black.vercel.app',
-  image: 'https://lush-software-black.vercel.app/images/lush-hero-editorial.png',
+  url: 'https://lushsoftwaredevelopment.com',
+  image: 'https://lushsoftwaredevelopment.com/images/lush-hero-editorial.png',
   description:
     'Lush Software Development provides website development, e-commerce solutions, custom software, and mobile application development in New Delhi, India.',
   telephone: ['+91-79999-99477'],

@@ -5,7 +5,7 @@ export const dynamic = 'force-static';
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
-      url: 'https://lush-software-black.vercel.app/',
+      url: 'https://lushsoftwaredevelopment.com/',
       lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 1,
