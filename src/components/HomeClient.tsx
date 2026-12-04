@@ -8,15 +8,17 @@ import { FaqSection } from './FaqSection';
 import { Footer } from './Footer';
 import { Hero } from './Hero';
 import { Navbar } from './Navbar';
+import { PackageEnquiryModal } from './PackageEnquiryModal';
 import { PricingSection } from './PricingSection';
 import { ProblemsAndWhy } from './ProblemsAndWhy';
 import { ProcessSection } from './ProcessSection';
 import { TechStackSection } from './TechStackSection';
-import { BUDGET_OPTIONS, COMPANY, SERVICE_OPTIONS } from '../data/lushData';
+import { BUDGET_OPTIONS, COMPANY, type PricingPackage, SERVICE_OPTIONS } from '../data/lushData';
 
 export function HomeClient() {
   const [selectedService, setSelectedService] = useState<string>(SERVICE_OPTIONS[0]);
   const [selectedBudget, setSelectedBudget] = useState<string>(BUDGET_OPTIONS[0]);
+  const [activePackage, setActivePackage] = useState<PricingPackage | null>(null);
   const [showFloatingActions, setShowFloatingActions] = useState(false);
 
   useEffect(() => {
@@ -30,13 +32,10 @@ export function HomeClient() {
     setSelectedService(serviceOption);
   };
 
-  const handleSelectAndScroll = (serviceOption: string, budgetOption: string) => {
-    setSelectedService(serviceOption);
-    setSelectedBudget(budgetOption);
-    const contactEl = document.getElementById('contact');
-    if (contactEl) {
-      contactEl.scrollIntoView({ behavior: 'smooth' });
-    }
+  const handleSelectPackage = (pkg: PricingPackage) => {
+    setSelectedService(pkg.serviceOption);
+    setSelectedBudget(pkg.budgetOption);
+    setActivePackage(pkg);
   };
 
   return (
@@ -56,7 +55,7 @@ export function HomeClient() {
         <Hero />
         <ProblemsAndWhy />
         <TechStackSection />
-        <PricingSection onSelectPackage={handleSelectAndScroll} />
+        <PricingSection onSelectPackage={handleSelectPackage} />
         <ProcessSection />
         <FaqSection />
         <ContactSection
@@ -68,6 +67,14 @@ export function HomeClient() {
       </main>
 
       <Footer />
+
+      {activePackage && (
+        <PackageEnquiryModal
+          key={activePackage.id}
+          pkg={activePackage}
+          onClose={() => setActivePackage(null)}
+        />
+      )}
 
       {showFloatingActions && (
         <div className="fixed bottom-5 right-5 z-30 flex flex-col items-center gap-2.5">

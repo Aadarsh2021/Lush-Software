@@ -12,6 +12,7 @@ export interface PricingPackage {
   id: string;
   name: string;
   price: string;
+  amountInr?: number;
   delivery: string;
   description: string;
   features: string[];
@@ -126,6 +127,7 @@ export const PACKAGES: PricingPackage[] = [
     id: 'budget-website',
     name: 'Budget-Friendly Website',
     price: '₹9,999',
+    amountInr: 9999,
     delivery: 'Delivery in 48 hours',
     description:
       'A clean, mobile-friendly website to establish your online presence and capture leads.',
@@ -144,6 +146,7 @@ export const PACKAGES: PricingPackage[] = [
     id: 'ecommerce-website',
     name: 'E-commerce Website',
     price: '₹21,999',
+    amountInr: 21999,
     delivery: 'Delivery in 4–6 days',
     description:
       'A complete online storefront built for smooth shopping and higher conversions.',
@@ -179,6 +182,7 @@ export const PACKAGES: PricingPackage[] = [
     id: 'app-development',
     name: 'App Development',
     price: '₹69,999',
+    amountInr: 69999,
     delivery: 'Delivery in 2–4 weeks',
     description:
       'A custom Android, iOS, or web application engineered around your users and goals.',

@@ -1,12 +1,12 @@
 'use client';
 
 import { ArrowRight, Check } from 'lucide-react';
-import { PACKAGES, PRICING_DISCLAIMER } from '../data/lushData';
+import { PACKAGES, type PricingPackage, PRICING_DISCLAIMER } from '../data/lushData';
 import { Reveal } from './Reveal';
 import { SpotlightCard } from './SpotlightCard';
 
 interface PricingSectionProps {
-  onSelectPackage: (serviceOption: string, budgetOption: string) => void;
+  onSelectPackage: (pkg: PricingPackage) => void;
 }
 
 export function PricingSection({ onSelectPackage }: PricingSectionProps) {
@@ -82,7 +82,7 @@ export function PricingSection({ onSelectPackage }: PricingSectionProps) {
                     <div className="mt-5 pt-1">
                       <button
                         type="button"
-                        onClick={() => onSelectPackage(pkg.serviceOption, pkg.budgetOption)}
+                        onClick={() => onSelectPackage(pkg)}
                         className={`inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-all duration-150 active:scale-[0.98] ${
                           isFeatured
                             ? 'bg-[#D7B98D] text-[#151311] hover:-translate-y-0.5 hover:bg-[#E6CBA5]'
