@@ -79,10 +79,9 @@ export function HomeClient() {
             onServiceChange={handleServiceChange}
             onBudgetChange={setSelectedBudget}
           />
+          <Footer />
         </div>
       </main>
-
-      <Footer />
 
       {activePackage && (
         <PackageEnquiryModal

@@ -14,7 +14,7 @@ const FOOTER_LINKS = [
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-[#161310] pt-12 pb-8 text-[#F7F2EA]">
+    <footer className="relative overflow-hidden bg-transparent pt-12 pb-8 text-[#F7F2EA]">
       {/* Subtle concentric rings on right matching reference */}
       <div
         aria-hidden="true"
@@ -43,7 +43,7 @@ export function Footer() {
           <div className="lg:col-span-5 lg:flex lg:justify-end">
             <a
               href="#contact"
-              className="group flex w-full max-w-sm items-center justify-between rounded-full border border-[#2C2620] bg-[#1A1714] px-7 py-4 transition-colors duration-200 hover:border-[#F2D06B]"
+              className="group flex w-full max-w-sm items-center justify-between rounded-full border border-[#2C2620] bg-[#0B0907]/75 px-7 py-4 backdrop-blur-xs transition-colors duration-200 hover:border-[#F2D06B]"
             >
               <div>
                 <span className="block font-['JetBrains_Mono'] text-[10px] font-semibold uppercase tracking-[0.18em] text-[#B9B0A4]">
