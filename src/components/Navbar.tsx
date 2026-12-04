@@ -42,7 +42,7 @@ export function Navbar() {
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#2C2620] bg-[#151311]/92 text-[#F7F2EA] backdrop-blur-md">
+    <header className="lush-navbar-waves sticky top-0 z-40 border-b border-[#F2D06B]/25 text-[#F7F2EA] backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-2.5 sm:px-6 lg:px-8">
         <a
           href="#top"

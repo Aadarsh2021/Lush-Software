@@ -245,3 +245,17 @@
   background-size: cover;
   background-position: center center;
 }
+
+.lush-navbar-waves {
+  background-color: #080705;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(8, 7, 5, 0.28) 0%,
+      rgba(8, 7, 5, 0.2) 50%,
+      rgba(8, 7, 5, 0.35) 100%
+    ),
+    url('/images/lush-navbar-waves.jpg');
+  background-size: cover;
+  background-position: center center;
+}
