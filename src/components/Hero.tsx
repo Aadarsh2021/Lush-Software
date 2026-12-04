@@ -86,8 +86,9 @@ export function Hero() {
             </span>
           </h1>
 
-          <p data-enter className="mt-4 max-w-lg text-sm leading-relaxed text-[#D2C9BD] sm:text-base">
-            {COMPANY.name} builds fast business websites, UPI-ready e-commerce stores, custom platforms, and mobile apps with transparent pricing.
+          <p data-enter className="mt-4 max-w-xl text-sm leading-relaxed text-[#D2C9BD] sm:text-base">
+            Fast business websites, UPI-ready e-commerce stores, custom platforms, and mobile apps
+            with transparent pricing.
           </p>
 
           <div data-enter className="mt-5 flex flex-wrap items-center gap-3 sm:mt-6">
