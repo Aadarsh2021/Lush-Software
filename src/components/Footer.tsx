@@ -14,7 +14,7 @@ const FOOTER_LINKS = [
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-[#161310] pt-20 pb-10 text-[#F7F2EA]">
+    <footer className="relative overflow-hidden bg-[#161310] pt-12 pb-8 text-[#F7F2EA]">
       {/* Subtle concentric rings on right matching reference */}
       <div
         aria-hidden="true"
@@ -27,7 +27,7 @@ export function Footer() {
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Top Editorial CTA Band */}
-        <div className="grid items-end gap-8 pb-16 lg:grid-cols-12">
+        <div className="grid items-end gap-6 pb-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <p className="inline-flex items-center gap-2 font-['JetBrains_Mono'] text-[11px] font-semibold uppercase tracking-[0.18em] text-[#D7B98D]">
               <span className="h-1.5 w-1.5 bg-[#D7B98D]" aria-hidden="true" />
@@ -61,7 +61,7 @@ export function Footer() {
         </div>
 
         {/* Middle 3-Column Grid */}
-        <div className="grid gap-10 border-t border-[#2C2620] py-14 md:grid-cols-12">
+        <div className="grid gap-8 border-t border-[#2C2620] py-10 md:grid-cols-12">
           <div className="md:col-span-5">
             <div className="flex items-center gap-3">
               <svg

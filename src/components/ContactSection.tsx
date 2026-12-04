@@ -131,20 +131,20 @@ export function ContactSection({
   };
 
   return (
-    <section id="contact" className="luxury-section-seam bg-[#0F0E0C] py-20 sm:py-28">
-      <div className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+    <section id="contact" className="luxury-section-seam bg-[#0F0E0C] py-10 sm:py-14">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
         <Reveal direction="left" className="lg:col-span-5">
           <p className="inline-flex items-center gap-2 font-['JetBrains_Mono'] text-xs font-semibold uppercase tracking-wider text-[#D7B98D]">
             <span className="h-1.5 w-1.5 rounded-full bg-[#D7B98D]" aria-hidden="true" />
             06 / Contact
           </p>
-          <h2 className="mt-2.5 text-3xl font-bold text-[#F7F2EA] sm:text-4xl">Start a project</h2>
-          <p className="mt-3 text-base leading-relaxed text-[#B9B0A4]">
+          <h2 className="mt-2 text-2xl font-bold text-[#F7F2EA] sm:text-3xl">Start a project</h2>
+          <p className="mt-2 text-sm leading-relaxed text-[#B9B0A4] sm:text-base">
             Submit your project requirements to open a pre-filled WhatsApp enquiry, or contact our
             New Delhi office directly.
           </p>
 
-          <div className="mt-8 space-y-6 rounded-2xl border border-[#2C2620] bg-[#1E1A16] p-6">
+          <div className="mt-5 space-y-4 rounded-2xl border border-[#2C2620] bg-[#1E1A16] p-5">
             <div>
               <h3 className="font-['JetBrains_Mono'] text-xs font-semibold uppercase tracking-wider text-[#D7B98D]">
                 Phone
@@ -252,12 +252,12 @@ export function ContactSection({
           <form
             onSubmit={handleSubmit}
             noValidate
-            className="rounded-2xl border border-[#2C2620] bg-[#1E1A16] p-6 sm:p-8"
+            className="rounded-2xl border border-[#2C2620] bg-[#1E1A16] p-5 sm:p-6"
           >
-            <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#2C2620] pb-5">
+            <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#2C2620] pb-4">
               <div>
-                <h3 className="text-xl font-bold text-[#F7F2EA]">Project Enquiry</h3>
-                <p className="mt-1 text-sm text-[#B9B0A4]">
+                <h3 className="text-lg font-bold text-[#F7F2EA] sm:text-xl">Project Enquiry</h3>
+                <p className="mt-1 text-xs text-[#B9B0A4] sm:text-sm">
                   Validates your details and opens WhatsApp with your structured brief.
                 </p>
               </div>
@@ -266,7 +266,7 @@ export function ContactSection({
               </span>
             </div>
 
-            <div className="mt-6 grid gap-5 sm:grid-cols-2">
+            <div className="mt-4 grid gap-3.5 sm:grid-cols-2">
               <div className="sm:col-span-2">
                 <label htmlFor="fullName" className="block text-sm font-semibold text-[#F7F2EA]">
                   Full Name <span className="text-[#D7B98D]">*</span>
@@ -416,7 +416,7 @@ export function ContactSection({
                 <textarea
                   id="description"
                   name="description"
-                  rows={4}
+                  rows={3}
                   value={form.description}
                   onChange={(e) => handleFieldChange('description', e.target.value)}
                   aria-invalid={Boolean(errors.description)}

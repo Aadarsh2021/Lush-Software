@@ -13,17 +13,17 @@ export function FaqSection() {
   };
 
   return (
-    <section id="faq" className="luxury-section-seam bg-[#1A1714] py-20 sm:py-28">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+    <section id="faq" className="luxury-section-seam bg-[#1A1714] py-10 sm:py-14">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
         <Reveal direction="left" className="lg:col-span-4">
           <p className="inline-flex items-center gap-2 font-['JetBrains_Mono'] text-xs font-semibold uppercase tracking-wider text-[#D7B98D]">
             <span className="h-1.5 w-1.5 rounded-full bg-[#D7B98D]" aria-hidden="true" />
             05 / FAQ
           </p>
-          <h2 className="mt-2.5 text-3xl font-bold text-[#F7F2EA] sm:text-4xl">
+          <h2 className="mt-2 text-2xl font-bold text-[#F7F2EA] sm:text-3xl">
             Frequently asked questions
           </h2>
-          <p className="mt-3 text-base leading-relaxed text-[#B9B0A4]">
+          <p className="mt-2 text-sm leading-relaxed text-[#B9B0A4] sm:text-base">
             Clear answers on pricing, delivery timelines, revisions, and getting started.
           </p>
         </Reveal>
@@ -44,7 +44,7 @@ export function FaqSection() {
                       aria-expanded={isOpen}
                       aria-controls={panelId}
                       onClick={() => toggleIndex(index)}
-                      className="flex min-h-14 w-full items-center justify-between gap-4 px-5 py-4 text-left text-base font-semibold text-[#F7F2EA] transition-colors hover:bg-white/[0.03] sm:px-6"
+                      className="flex min-h-12 w-full items-center justify-between gap-4 px-5 py-3.5 text-left text-sm font-semibold text-[#F7F2EA] transition-colors hover:bg-white/[0.03] sm:px-6 sm:text-base"
                     >
                       <span>{faq.question}</span>
                       {isOpen ? (

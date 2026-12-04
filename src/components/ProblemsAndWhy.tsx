@@ -5,7 +5,7 @@ import { SpotlightCard } from './SpotlightCard';
 
 export function ProblemsAndWhy() {
   return (
-    <section className="luxury-section-seam bg-[#1A1714] py-12 sm:py-16">
+    <section className="luxury-section-seam bg-[#1A1714] py-10 sm:py-12">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
           <Reveal direction="left" className="lg:col-span-6">
@@ -20,12 +20,12 @@ export function ProblemsAndWhy() {
               Fixing slow sites, broken mobile checkouts, and scattered manual tools.
             </p>
 
-            <div className="mt-5 space-y-2.5">
+            <div className="mt-4 space-y-2">
               {PROBLEMS_SOLVED.map((item, idx) => (
                 <SpotlightCard
                   key={item.problem}
                   spotlightColor="rgba(215, 185, 141, 0.1)"
-                  className="rounded-xl border border-[#2C2620] bg-[#1E1A16] px-4 py-3 transition-all duration-150 hover:-translate-y-0.5 hover:border-[#D7B98D]/50"
+                  className="rounded-xl border border-[#2C2620] bg-[#1E1A16] px-3.5 py-2.5 transition-all duration-150 hover:-translate-y-0.5 hover:border-[#D7B98D]/50"
                 >
                   <div className="relative grid gap-1 sm:grid-cols-12 sm:items-baseline sm:gap-3">
                     <span className="font-['JetBrains_Mono'] tabular-nums text-xs font-bold text-[#D7B98D] sm:col-span-1">
@@ -44,7 +44,7 @@ export function ProblemsAndWhy() {
               ))}
             </div>
 
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#2C2620] pt-4">
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#2C2620] pt-3.5">
               <span className="font-['JetBrains_Mono'] text-xs text-[#B9B0A4]">
                 Greater Kailash-1, New Delhi
               </span>
@@ -63,7 +63,7 @@ export function ProblemsAndWhy() {
               <img
                 src="/images/capabilities-studio.jpg"
                 alt="Minimal dark obsidian and brushed gold software engineering studio workspace"
-                className="h-[280px] w-full object-cover sm:h-[360px] lg:h-[460px]"
+                className="h-[240px] w-full object-cover sm:h-[320px] lg:h-[380px]"
               />
               <div
                 aria-hidden="true"

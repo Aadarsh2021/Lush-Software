@@ -12,9 +12,9 @@ const CATEGORY_ICONS: Record<string, typeof Code2> = {
 
 export function TechStackSection() {
   return (
-    <section id="tech-stack" className="luxury-section-seam bg-[#0F0E0C] py-14 sm:py-20">
+    <section id="tech-stack" className="luxury-section-seam bg-[#0F0E0C] py-10 sm:py-14">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <Reveal className="flex flex-col justify-between gap-4 border-b border-[#2C2620] pb-6 md:flex-row md:items-end">
+        <Reveal className="flex flex-col justify-between gap-4 border-b border-[#2C2620] pb-4 md:flex-row md:items-end">
           <div className="max-w-xl">
             <p className="inline-flex items-center gap-2 font-['JetBrains_Mono'] text-[11px] font-semibold uppercase tracking-[0.18em] text-[#D7B98D]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#D7B98D]" aria-hidden="true" />
@@ -36,13 +36,13 @@ export function TechStackSection() {
 
         {/* Compact Architectural 5-Row Stack Matrix — Fits in One Screen */}
         <Reveal delayMs={60}>
-          <div className="mt-6 divide-y divide-[#2C2620] rounded-2xl border border-[#2C2620] bg-[#1A1714]">
+          <div className="mt-5 divide-y divide-[#2C2620] rounded-2xl border border-[#2C2620] bg-[#1A1714]">
             {TECH_STACK.map((group, idx) => {
               const Icon = CATEGORY_ICONS[group.id] ?? Code2;
               return (
                 <div
                   key={group.id}
-                  className="grid items-center gap-4 px-5 py-4 transition-colors duration-150 hover:bg-white/[0.02] sm:px-6 lg:grid-cols-12 lg:gap-6"
+                  className="grid items-center gap-3 px-4 py-3 transition-colors duration-150 hover:bg-white/[0.02] sm:px-6 lg:grid-cols-12 lg:gap-5"
                 >
                   <div className="flex items-center gap-3.5 lg:col-span-4">
                     <span className="font-['JetBrains_Mono'] text-xs font-semibold tabular-nums text-[#6B6257]">
