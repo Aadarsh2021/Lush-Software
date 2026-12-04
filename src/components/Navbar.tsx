@@ -43,7 +43,7 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#2C2620] bg-[#151311]/92 text-[#F7F2EA] backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-2.5 sm:px-6 lg:px-8">
         <a
           href="#top"
           className="flex items-center transition-opacity hover:opacity-90"
@@ -52,7 +52,7 @@ export function Navbar() {
           <img
             src="/images/lush-gold-logo.png"
             alt={COMPANY.name}
-            className="h-10 w-auto object-contain mix-blend-screen sm:h-11"
+            className="h-12 w-auto object-contain mix-blend-screen sm:h-14 md:h-16"
           />
         </a>
 
