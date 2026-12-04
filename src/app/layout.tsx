@@ -64,7 +64,9 @@ export const metadata: Metadata = {
     images: ['/images/lush-hero-editorial.png'],
   },
   icons: {
-    icon: '/favicon.svg',
+    icon: [{ url: '/images/lush-favicon.png?v=2', type: 'image/png' }],
+    shortcut: '/images/lush-favicon.png?v=2',
+    apple: '/images/lush-favicon.png?v=2',
   },
 };
 

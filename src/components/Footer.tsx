@@ -58,7 +58,7 @@ export function Footer() {
               <img
                 src="/images/lush-gold-logo.png"
                 alt={COMPANY.name}
-                className="h-16 w-auto object-contain mix-blend-screen sm:h-20"
+                className="h-12 w-auto object-contain mix-blend-screen sm:h-14"
               />
             </div>
 
