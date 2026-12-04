@@ -1,8 +1,13 @@
 'use client';
 
-import { type FormEvent, useEffect, useState } from 'react';
-import { CheckCircle2, CreditCard, Loader2, ShieldCheck, X } from 'lucide-react';
-import { type PricingPackage, SERVICE_OPTIONS } from '../data/lushData';
+import { type FormEvent, useEffect, useMemo, useState } from 'react';
+import { ArrowRight, CheckCircle2, CreditCard, Loader2, ShieldCheck, X } from 'lucide-react';
+import {
+  BUDGET_OPTIONS,
+  PACKAGES,
+  type PricingPackage,
+  SERVICE_OPTIONS,
+} from '../data/lushData';
 
 interface PackageEnquiryModalProps {
   pkg: PricingPackage;
@@ -52,20 +57,35 @@ function loadRazorpayScript(): Promise<boolean> {
 }
 
 export function PackageEnquiryModal({ pkg, onClose }: PackageEnquiryModalProps) {
+  const [step, setStep] = useState<'details' | 'payment' | 'paid'>('details');
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [service, setService] = useState<string>(pkg.serviceOption);
-  const [budget] = useState<string>(pkg.budgetOption);
+  const [budget, setBudget] = useState<string>(pkg.budgetOption);
   const [customAmount, setCustomAmount] = useState('');
   const [description, setDescription] = useState('');
 
   const [submitting, setSubmitting] = useState(false);
-  const [notice, setNotice] = useState<{
-    kind: 'success' | 'error';
-    title: string;
-    detail: string;
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [paidPaymentId, setPaidPaymentId] = useState<string | null>(null);
+  const [orderInfo, setOrderInfo] = useState<{
+    razorpayConfigured: boolean;
+    keyId?: string;
+    orderId?: string;
+    amount?: number;
+    currency?: string;
+    paymentRowId?: string | null;
+    message?: string;
   } | null>(null);
+
+  const selectedPkg = useMemo(
+    () => PACKAGES.find((item) => item.budgetOption === budget) ?? null,
+    [budget]
+  );
+
+  const effectiveAmountInr =
+    selectedPkg?.amountInr ?? (Number(customAmount) > 0 ? Math.round(Number(customAmount)) : 0);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -75,12 +95,76 @@ export function PackageEnquiryModal({ pkg, onClose }: PackageEnquiryModalProps) 
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [submitting, onClose]);
 
-  const effectiveAmountInr =
-    pkg.amountInr ?? (Number(customAmount) > 0 ? Math.round(Number(customAmount)) : 0);
+  const launchRazorpayCheckout = async (info: NonNullable<typeof orderInfo>) => {
+    if (!info.razorpayConfigured || !info.keyId || !info.orderId) return;
 
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    setSubmitting(true);
+    setErrorMsg(null);
+    const loaded = await loadRazorpayScript();
+    if (!loaded || !window.Razorpay) {
+      setErrorMsg('Razorpay Checkout could not load. Please check your connection and retry.');
+      setSubmitting(false);
+      return;
+    }
+
+    const rzp = new window.Razorpay({
+      key: info.keyId,
+      amount: info.amount,
+      currency: info.currency || 'INR',
+      name: 'Lush Software Development',
+      description: `${selectedPkg?.name || service} — Project Booking`,
+      order_id: info.orderId,
+      prefill: {
+        name: fullName.trim(),
+        email: email.trim(),
+        contact: phone.trim(),
+      },
+      theme: {
+        color: '#D7B98D',
+      },
+      modal: {
+        ondismiss: () => {
+          setSubmitting(false);
+        },
+      },
+      handler: async (response: RazorpaySuccessResponse) => {
+        try {
+          const verifyRes = await fetch('/api/razorpay/verify', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              ...response,
+              paymentRowId: info.paymentRowId,
+            }),
+          });
+          const verifyData = (await verifyRes.json()) as {
+            ok?: boolean;
+            paymentId?: string;
+            error?: string;
+          };
+          if (!verifyRes.ok || !verifyData.ok) {
+            setErrorMsg(verifyData.error || 'Payment verification failed.');
+            return;
+          }
+          setPaidPaymentId(verifyData.paymentId || response.razorpay_payment_id);
+          setStep('paid');
+        } finally {
+          setSubmitting(false);
+        }
+      },
+    });
+
+    rzp.on('payment.failed', () => {
+      setErrorMsg('Payment failed or was cancelled. You can retry below.');
+      setSubmitting(false);
+    });
+
+    rzp.open();
+  };
+
+  const handleSubmitDetails = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setNotice(null);
+    setErrorMsg(null);
 
     if (
       fullName.trim().length < 2 ||
@@ -88,11 +172,9 @@ export function PackageEnquiryModal({ pkg, onClose }: PackageEnquiryModalProps) 
       phone.replace(/\D/g, '').length < 10 ||
       description.trim().length < 5
     ) {
-      setNotice({
-        kind: 'error',
-        title: 'Check your details',
-        detail: 'Please enter your full name, valid email, 10+ digit phone, and project description.',
-      });
+      setErrorMsg(
+        'Please enter your full name, valid email, 10+ digit phone number, and project description.'
+      );
       return;
     }
 
@@ -108,7 +190,7 @@ export function PackageEnquiryModal({ pkg, onClose }: PackageEnquiryModalProps) 
           service,
           budget,
           description: description.trim(),
-          projectTitle: pkg.name,
+          projectTitle: selectedPkg?.name || service,
           amountInr: effectiveAmountInr,
         }),
       });
@@ -127,119 +209,29 @@ export function PackageEnquiryModal({ pkg, onClose }: PackageEnquiryModalProps) 
       };
 
       if (!orderRes.ok || !orderData.ok) {
-        setNotice({
-          kind: 'error',
-          title: 'Unable to proceed',
-          detail: orderData.error || 'Could not save enquiry. Please try again.',
-        });
+        setErrorMsg(orderData.error || 'Could not save enquiry. Please try again.');
         setSubmitting(false);
         return;
       }
 
-      if (!orderData.paymentRequired) {
-        setNotice({
-          kind: 'success',
-          title: 'Enquiry Sent',
-          detail:
-            'Your project details have been saved. Our team will reach out shortly with a custom quote.',
-        });
-        setSubmitting(false);
-        return;
-      }
-
-      if (!orderData.razorpayConfigured || !orderData.keyId || !orderData.orderId) {
-        setNotice({
-          kind: 'success',
-          title: 'Enquiry Saved (Payment Pending Keys)',
-          detail:
-            orderData.message ||
-            'Your enquiry was saved. Add Razorpay API keys to enable instant checkout.',
-        });
-        setSubmitting(false);
-        return;
-      }
-
-      const loaded = await loadRazorpayScript();
-      if (!loaded || !window.Razorpay) {
-        setNotice({
-          kind: 'error',
-          title: 'Razorpay failed to load',
-          detail: 'Your enquiry was saved, but Razorpay Checkout could not load. Please retry.',
-        });
-        setSubmitting(false);
-        return;
-      }
-
-      const rzp = new window.Razorpay({
-        key: orderData.keyId,
+      const nextInfo = {
+        razorpayConfigured: Boolean(orderData.razorpayConfigured),
+        keyId: orderData.keyId,
+        orderId: orderData.orderId,
         amount: orderData.amount,
-        currency: orderData.currency || 'INR',
-        name: 'Lush Software Development',
-        description: `${pkg.name} — Project Booking`,
-        order_id: orderData.orderId,
-        prefill: {
-          name: fullName.trim(),
-          email: email.trim(),
-          contact: phone.trim(),
-        },
-        theme: {
-          color: '#D7B98D',
-        },
-        modal: {
-          ondismiss: () => {
-            setSubmitting(false);
-          },
-        },
-        handler: async (response: RazorpaySuccessResponse) => {
-          try {
-            const verifyRes = await fetch('/api/razorpay/verify', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                ...response,
-                paymentRowId: orderData.paymentRowId,
-              }),
-            });
-            const verifyData = (await verifyRes.json()) as {
-              ok?: boolean;
-              paymentId?: string;
-              error?: string;
-            };
-            if (!verifyRes.ok || !verifyData.ok) {
-              setNotice({
-                kind: 'error',
-                title: 'Verification pending',
-                detail: verifyData.error || 'Payment verification failed.',
-              });
-              return;
-            }
-            setNotice({
-              kind: 'success',
-              title: 'Payment Complete & Enquiry Received',
-              detail: `Payment ID ${verifyData.paymentId} verified. Both your enquiry and payment status are now recorded.`,
-            });
-          } finally {
-            setSubmitting(false);
-          }
-        },
-      });
+        currency: orderData.currency,
+        paymentRowId: orderData.paymentRowId,
+        message: orderData.message,
+      };
+      setOrderInfo(nextInfo);
+      setStep('payment');
+      setSubmitting(false);
 
-      rzp.on('payment.failed', () => {
-        setNotice({
-          kind: 'error',
-          title: 'Payment Failed',
-          detail: 'Your enquiry was saved as pending. You can retry payment anytime.',
-        });
-        setSubmitting(false);
-      });
-
-      rzp.open();
+      if (nextInfo.razorpayConfigured && nextInfo.keyId && nextInfo.orderId) {
+        await launchRazorpayCheckout(nextInfo);
+      }
     } catch {
-      setNotice({
-        kind: 'error',
-        title: 'Network Error',
-        detail: 'Unable to reach the server. Please try again.',
-      });
+      setErrorMsg('Unable to reach the server. Please try again.');
       setSubmitting(false);
     }
   };
@@ -261,11 +253,17 @@ export function PackageEnquiryModal({ pkg, onClose }: PackageEnquiryModalProps) 
         <div className="flex items-start justify-between gap-4 border-b border-[#2C2620] pb-4">
           <div>
             <p className="font-['JetBrains_Mono'] text-[11px] font-semibold uppercase tracking-[0.18em] text-[#D7B98D]">
-              {pkg.delivery}
+              {step === 'details'
+                ? 'Step 1 of 2 · Project Details'
+                : step === 'payment'
+                  ? 'Step 2 of 2 · Payment'
+                  : 'Booking Confirmed'}
             </p>
             <h2 id="pkg-modal-title" className="mt-1 text-xl font-bold text-[#F7F2EA] sm:text-2xl">
-              {pkg.name}{' '}
-              <span className="ml-1 font-['Schibsted_Grotesk'] text-[#D7B98D]">{pkg.price}</span>
+              {selectedPkg?.name || pkg.name}{' '}
+              <span className="ml-1 font-['Schibsted_Grotesk'] text-[#D7B98D]">
+                {selectedPkg?.price || pkg.price}
+              </span>
             </h2>
           </div>
 
@@ -280,21 +278,8 @@ export function PackageEnquiryModal({ pkg, onClose }: PackageEnquiryModalProps) 
           </button>
         </div>
 
-        {notice?.kind === 'success' ? (
-          <div className="mt-6 rounded-2xl border border-[#D7B98D]/40 bg-[#151311] p-6 text-center">
-            <CheckCircle2 className="mx-auto h-10 w-10 text-[#D7B98D]" aria-hidden="true" />
-            <h3 className="mt-3 text-lg font-bold text-[#F7F2EA]">{notice.title}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-[#B9B0A4]">{notice.detail}</p>
-            <button
-              type="button"
-              onClick={onClose}
-              className="mt-6 inline-flex min-h-11 items-center justify-center rounded-full bg-[#D7B98D] px-7 py-2.5 text-sm font-semibold text-[#151311] hover:bg-[#E6CBA5]"
-            >
-              Done
-            </button>
-          </div>
-        ) : (
-          <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+        {step === 'details' && (
+          <form onSubmit={handleSubmitDetails} className="mt-5 space-y-4">
             <div className="grid gap-3.5 sm:grid-cols-2">
               <div className="sm:col-span-2">
                 <label htmlFor="pkg-name" className="block text-xs font-semibold text-[#F7F2EA]">
@@ -359,21 +344,31 @@ export function PackageEnquiryModal({ pkg, onClose }: PackageEnquiryModalProps) 
                 </select>
               </div>
 
-              {pkg.amountInr ? (
-                <div>
-                  <label htmlFor="pkg-budget" className="block text-xs font-semibold text-[#F7F2EA]">
-                    Package Estimate
-                  </label>
-                  <input
-                    id="pkg-budget"
-                    type="text"
-                    readOnly
-                    value={budget}
-                    className="mt-1 block min-h-10 w-full rounded-xl border border-[#2C2620] bg-[#151311]/70 px-3.5 py-2 text-sm text-[#D7B98D]"
-                  />
-                </div>
-              ) : (
-                <div>
+              <div>
+                <label htmlFor="pkg-budget" className="block text-xs font-semibold text-[#F7F2EA]">
+                  Package Estimate
+                </label>
+                <select
+                  id="pkg-budget"
+                  value={budget}
+                  onChange={(e) => {
+                    const nextBudget = e.target.value;
+                    setBudget(nextBudget);
+                    const matched = PACKAGES.find((p) => p.budgetOption === nextBudget);
+                    if (matched) setService(matched.serviceOption);
+                  }}
+                  className="mt-1 block min-h-10 w-full rounded-xl border border-[#2C2620] bg-[#151311] px-3.5 py-2 text-sm text-[#F7F2EA] focus:border-[#D7B98D] focus:outline-none"
+                >
+                  {BUDGET_OPTIONS.map((opt) => (
+                    <option key={opt} value={opt}>
+                      {opt}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {!selectedPkg?.amountInr && (
+                <div className="sm:col-span-2">
                   <label
                     htmlFor="pkg-custom-amount"
                     className="block text-xs font-semibold text-[#F7F2EA]"
@@ -386,7 +381,7 @@ export function PackageEnquiryModal({ pkg, onClose }: PackageEnquiryModalProps) 
                     min={0}
                     value={customAmount}
                     onChange={(e) => setCustomAmount(e.target.value)}
-                    placeholder="Leave blank for quote only"
+                    placeholder="Enter advance/booking amount in INR (or leave blank for quote)"
                     className="mt-1 block min-h-10 w-full rounded-xl border border-[#2C2620] bg-[#151311] px-3.5 py-2 text-sm text-[#F7F2EA] placeholder:text-[#B9B0A4]/50 focus:border-[#D7B98D] focus:outline-none"
                   />
                 </div>
@@ -408,16 +403,16 @@ export function PackageEnquiryModal({ pkg, onClose }: PackageEnquiryModalProps) 
               </div>
             </div>
 
-            {notice?.kind === 'error' && (
+            {errorMsg && (
               <div className="rounded-xl border border-red-400/35 bg-[#151311] px-3.5 py-2.5 text-xs text-red-300">
-                <span className="font-semibold">{notice.title}:</span> {notice.detail}
+                {errorMsg}
               </div>
             )}
 
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#2C2620] pt-4">
               <span className="inline-flex items-center gap-1.5 font-['JetBrains_Mono'] text-[11px] text-[#B9B0A4]">
                 <ShieldCheck className="h-3.5 w-3.5 text-[#D7B98D]" aria-hidden="true" />
-                <span>Secured by Razorpay</span>
+                <span>Next: Razorpay Checkout</span>
               </span>
 
               <button
@@ -428,19 +423,114 @@ export function PackageEnquiryModal({ pkg, onClose }: PackageEnquiryModalProps) 
                 {submitting ? (
                   <>
                     <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                    <span>Processing…</span>
-                  </>
-                ) : effectiveAmountInr > 0 ? (
-                  <>
-                    <CreditCard className="h-4 w-4" aria-hidden="true" />
-                    <span>Proceed to Pay ₹{effectiveAmountInr.toLocaleString('en-IN')}</span>
+                    <span>Saving Enquiry…</span>
                   </>
                 ) : (
-                  <span>Submit Enquiry</span>
+                  <>
+                    <span>
+                      {effectiveAmountInr > 0
+                        ? `Continue to Pay ₹${effectiveAmountInr.toLocaleString('en-IN')}`
+                        : 'Save & Continue'}
+                    </span>
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </>
                 )}
               </button>
             </div>
           </form>
+        )}
+
+        {step === 'payment' && (
+          <div className="mt-5 space-y-5">
+            <div className="rounded-2xl border border-[#D7B98D]/35 bg-[#151311] p-4">
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#D7B98D]">
+                <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+                <span>Enquiry saved for {fullName}</span>
+              </div>
+              <div className="mt-3 flex items-baseline justify-between border-t border-[#2C2620] pt-3">
+                <span className="text-sm text-[#B9B0A4]">{selectedPkg?.name || service}</span>
+                <span className="font-['Schibsted_Grotesk'] text-2xl font-bold text-[#D7B98D]">
+                  {effectiveAmountInr > 0
+                    ? `₹${effectiveAmountInr.toLocaleString('en-IN')}`
+                    : 'Custom Quote'}
+                </span>
+              </div>
+            </div>
+
+            {errorMsg && (
+              <div className="rounded-xl border border-red-400/35 bg-[#151311] px-3.5 py-2.5 text-xs text-red-300">
+                {errorMsg}
+              </div>
+            )}
+
+            {orderInfo?.razorpayConfigured ? (
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <button
+                  type="button"
+                  onClick={() => setStep('details')}
+                  className="inline-flex min-h-10 items-center justify-center rounded-full border border-[#2C2620] bg-[#151311] px-4 py-2 text-xs font-semibold text-[#B9B0A4] hover:border-[#D7B98D] hover:text-[#F7F2EA]"
+                >
+                  Edit Details
+                </button>
+                <button
+                  type="button"
+                  disabled={submitting}
+                  onClick={() => void launchRazorpayCheckout(orderInfo)}
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#D7B98D] px-6 py-2.5 text-sm font-semibold text-[#151311] hover:bg-[#E6CBA5] disabled:opacity-60"
+                >
+                  {submitting ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                      <span>Opening Razorpay…</span>
+                    </>
+                  ) : (
+                    <>
+                      <CreditCard className="h-4 w-4" aria-hidden="true" />
+                      <span>Pay ₹{effectiveAmountInr.toLocaleString('en-IN')} with Razorpay</span>
+                    </>
+                  )}
+                </button>
+              </div>
+            ) : (
+              <div className="rounded-xl border border-[#2C2620] bg-[#151311] p-4 text-xs leading-relaxed text-[#B9B0A4]">
+                <p className="font-semibold text-[#F7F2EA]">Razorpay Keys Not Configured Yet</p>
+                <p className="mt-1">
+                  {orderInfo?.message ||
+                    'Add NEXT_PUBLIC_RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET in .env.local and Vercel to open Razorpay Checkout here.'}
+                </p>
+                <div className="mt-4 flex justify-end">
+                  <button
+                    type="button"
+                    onClick={onClose}
+                    className="inline-flex min-h-10 items-center justify-center rounded-full bg-[#D7B98D] px-5 py-2 text-xs font-semibold text-[#151311]"
+                  >
+                    Close
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
+        {step === 'paid' && (
+          <div className="mt-6 rounded-2xl border border-[#D7B98D]/40 bg-[#151311] p-6 text-center">
+            <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-400" aria-hidden="true" />
+            <h3 className="mt-3 text-lg font-bold text-[#F7F2EA]">
+              Payment Complete &amp; Enquiry Received
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-[#B9B0A4]">
+              Payment ID{' '}
+              <span className="font-['JetBrains_Mono'] text-[#D7B98D]">{paidPaymentId}</span>{' '}
+              verified. Your enquiry and payment status are now saved.
+            </p>
+            <button
+              type="button"
+              onClick={onClose}
+              className="mt-6 inline-flex min-h-11 items-center justify-center rounded-full bg-[#D7B98D] px-7 py-2.5 text-sm font-semibold text-[#151311] hover:bg-[#E6CBA5]"
+            >
+              Done
+            </button>
+          </div>
         )}
       </div>
     </div>
