@@ -64,7 +64,7 @@ export function Hero() {
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_72%_42%,rgba(215,185,141,.1),transparent_42%)]" />
 
       <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pt-1 sm:px-6 sm:pt-2 lg:px-8">
-        <div className="max-w-2xl">
+        <div className="max-w-4xl">
           <p
             data-enter
             className="inline-flex items-center gap-2.5 font-['JetBrains_Mono'] text-[10px] font-medium uppercase tracking-[0.18em] text-[#D7B98D] sm:text-[11px] sm:tracking-[0.2em]"
@@ -73,14 +73,14 @@ export function Hero() {
             <span>Independent Digital Studio &middot; New Delhi</span>
           </p>
 
-          <h1 className="mt-3 text-[clamp(2rem,4vw,3.5rem)] font-bold leading-[1.04] tracking-[-0.03em] text-[#F7F2EA] sm:mt-4">
+          <h1 className="mt-3 text-[clamp(1.85rem,3.6vw,3.25rem)] font-bold leading-[1.06] tracking-[-0.03em] text-[#F7F2EA] sm:mt-4">
             <span className="block overflow-hidden pb-1">
-              <span data-clip-line className="block">
+              <span data-clip-line className="block sm:whitespace-nowrap">
                 High-Converting Websites
               </span>
             </span>
             <span className="block overflow-hidden pb-1">
-              <span data-clip-line className="block text-[#D7B98D]">
+              <span data-clip-line className="block text-[#D7B98D] sm:whitespace-nowrap">
                 Built for Real Growth.
               </span>
             </span>
