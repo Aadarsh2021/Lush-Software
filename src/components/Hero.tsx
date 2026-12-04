@@ -64,7 +64,7 @@ export function Hero() {
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_72%_42%,rgba(215,185,141,.1),transparent_42%)]" />
 
       <div className="relative z-10 mx-auto my-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-[57rem]">
+        <div className="max-w-[49rem] lg:w-[53%]">
           <p
             data-enter
             className="inline-flex items-center gap-2.5 font-['JetBrains_Mono'] text-[10px] font-medium uppercase tracking-[0.18em] text-[#D7B98D] sm:text-[11px] sm:tracking-[0.2em]"
@@ -73,7 +73,7 @@ export function Hero() {
             <span>Independent Digital Studio &middot; New Delhi</span>
           </p>
 
-          <h1 className="mt-4 max-w-[55rem] font-['Cormorant_Garamond'] text-[clamp(3rem,7.2vw,6.5rem)] font-medium leading-[0.91] tracking-[-0.035em] text-[#F7F2EA] sm:mt-5">
+          <h1 className="mt-4 max-w-[49rem] font-['Cormorant_Garamond'] text-[clamp(3rem,6.5vw,5.8rem)] font-medium leading-[0.91] tracking-[-0.035em] text-[#F7F2EA] sm:mt-5">
             <span className="block overflow-hidden pb-1"><span data-clip-line className="block">High-Converting</span></span>
             <span className="block overflow-hidden pb-1"><span data-clip-line className="block italic">Websites Built for</span></span>
             <span className="block overflow-hidden pb-1"><span data-clip-line className="block text-[#D7B98D]">Real Growth.</span></span>

@@ -1,10 +1,6 @@
-'use client';
-
-import { useState } from 'react';
 import { ArrowRight, Code2, Database, FileCode2, Server, Smartphone } from 'lucide-react';
 import { TECH_STACK } from '../data/lushData';
 import { Reveal } from './Reveal';
-import { SpotlightCard } from './SpotlightCard';
 
 const CATEGORY_ICONS: Record<string, typeof Code2> = {
   frontend: Code2,
@@ -15,124 +11,68 @@ const CATEGORY_ICONS: Record<string, typeof Code2> = {
 };
 
 export function TechStackSection() {
-  const [activeId, setActiveId] = useState<string>('all');
-
-  const visibleGroups =
-    activeId === 'all' ? TECH_STACK : TECH_STACK.filter((group) => group.id === activeId);
-
   return (
-    <section id="tech-stack" className="border-b border-[#2C2620] bg-[#181512] py-20 sm:py-28">
+    <section id="tech-stack" className="border-b border-[#2C2620] bg-[#181512] py-14 sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <Reveal className="flex flex-col justify-between gap-6 border-b border-[#2C2620] pb-8 md:flex-row md:items-end">
-          <div className="max-w-2xl">
-            <p className="inline-flex items-center gap-2 font-['JetBrains_Mono'] text-xs font-semibold uppercase tracking-wider text-[#D7B98D]">
+        <Reveal className="flex flex-col justify-between gap-4 border-b border-[#2C2620] pb-6 md:flex-row md:items-end">
+          <div className="max-w-xl">
+            <p className="inline-flex items-center gap-2 font-['JetBrains_Mono'] text-[11px] font-semibold uppercase tracking-[0.18em] text-[#D7B98D]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#D7B98D]" aria-hidden="true" />
               02 / Tech Stack
             </p>
-            <h2 className="mt-2.5 text-3xl font-bold text-[#F7F2EA] sm:text-4xl">
+            <h2 className="mt-2 text-2xl font-bold text-[#F7F2EA] sm:text-3xl">
               Production stack across web, mobile &amp; cloud
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-[#B9B0A4]">
-              Modern, battle-tested technologies chosen for speed, security, and long-term
-              maintainability across Frontend, Backend, App, Database, and CMS.
-            </p>
           </div>
 
           <a
             href="#contact"
-            className="inline-flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-full border border-[#6B6257] bg-white/[0.03] px-5 py-2 text-sm font-semibold text-[#F7F2EA] transition-all duration-150 hover:border-[#D7B98D] hover:bg-[#D7B98D] hover:text-[#151311] active:scale-[0.98]"
+            className="inline-flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-full border border-[#6B6257] bg-white/[0.03] px-5 py-2 text-xs font-semibold text-[#F7F2EA] transition-all duration-150 hover:border-[#D7B98D] hover:bg-[#D7B98D] hover:text-[#151311] active:scale-[0.98]"
           >
             <span>Discuss Architecture</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
         </Reveal>
 
-        {/* Category Filter Pills (Header-style) */}
-        <div className="mt-8 flex flex-wrap gap-2.5" role="tablist" aria-label="Tech stack categories">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeId === 'all'}
-            onClick={() => setActiveId('all')}
-            className={`inline-flex min-h-10 items-center justify-center rounded-full px-5 py-2 text-xs font-semibold uppercase tracking-wider transition-all duration-150 ${
-              activeId === 'all'
-                ? 'border border-[#D7B98D] bg-[#D7B98D] text-[#151311]'
-                : 'border border-[#2C2620] bg-[#1F1B17] text-[#B9B0A4] hover:border-[#D7B98D]/60 hover:text-[#F7F2EA]'
-            }`}
-          >
-            All Stack
-          </button>
-          {TECH_STACK.map((group) => {
-            const selected = activeId === group.id;
-            return (
-              <button
-                key={group.id}
-                type="button"
-                role="tab"
-                aria-selected={selected}
-                onClick={() => setActiveId(group.id)}
-                className={`inline-flex min-h-10 items-center justify-center rounded-full px-5 py-2 text-xs font-semibold uppercase tracking-wider transition-all duration-150 ${
-                  selected
-                    ? 'border border-[#D7B98D] bg-[#D7B98D] text-[#151311]'
-                    : 'border border-[#2C2620] bg-[#1F1B17] text-[#B9B0A4] hover:border-[#D7B98D]/60 hover:text-[#F7F2EA]'
-                }`}
-              >
-                {group.category}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Tech Stack Cards */}
-        <div
-          className={`mt-8 grid gap-5 ${
-            visibleGroups.length === 1 ? 'md:grid-cols-1' : 'md:grid-cols-2 lg:grid-cols-3'
-          }`}
-        >
-          {visibleGroups.map((group, idx) => {
-            const Icon = CATEGORY_ICONS[group.id] ?? Code2;
-            return (
-              <Reveal key={group.id} delayMs={idx * 60} className="flex">
-                <SpotlightCard
-                  spotlightColor="rgba(215, 185, 141, 0.1)"
-                  className="flex w-full flex-col justify-between rounded-2xl border border-[#2C2620] bg-[#1E1A16] p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D7B98D]/50"
+        {/* Compact Architectural 5-Row Stack Matrix — Fits in One Screen */}
+        <Reveal delayMs={60}>
+          <div className="mt-6 divide-y divide-[#2C2620] rounded-2xl border border-[#2C2620] bg-[#1A1714]">
+            {TECH_STACK.map((group, idx) => {
+              const Icon = CATEGORY_ICONS[group.id] ?? Code2;
+              return (
+                <div
+                  key={group.id}
+                  className="grid items-center gap-4 px-5 py-4 transition-colors duration-150 hover:bg-white/[0.02] sm:px-6 lg:grid-cols-12 lg:gap-6"
                 >
-                  <div>
-                    <div className="flex items-center justify-between border-b border-[#2C2620] pb-4">
-                      <div className="flex items-center gap-3">
-                        <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#D7B98D]/30 bg-[#D7B98D]/10 text-[#D7B98D]">
-                          <Icon className="h-4 w-4" aria-hidden="true" />
-                        </span>
-                        <div>
-                          <h3 className="text-lg font-bold text-[#F7F2EA]">{group.category}</h3>
-                          <span className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-wider text-[#D7B98D]">
-                            0{TECH_STACK.findIndex((g) => g.id === group.id) + 1}
-                          </span>
-                        </div>
-                      </div>
+                  <div className="flex items-center gap-3.5 lg:col-span-4">
+                    <span className="font-['JetBrains_Mono'] text-xs font-semibold tabular-nums text-[#6B6257]">
+                      0{idx + 1}
+                    </span>
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#D7B98D]/30 bg-[#D7B98D]/10 text-[#D7B98D]">
+                      <Icon className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                    <div>
+                      <h3 className="text-base font-bold text-[#F7F2EA]">{group.category}</h3>
+                      <p className="text-xs text-[#B9B0A4] line-clamp-1">{group.tagline}</p>
                     </div>
-
-                    <p className="mt-4 text-sm leading-relaxed text-[#B9B0A4]">{group.tagline}</p>
-
-                    <ul className="mt-5 space-y-2.5">
-                      {group.technologies.map((tech) => (
-                        <li
-                          key={tech.name}
-                          className="flex items-center justify-between rounded-xl border border-[#2C2620] bg-[#151311] px-3.5 py-2.5 text-sm"
-                        >
-                          <span className="font-semibold text-[#F7F2EA]">{tech.name}</span>
-                          <span className="font-['JetBrains_Mono'] text-[11px] text-[#B9B0A4]">
-                            {tech.role}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
                   </div>
-                </SpotlightCard>
-              </Reveal>
-            );
-          })}
-        </div>
+
+                  <div className="flex flex-wrap gap-2 lg:col-span-8 lg:justify-end">
+                    {group.technologies.map((tech) => (
+                      <span
+                        key={tech.name}
+                        title={tech.role}
+                        className="inline-flex items-center rounded-full border border-[#2C2620] bg-[#151311] px-3.5 py-1.5 font-['JetBrains_Mono'] text-xs font-medium text-[#F7F2EA] transition-colors duration-150 hover:border-[#D7B98D]/60 hover:text-[#D7B98D]"
+                      >
+                        {tech.name}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </Reveal>
       </div>
     </section>
   );

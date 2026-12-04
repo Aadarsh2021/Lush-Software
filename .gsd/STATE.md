@@ -83,3 +83,15 @@
 - `npm run lint`: passed with two existing `layout.tsx` Fast Refresh warnings.
 - `npm run build`: passed.
 - Visual screenshot review remains unavailable because headless Chrome did not start.
+
+## Follow-up — Hero Text Alignment
+
+**Changes:**
+- Constrained the desktop hero copy to a narrower editorial column so the headline stays clear of the laptop's focal UI.
+- Kept the kicker, headline, paragraph, CTAs and contact row on one shared left edge while preserving the full-bleed image treatment.
+- Reduced the maximum headline size slightly to maintain the same hierarchy with cleaner overlap at wide screens.
+
+**Verification:**
+- `npm run typecheck`: passed.
+- `npm run lint`: passed with the same two existing `layout.tsx` Fast Refresh warnings.
+- `npm run build`: passed.
