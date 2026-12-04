@@ -30,10 +30,27 @@ function createSoftShadowTexture(): THREE.CanvasTexture {
   canvas.width = 512;
   canvas.height = 512;
   const ctx = canvas.getContext('2d')!;
-  const grad = ctx.createRadialGradient(256, 256, 20, 256, 256, 240);
-  grad.addColorStop(0, 'rgba(7, 4, 14, 0.72)');
-  grad.addColorStop(0.5, 'rgba(20, 12, 36, 0.35)');
+  const grad = ctx.createRadialGradient(256, 256, 18, 256, 256, 245);
+  grad.addColorStop(0, 'rgba(5, 3, 10, 0.78)');
+  grad.addColorStop(0.45, 'rgba(14, 9, 24, 0.42)');
   grad.addColorStop(1, 'rgba(23, 17, 29, 0)');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 512, 512);
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function createGlassSheenTexture(): THREE.CanvasTexture {
+  const canvas = document.createElement('canvas');
+  canvas.width = 512;
+  canvas.height = 512;
+  const ctx = canvas.getContext('2d')!;
+  const grad = ctx.createLinearGradient(0, 0, 512, 512);
+  grad.addColorStop(0, 'rgba(255, 255, 255, 0.16)');
+  grad.addColorStop(0.32, 'rgba(255, 255, 255, 0.04)');
+  grad.addColorStop(0.55, 'rgba(255, 255, 255, 0)');
+  grad.addColorStop(1, 'rgba(81, 69, 205, 0.05)');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, 512, 512);
   const tex = new THREE.CanvasTexture(canvas);
@@ -62,16 +79,20 @@ export function HeroDeviceShowcase() {
     }
 
     const width = container.clientWidth || 640;
-    const height = container.clientHeight || 490;
+    const height = container.clientHeight || 500;
 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(width, height);
     renderer.setClearColor(0x000000, 0);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.12;
+    renderer.toneMappingExposure = 1.08;
     container.appendChild(renderer.domElement);
 
+    const maxAnisotropy = renderer.capabilities.getMaxAnisotropy();
     const scene = new THREE.Scene();
+
     const pmremGenerator = new THREE.PMREMGenerator(renderer);
     const roomEnv = new RoomEnvironment();
     const envTarget = pmremGenerator.fromScene(roomEnv, 0.04);
@@ -79,177 +100,214 @@ export function HeroDeviceShowcase() {
     roomEnv.dispose();
     pmremGenerator.dispose();
 
-    const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 100);
-    camera.position.set(0.25, 0.55, 7.6);
-    camera.lookAt(0.15, -0.05, 0);
+    // Closer camera (~28% larger composition) framed cleanly inside right column
+    const camera = new THREE.PerspectiveCamera(33, width / height, 0.1, 100);
+    camera.position.set(0.22, 0.62, 6.15);
+    camera.lookAt(0.14, 0.06, 0.15);
 
-    // Studio & Brand Lighting (#5145CD Purple + #F36B21 Orange)
-    const ambient = new THREE.AmbientLight(0xffffff, 0.45);
+    // Studio & Brand Lighting: deep plum atmosphere, #5145CD purple key, #F36B21 subtle orange rim
+    const ambient = new THREE.AmbientLight(0xdcd6ff, 0.35);
     scene.add(ambient);
 
-    const studioKey = new THREE.DirectionalLight(0xf8f7ff, 1.5);
-    studioKey.position.set(3.5, 5.5, 5.2);
+    const studioKey = new THREE.DirectionalLight(0xffffff, 1.55);
+    studioKey.position.set(3.2, 5.8, 4.8);
+    studioKey.castShadow = true;
+    studioKey.shadow.mapSize.set(1024, 1024);
+    studioKey.shadow.camera.near = 1;
+    studioKey.shadow.camera.far = 16;
+    studioKey.shadow.camera.left = -3.5;
+    studioKey.shadow.camera.right = 3.5;
+    studioKey.shadow.camera.top = 3.5;
+    studioKey.shadow.camera.bottom = -3.5;
+    studioKey.shadow.bias = -0.0005;
     scene.add(studioKey);
 
-    const purpleLight = new THREE.PointLight(0x5145cd, 22, 18, 1.6);
-    purpleLight.position.set(-2.6, 2.2, 3.8);
-    scene.add(purpleLight);
+    const purpleKey = new THREE.PointLight(0x5145cd, 20, 16, 1.5);
+    purpleKey.position.set(-2.9, 2.4, 3.6);
+    scene.add(purpleKey);
 
-    const orangeLight = new THREE.PointLight(0xf36b21, 16, 16, 1.6);
-    orangeLight.position.set(3.4, -1.3, 3.2);
-    scene.add(orangeLight);
+    const orangeRim = new THREE.PointLight(0xf36b21, 13, 14, 1.6);
+    orangeRim.position.set(3.4, -0.8, 2.4);
+    scene.add(orangeRim);
 
-    const rimBack = new THREE.DirectionalLight(0x8d84f0, 1.1);
-    rimBack.position.set(-3, 2, -4);
-    scene.add(rimBack);
+    const topRim = new THREE.DirectionalLight(0x8d84f0, 0.95);
+    topRim.position.set(-2.5, 3.5, -4.0);
+    scene.add(topRim);
 
     const disposables: { dispose: () => void }[] = [envTarget];
 
-    const laptopTex = createLaptopScreenTexture();
-    const keyboardTex = createKeyboardTexture();
-    const phoneTex = createPhoneScreenTexture();
+    const laptopTex = createLaptopScreenTexture(maxAnisotropy);
+    const keyboardTex = createKeyboardTexture(maxAnisotropy);
+    const phoneTex = createPhoneScreenTexture(maxAnisotropy);
     const shadowTex = createSoftShadowTexture();
-    disposables.push(laptopTex, keyboardTex, phoneTex, shadowTex);
+    const sheenTex = createGlassSheenTexture();
+    disposables.push(laptopTex, keyboardTex, phoneTex, shadowTex, sheenTex);
 
-    const chassisMat = new THREE.MeshPhysicalMaterial({
-      color: 0x262133,
-      metalness: 0.9,
-      roughness: 0.22,
-      clearcoat: 0.35,
-      clearcoatRoughness: 0.25,
+    const aluminumMat = new THREE.MeshPhysicalMaterial({
+      color: 0x241f30,
+      metalness: 0.92,
+      roughness: 0.2,
+      clearcoat: 0.42,
+      clearcoatRoughness: 0.2,
+    });
+    const darkAnodizedMat = new THREE.MeshStandardMaterial({
+      color: 0x110e18,
+      metalness: 0.82,
+      roughness: 0.34,
     });
     const darkGlassMat = new THREE.MeshPhysicalMaterial({
-      color: 0x09070f,
-      metalness: 0.15,
-      roughness: 0.08,
+      color: 0x07050c,
+      metalness: 0.1,
+      roughness: 0.06,
       clearcoat: 1.0,
-      clearcoatRoughness: 0.05,
+      clearcoatRoughness: 0.04,
     });
     const screenGlareMat = new THREE.MeshPhysicalMaterial({
-      color: 0xffffff,
+      map: sheenTex,
       transparent: true,
-      opacity: 0.055,
-      roughness: 0.04,
+      opacity: 0.48,
+      roughness: 0.05,
       metalness: 0.05,
       clearcoat: 1.0,
       clearcoatRoughness: 0.03,
       depthWrite: false,
     });
-    disposables.push(chassisMat, darkGlassMat, screenGlareMat);
+    disposables.push(aluminumMat, darkAnodizedMat, darkGlassMat, screenGlareMat);
 
-    // ==================== 1. LAPTOP ====================
+    // ==================== 1. LAPTOP (16:10 MacBook Pro proportions) ====================
     const laptopGroup = new THREE.Group();
-    const laptopBasePos = new THREE.Vector3(-0.34, -0.06, -0.22);
-    const laptopBaseRot = new THREE.Euler(0.18, -0.36, 0.03);
+    const laptopBasePos = new THREE.Vector3(-0.36, -0.14, -0.2);
+    const laptopBaseRot = new THREE.Euler(0.16, -0.34, 0.025);
     laptopGroup.position.copy(laptopBasePos);
     laptopGroup.rotation.copy(laptopBaseRot);
     scene.add(laptopGroup);
 
-    // Base chassis
-    const baseShape = createRoundedRectShape(3.52, 2.34, 0.12);
+    // Unibody Base (3.60 x 2.30, thin sleek profile)
+    const baseShape = createRoundedRectShape(3.6, 2.3, 0.13);
     const baseGeo = new THREE.ExtrudeGeometry(baseShape, {
-      depth: 0.075,
+      depth: 0.068,
       bevelEnabled: true,
-      bevelThickness: 0.015,
-      bevelSize: 0.015,
-      bevelSegments: 3,
+      bevelThickness: 0.016,
+      bevelSize: 0.016,
+      bevelSegments: 4,
     });
     baseGeo.rotateX(Math.PI / 2);
-    const baseMesh = new THREE.Mesh(baseGeo, chassisMat);
-    baseMesh.position.set(0, -0.45, 0.35);
+    const baseMesh = new THREE.Mesh(baseGeo, aluminumMat);
+    baseMesh.position.set(0, -0.45, 0.36);
+    baseMesh.castShadow = true;
+    baseMesh.receiveShadow = true;
     laptopGroup.add(baseMesh);
     disposables.push(baseGeo);
 
-    // Keyboard & Trackpad surface
-    const kbGeo = new THREE.PlaneGeometry(3.26, 2.08);
+    // Keyboard & Force Touch trackpad deck cleanly seated on top surface (y = -0.434)
+    const kbGeo = new THREE.PlaneGeometry(3.34, 2.08);
     const kbMat = new THREE.MeshStandardMaterial({
       map: keyboardTex,
-      roughness: 0.55,
+      roughness: 0.52,
       metalness: 0.25,
     });
     const kbMesh = new THREE.Mesh(kbGeo, kbMat);
     kbMesh.rotation.x = -Math.PI / 2;
-    kbMesh.position.set(0, -0.432, 0.35);
+    kbMesh.position.set(0, -0.432, 0.36);
+    kbMesh.receiveShadow = true;
     laptopGroup.add(kbMesh);
     disposables.push(kbGeo, kbMat);
 
-    // Hinge barrel
-    const hingeGeo = new THREE.CylinderGeometry(0.042, 0.042, 2.75, 20);
-    hingeGeo.rotateZ(Math.PI / 2);
-    const hingeMat = new THREE.MeshStandardMaterial({
-      color: 0x120e1a,
-      metalness: 0.8,
-      roughness: 0.3,
-    });
-    const hingeMesh = new THREE.Mesh(hingeGeo, hingeMat);
-    hingeMesh.position.set(0, -0.46, -0.8);
-    laptopGroup.add(hingeMesh);
-    disposables.push(hingeGeo, hingeMat);
+    // Front thumb-scoop indentation
+    const scoopGeo = new THREE.BoxGeometry(0.56, 0.026, 0.04);
+    const scoopMesh = new THREE.Mesh(scoopGeo, darkAnodizedMat);
+    scoopMesh.position.set(0, -0.452, 1.505);
+    laptopGroup.add(scoopMesh);
+    disposables.push(scoopGeo);
 
-    // Lid pivot at hinge
+    // Side USB-C / MagSafe port cutouts on visible right edge
+    const portGeo = new THREE.BoxGeometry(0.02, 0.018, 0.075);
+    [-0.44, -0.26, -0.08].forEach((pz) => {
+      const port = new THREE.Mesh(portGeo, darkAnodizedMat);
+      port.position.set(1.805, -0.484, pz);
+      laptopGroup.add(port);
+    });
+    disposables.push(portGeo);
+
+    // Hinge clutch cylinder recessed cleanly at rear
+    const hingeGeo = new THREE.CylinderGeometry(0.036, 0.036, 2.86, 24);
+    hingeGeo.rotateZ(Math.PI / 2);
+    const hingeMesh = new THREE.Mesh(hingeGeo, darkAnodizedMat);
+    hingeMesh.position.set(0, -0.455, -0.78);
+    laptopGroup.add(hingeMesh);
+    disposables.push(hingeGeo);
+
+    // Lid pivot
     const lidPivot = new THREE.Group();
-    lidPivot.position.set(0, -0.44, -0.8);
-    lidPivot.rotation.x = -0.22; // ~103° open angle
+    lidPivot.position.set(0, -0.44, -0.78);
+    lidPivot.rotation.x = -0.2; // ~101.5° natural open angle
     laptopGroup.add(lidPivot);
 
-    const lidShape = createRoundedRectShape(3.52, 2.24, 0.11);
+    // Thin machined aluminum lid (3.60 x 2.28)
+    const lidShape = createRoundedRectShape(3.6, 2.28, 0.12);
     const lidGeo = new THREE.ExtrudeGeometry(lidShape, {
-      depth: 0.036,
+      depth: 0.03,
       bevelEnabled: true,
-      bevelThickness: 0.012,
-      bevelSize: 0.012,
-      bevelSegments: 3,
+      bevelThickness: 0.011,
+      bevelSize: 0.011,
+      bevelSegments: 4,
     });
-    const lidMesh = new THREE.Mesh(lidGeo, chassisMat);
-    lidMesh.position.set(0, 1.12, -0.024);
+    const lidMesh = new THREE.Mesh(lidGeo, aluminumMat);
+    lidMesh.position.set(0, 1.14, -0.02);
+    lidMesh.castShadow = true;
     lidPivot.add(lidMesh);
     disposables.push(lidGeo);
 
-    // Bezel glass
-    const bezelShape = createRoundedRectShape(3.42, 2.14, 0.08);
+    // Thin black glass bezel
+    const bezelShape = createRoundedRectShape(3.52, 2.2, 0.09);
     const bezelGeo = new THREE.ShapeGeometry(bezelShape);
     const bezelMesh = new THREE.Mesh(bezelGeo, darkGlassMat);
-    bezelMesh.position.set(0, 1.12, 0.025);
+    bezelMesh.position.set(0, 1.14, 0.022);
     lidPivot.add(bezelMesh);
     disposables.push(bezelGeo);
 
-    // Laptop Screen
-    const screenGeo = new THREE.PlaneGeometry(3.26, 2.02);
+    // Sharp 16:10 Retina display (thin 0.06 side/top bezels, 0.09 bottom chin)
+    const screenGeo = new THREE.PlaneGeometry(3.4, 2.08);
     const screenMat = new THREE.MeshStandardMaterial({
       map: laptopTex,
       emissiveMap: laptopTex,
       emissive: new THREE.Color(0xffffff),
-      emissiveIntensity: 0.9,
-      roughness: 0.16,
-      metalness: 0.05,
+      emissiveIntensity: 0.78,
+      roughness: 0.15,
+      metalness: 0.04,
     });
     const screenMesh = new THREE.Mesh(screenGeo, screenMat);
-    screenMesh.position.set(0, 1.13, 0.027);
+    screenMesh.position.set(0, 1.155, 0.024);
     lidPivot.add(screenMesh);
     disposables.push(screenGeo, screenMat);
 
-    // Glossy glass reflection overlay on laptop screen
-    const screenGlareMesh = new THREE.Mesh(screenGeo, screenGlareMat);
-    screenGlareMesh.position.set(0, 1.13, 0.029);
-    lidPivot.add(screenGlareMesh);
+    // MacBook-style top camera notch & sapphire lens
+    const notchGeo = new THREE.BoxGeometry(0.4, 0.056, 0.004);
+    const notchMesh = new THREE.Mesh(notchGeo, darkGlassMat);
+    notchMesh.position.set(0, 2.172, 0.026);
+    lidPivot.add(notchMesh);
 
-    // Camera dot on bezel
-    const camGeo = new THREE.CircleGeometry(0.022, 16);
+    const camGeo = new THREE.CircleGeometry(0.016, 16);
     const camMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
     const camMesh = new THREE.Mesh(camGeo, camMat);
-    camMesh.position.set(0, 2.155, 0.028);
+    camMesh.position.set(0, 2.172, 0.029);
     lidPivot.add(camMesh);
-    disposables.push(camGeo, camMat);
+    disposables.push(notchGeo, camGeo, camMat);
 
-    // ==================== 2. SMARTPHONE ====================
+    // Laminated glass reflection sheen on laptop display
+    const screenGlareMesh = new THREE.Mesh(screenGeo, screenGlareMat);
+    screenGlareMesh.position.set(0, 1.155, 0.027);
+    lidPivot.add(screenGlareMesh);
+
+    // ==================== 2. SMARTPHONE (iPhone Pro proportions) ====================
     const phoneGroup = new THREE.Group();
-    const phoneBasePos = new THREE.Vector3(1.36, -0.34, 1.08);
-    const phoneBaseRot = new THREE.Euler(0.08, -0.45, -0.05);
+    const phoneBasePos = new THREE.Vector3(1.18, -0.34, 1.14);
+    const phoneBaseRot = new THREE.Euler(0.05, -0.26, -0.04);
     phoneGroup.position.copy(phoneBasePos);
     phoneGroup.rotation.copy(phoneBaseRot);
     scene.add(phoneGroup);
 
-    const phoneShape = createRoundedRectShape(0.96, 1.98, 0.14);
+    const phoneShape = createRoundedRectShape(0.96, 1.98, 0.145);
     const phoneBodyGeo = new THREE.ExtrudeGeometry(phoneShape, {
       depth: 0.068,
       bevelEnabled: true,
@@ -258,41 +316,48 @@ export function HeroDeviceShowcase() {
       bevelSegments: 4,
     });
     const phoneBodyMat = new THREE.MeshPhysicalMaterial({
-      color: 0x352e45,
-      metalness: 0.92,
+      color: 0x2e283d,
+      metalness: 0.94,
       roughness: 0.18,
-      clearcoat: 0.45,
-      clearcoatRoughness: 0.18,
+      clearcoat: 0.48,
+      clearcoatRoughness: 0.16,
     });
     const phoneBody = new THREE.Mesh(phoneBodyGeo, phoneBodyMat);
     phoneBody.position.set(0, 0, -0.034);
+    phoneBody.castShadow = true;
     phoneGroup.add(phoneBody);
     disposables.push(phoneBodyGeo, phoneBodyMat);
 
-    // Phone side power button
-    const btnGeo = new THREE.BoxGeometry(0.024, 0.22, 0.025);
-    const btnMesh = new THREE.Mesh(btnGeo, phoneBodyMat);
-    btnMesh.position.set(0.495, 0.28, 0);
-    phoneGroup.add(btnMesh);
-    disposables.push(btnGeo);
+    // Side power & volume buttons
+    const powerBtnGeo = new THREE.BoxGeometry(0.022, 0.22, 0.024);
+    const powerBtn = new THREE.Mesh(powerBtnGeo, phoneBodyMat);
+    powerBtn.position.set(0.495, 0.24, 0);
+    phoneGroup.add(powerBtn);
 
-    // Phone front dark glass bezel
-    const phoneBezelShape = createRoundedRectShape(0.90, 1.92, 0.12);
+    const volBtnGeo = new THREE.BoxGeometry(0.022, 0.13, 0.024);
+    [0.34, 0.16].forEach((vy) => {
+      const vb = new THREE.Mesh(volBtnGeo, phoneBodyMat);
+      vb.position.set(-0.495, vy, 0);
+      phoneGroup.add(vb);
+    });
+    disposables.push(powerBtnGeo, volBtnGeo);
+
+    // Front glass bezel
+    const phoneBezelShape = createRoundedRectShape(0.91, 1.93, 0.125);
     const phoneBezelGeo = new THREE.ShapeGeometry(phoneBezelShape);
     const phoneBezel = new THREE.Mesh(phoneBezelGeo, darkGlassMat);
     phoneBezel.position.set(0, 0, 0.051);
     phoneGroup.add(phoneBezel);
     disposables.push(phoneBezelGeo);
 
-    // Phone OLED screen
-    const phoneScreenShape = createRoundedRectShape(0.84, 1.85, 0.10);
+    // Sharp OLED display
+    const phoneScreenShape = createRoundedRectShape(0.86, 1.87, 0.105);
     const phoneScreenGeo = new THREE.ShapeGeometry(phoneScreenShape);
-    // Normalize UVs for ShapeGeometry so the canvas texture maps 0..1 cleanly
     const posAttr = phoneScreenGeo.attributes.position;
     const uvArr = new Float32Array(posAttr.count * 2);
     for (let i = 0; i < posAttr.count; i++) {
-      uvArr[i * 2] = (posAttr.getX(i) + 0.42) / 0.84;
-      uvArr[i * 2 + 1] = (posAttr.getY(i) + 0.925) / 1.85;
+      uvArr[i * 2] = (posAttr.getX(i) + 0.43) / 0.86;
+      uvArr[i * 2 + 1] = (posAttr.getY(i) + 0.935) / 1.87;
     }
     phoneScreenGeo.setAttribute('uv', new THREE.BufferAttribute(uvArr, 2));
 
@@ -300,50 +365,64 @@ export function HeroDeviceShowcase() {
       map: phoneTex,
       emissiveMap: phoneTex,
       emissive: new THREE.Color(0xffffff),
-      emissiveIntensity: 0.92,
+      emissiveIntensity: 0.82,
       roughness: 0.14,
-      metalness: 0.05,
+      metalness: 0.04,
     });
     const phoneScreen = new THREE.Mesh(phoneScreenGeo, phoneScreenMat);
     phoneScreen.position.set(0, 0, 0.053);
     phoneGroup.add(phoneScreen);
     disposables.push(phoneScreenGeo, phoneScreenMat);
 
-    // Phone screen glossy glass layer
+    // Phone glossy glass sheen
     const phoneGlare = new THREE.Mesh(phoneScreenGeo, screenGlareMat);
-    phoneGlare.position.set(0, 0, 0.055);
+    phoneGlare.position.set(0, 0, 0.056);
     phoneGroup.add(phoneGlare);
 
-    // ==================== 3. CONTACT SHADOWS ====================
-    const laptopShadowGeo = new THREE.PlaneGeometry(4.4, 3.0);
-    const laptopShadowMat = new THREE.MeshBasicMaterial({
+    // ==================== 3. REAL SHADOWS & AMBIENT OCCLUSION ====================
+    const shadowFloorGeo = new THREE.PlaneGeometry(12, 10);
+    const shadowFloorMat = new THREE.ShadowMaterial({ opacity: 0.38 });
+    const shadowFloor = new THREE.Mesh(shadowFloorGeo, shadowFloorMat);
+    shadowFloor.rotation.x = -Math.PI / 2;
+    shadowFloor.position.set(0, -1.42, 0.2);
+    shadowFloor.receiveShadow = true;
+    scene.add(shadowFloor);
+
+    const laptopAoGeo = new THREE.PlaneGeometry(4.5, 3.1);
+    const laptopAoMat = new THREE.MeshBasicMaterial({
       map: shadowTex,
       transparent: true,
-      opacity: 0.72,
+      opacity: 0.78,
       depthWrite: false,
     });
-    const laptopShadow = new THREE.Mesh(laptopShadowGeo, laptopShadowMat);
-    laptopShadow.rotation.x = -Math.PI / 2;
-    laptopShadow.position.set(-0.2, -1.48, 0.0);
-    scene.add(laptopShadow);
+    const laptopAo = new THREE.Mesh(laptopAoGeo, laptopAoMat);
+    laptopAo.rotation.x = -Math.PI / 2;
+    laptopAo.position.set(-0.28, -1.41, 0.05);
+    scene.add(laptopAo);
 
-    const phoneShadowGeo = new THREE.PlaneGeometry(1.6, 1.2);
-    const phoneShadowMat = new THREE.MeshBasicMaterial({
+    const phoneAoGeo = new THREE.PlaneGeometry(1.5, 1.15);
+    const phoneAoMat = new THREE.MeshBasicMaterial({
       map: shadowTex,
       transparent: true,
-      opacity: 0.65,
+      opacity: 0.7,
       depthWrite: false,
     });
-    const phoneShadow = new THREE.Mesh(phoneShadowGeo, phoneShadowMat);
-    phoneShadow.rotation.x = -Math.PI / 2;
-    phoneShadow.position.set(1.36, -1.48, 1.08);
-    scene.add(phoneShadow);
-    disposables.push(laptopShadowGeo, laptopShadowMat, phoneShadowGeo, phoneShadowMat);
+    const phoneAo = new THREE.Mesh(phoneAoGeo, phoneAoMat);
+    phoneAo.rotation.x = -Math.PI / 2;
+    phoneAo.position.set(1.18, -1.41, 1.14);
+    scene.add(phoneAo);
+    disposables.push(
+      shadowFloorGeo,
+      shadowFloorMat,
+      laptopAoGeo,
+      laptopAoMat,
+      phoneAoGeo,
+      phoneAoMat
+    );
 
-    // Responsive sizing
     const handleResize = () => {
       const w = container.clientWidth || 640;
-      const h = container.clientHeight || 490;
+      const h = container.clientHeight || 500;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
@@ -364,7 +443,6 @@ export function HeroDeviceShowcase() {
       };
     }
 
-    // Pointer tracking for subtle independent mouse-responsive 3D rotation
     let targetX = 0;
     let targetY = 0;
     let curX = 0;
@@ -393,48 +471,44 @@ export function HeroDeviceShowcase() {
     const animate = (now: number) => {
       const elapsed = (now - startTime) * 0.001;
 
-      // Smooth cubic ease-out entrance over 1.05s
-      const rawEnter = Math.min(1, elapsed / 1.05);
+      const rawEnter = Math.min(1, elapsed / 1.0);
       const enter = 1 - Math.pow(1 - rawEnter, 3);
-      const enterOffset = (1 - enter) * 0.45;
+      const enterOffset = (1 - enter) * 0.35;
 
-      // Damped mouse interpolation
-      curX += (targetX - curX) * 0.055;
-      curY += (targetY - curY) * 0.055;
+      curX += (targetX - curX) * 0.05;
+      curY += (targetY - curY) * 0.05;
 
-      // Independent floating motion + subtle parallax
-      const laptopFloatY = Math.sin(elapsed * 1.15) * 0.065;
-      const phoneFloatY = Math.sin(elapsed * 1.45 + 1.4) * 0.08;
+      // Subtle independent floating motion
+      const laptopFloatY = Math.sin(elapsed * 1.05) * 0.045;
+      const phoneFloatY = Math.sin(elapsed * 1.32 + 1.5) * 0.058;
 
       laptopGroup.position.set(
-        laptopBasePos.x + curX * 0.05,
+        laptopBasePos.x + curX * 0.035,
         laptopBasePos.y + laptopFloatY - enterOffset,
         laptopBasePos.z
       );
       laptopGroup.rotation.set(
-        laptopBaseRot.x + curY * 0.07 + (1 - enter) * 0.14,
-        laptopBaseRot.y + curX * 0.14 - (1 - enter) * 0.18,
-        laptopBaseRot.z + Math.sin(elapsed * 0.7) * 0.012
+        laptopBaseRot.x + curY * 0.05 + (1 - enter) * 0.1,
+        laptopBaseRot.y + curX * 0.1 - (1 - enter) * 0.12,
+        laptopBaseRot.z + Math.sin(elapsed * 0.65) * 0.008
       );
 
       phoneGroup.position.set(
-        phoneBasePos.x + curX * 0.11,
-        phoneBasePos.y + phoneFloatY - enterOffset * 1.25,
+        phoneBasePos.x + curX * 0.08,
+        phoneBasePos.y + phoneFloatY - enterOffset * 1.2,
         phoneBasePos.z
       );
       phoneGroup.rotation.set(
-        phoneBaseRot.x + curY * 0.1 + (1 - enter) * 0.16,
-        phoneBaseRot.y + curX * 0.22 - (1 - enter) * 0.22,
-        phoneBaseRot.z + Math.cos(elapsed * 0.9) * 0.018
+        phoneBaseRot.x + curY * 0.08 + (1 - enter) * 0.12,
+        phoneBaseRot.y + curX * 0.16 - (1 - enter) * 0.16,
+        phoneBaseRot.z + Math.cos(elapsed * 0.8) * 0.012
       );
 
-      // Contact shadow breathing
-      laptopShadowMat.opacity = 0.72 - laptopFloatY * 1.4;
-      phoneShadowMat.opacity = 0.65 - phoneFloatY * 1.4;
+      laptopAoMat.opacity = 0.78 - laptopFloatY * 1.2;
+      phoneAoMat.opacity = 0.7 - phoneFloatY * 1.2;
 
-      // Gentle studio lighting transitions
-      purpleLight.intensity = 22 + Math.sin(elapsed * 0.9) * 3.5;
-      orangeLight.intensity = 16 + Math.cos(elapsed * 1.1) * 2.5;
+      purpleKey.intensity = 20 + Math.sin(elapsed * 0.85) * 2.5;
+      orangeRim.intensity = 13 + Math.cos(elapsed * 1.05) * 2.0;
 
       renderer.render(scene, camera);
       rafId = window.requestAnimationFrame(animate);

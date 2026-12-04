@@ -157,7 +157,7 @@ export function Hero() {
 
           {/* Cinematic 3D Laptop & Smartphone Product Showcase */}
           <div data-enter className="lg:col-span-6">
-            <div className="relative h-[340px] w-full sm:h-[420px] lg:h-[500px]">
+            <div className="relative h-[360px] w-full sm:h-[440px] lg:h-[540px]">
               <HeroDeviceShowcase />
             </div>
           </div>
