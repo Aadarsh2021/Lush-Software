@@ -100,10 +100,10 @@ export function HeroDeviceShowcase() {
     roomEnv.dispose();
     pmremGenerator.dispose();
 
-    // Closer camera (~28% larger composition) framed cleanly inside right column
+    // Closer camera framed for full-bleed right-side studio showcase
     const camera = new THREE.PerspectiveCamera(33, width / height, 0.1, 100);
-    camera.position.set(0.22, 0.62, 6.15);
-    camera.lookAt(0.14, 0.06, 0.15);
+    camera.position.set(0.12, 0.56, 5.55);
+    camera.lookAt(0.12, 0.08, 0.12);
 
     // Studio & Brand Lighting: deep plum atmosphere, #5145CD purple key, #F36B21 subtle orange rim
     const ambient = new THREE.AmbientLight(0xdcd6ff, 0.35);
@@ -272,7 +272,7 @@ export function HeroDeviceShowcase() {
       map: laptopTex,
       emissiveMap: laptopTex,
       emissive: new THREE.Color(0xffffff),
-      emissiveIntensity: 0.78,
+      emissiveIntensity: 0.62,
       roughness: 0.15,
       metalness: 0.04,
     });
@@ -365,7 +365,7 @@ export function HeroDeviceShowcase() {
       map: phoneTex,
       emissiveMap: phoneTex,
       emissive: new THREE.Color(0xffffff),
-      emissiveIntensity: 0.82,
+      emissiveIntensity: 0.66,
       roughness: 0.14,
       metalness: 0.04,
     });

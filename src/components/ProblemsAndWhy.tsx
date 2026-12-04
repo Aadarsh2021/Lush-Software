@@ -5,11 +5,15 @@ import { SpotlightCard } from './SpotlightCard';
 
 export function ProblemsAndWhy() {
   return (
-    <section className="border-b border-[#E8E7EF] bg-[#FAFAFC] py-16 sm:py-24">
+    <section className="border-b border-[#E8E7EF] bg-[#FAFAFC] py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-stretch">
           <Reveal direction="left" className="lg:col-span-6">
-            <h2 className="text-2xl font-bold text-[#171923] sm:text-3xl">
+            <p className="inline-flex items-center gap-2 font-['JetBrains_Mono'] text-xs font-semibold uppercase tracking-wider text-[#5145CD]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#F36B21]" aria-hidden="true" />
+              01 / Capabilities
+            </p>
+            <h2 className="mt-2.5 text-2xl font-bold text-[#171923] sm:text-3xl">
               Problems we solve
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[#626274] sm:text-base">

@@ -61,8 +61,8 @@ export function Hero() {
       />
 
       <div className="relative mx-auto my-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-10">
-          <div className="lg:col-span-6">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
+          <div className="relative z-10 lg:col-span-6 lg:pr-4">
             <p
               data-enter
               className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1 font-['JetBrains_Mono'] text-xs font-medium text-[#C4BFFF]"
@@ -155,9 +155,9 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Cinematic 3D Laptop & Smartphone Product Showcase */}
+          {/* Full-Bleed Right 3D Laptop & Smartphone Product Showcase */}
           <div data-enter className="lg:col-span-6">
-            <div className="relative h-[360px] w-full sm:h-[440px] lg:h-[540px]">
+            <div className="relative h-[360px] w-full sm:h-[440px] lg:h-[600px] lg:w-[50vw]">
               <HeroDeviceShowcase />
             </div>
           </div>

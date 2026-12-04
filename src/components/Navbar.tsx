@@ -99,7 +99,11 @@ export function Navbar() {
         <div className="hidden items-center md:flex">
           <a
             href="#contact"
-            className="inline-flex min-h-10 items-center justify-center rounded-lg bg-[#F36B21] px-4 py-2 text-sm font-semibold text-white shadow-sm shadow-[#F36B21]/25 transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#D95914] active:translate-y-0"
+            className={`inline-flex min-h-10 items-center justify-center rounded-full px-5 py-2 text-sm font-semibold transition-all duration-150 ${
+              pastHero
+                ? 'bg-[#171923] text-white hover:bg-[#5145CD]'
+                : 'border border-white/25 bg-white/5 text-white hover:border-[#F36B21] hover:bg-[#F36B21]'
+            }`}
           >
             Start a Project
           </a>

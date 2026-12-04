@@ -162,11 +162,15 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
   };
 
   return (
-    <section id="services" className="border-b border-[#E8E7EF] bg-white py-16 sm:py-24">
+    <section id="services" className="border-b border-[#E8E7EF] bg-white py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Reveal className="flex flex-col justify-between gap-4 border-b border-[#E8E7EF] pb-8 sm:flex-row sm:items-end">
           <div className="max-w-2xl">
-            <h2 className="text-3xl font-bold text-[#171923] sm:text-4xl">Services</h2>
+            <p className="inline-flex items-center gap-2 font-['JetBrains_Mono'] text-xs font-semibold uppercase tracking-wider text-[#5145CD]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#F36B21]" aria-hidden="true" />
+              02 / Services
+            </p>
+            <h2 className="mt-2.5 text-3xl font-bold text-[#171923] sm:text-4xl">Services</h2>
             <p className="mt-2.5 text-base leading-relaxed text-[#626274]">
               Focused engineering across business websites, online storefronts, custom web
               applications, and mobile apps.

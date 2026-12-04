@@ -11,10 +11,14 @@ interface PricingSectionProps {
 
 export function PricingSection({ onSelectPackage }: PricingSectionProps) {
   return (
-    <section id="pricing" className="border-b border-[#E8E7EF] bg-[#FAFAFC] py-16 sm:py-24">
+    <section id="pricing" className="border-b border-[#E8E7EF] bg-[#FAFAFC] py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Reveal className="max-w-2xl">
-          <h2 className="text-3xl font-bold text-[#171923] sm:text-4xl">
+          <p className="inline-flex items-center gap-2 font-['JetBrains_Mono'] text-xs font-semibold uppercase tracking-wider text-[#5145CD]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#F36B21]" aria-hidden="true" />
+            03 / Packages
+          </p>
+          <h2 className="mt-2.5 text-3xl font-bold text-[#171923] sm:text-4xl">
             Packages &amp; Pricing
           </h2>
           <p className="mt-3 text-base leading-relaxed text-[#626274]">
