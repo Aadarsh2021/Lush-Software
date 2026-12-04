@@ -171,3 +171,19 @@
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
+
+.luxury-section-seam {
+  position: relative;
+  border-bottom: 1px solid #3a3128;
+}
+
+.luxury-section-seam::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent 0%, rgba(215, 185, 141, 0.55) 50%, transparent 100%);
+}

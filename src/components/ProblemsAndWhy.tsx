@@ -5,7 +5,7 @@ import { SpotlightCard } from './SpotlightCard';
 
 export function ProblemsAndWhy() {
   return (
-    <section className="border-b border-[#2C2620] bg-[#151311] py-12 sm:py-16">
+    <section className="luxury-section-seam bg-[#1A1714] py-12 sm:py-16">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
           <Reveal direction="left" className="lg:col-span-6">

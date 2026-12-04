@@ -131,7 +131,7 @@ export function ContactSection({
   };
 
   return (
-    <section id="contact" className="border-b border-[#2C2620] bg-[#181512] py-20 sm:py-28">
+    <section id="contact" className="luxury-section-seam bg-[#0F0E0C] py-20 sm:py-28">
       <div className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
         <Reveal direction="left" className="lg:col-span-5">
           <p className="inline-flex items-center gap-2 font-['JetBrains_Mono'] text-xs font-semibold uppercase tracking-wider text-[#D7B98D]">

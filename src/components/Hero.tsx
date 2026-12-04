@@ -53,7 +53,7 @@ export function Hero() {
     <section
       ref={heroRef}
       id="top"
-      className="relative flex h-[calc(100svh-4.75rem)] min-h-[34rem] flex-col justify-between overflow-hidden border-b border-[#2C2620] bg-[#151311] py-5 text-[#F7F2EA] sm:py-6 md:h-[calc(100svh-4rem)] md:min-h-[38rem] md:py-7"
+      className="luxury-section-seam relative flex h-[calc(100svh-4.75rem)] min-h-[34rem] flex-col justify-between overflow-hidden bg-[#12100E] py-5 text-[#F7F2EA] sm:py-6 md:h-[calc(100svh-4rem)] md:min-h-[38rem] md:py-7"
     >
       <div ref={mediaRef} aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div className="luxury-hero__image absolute inset-0 w-full opacity-90" />
