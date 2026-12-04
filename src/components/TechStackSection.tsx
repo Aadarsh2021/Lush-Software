@@ -57,8 +57,8 @@ export function TechStackSection() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Reveal className="flex flex-col justify-between gap-4 border-b border-[#2C2620] pb-5 md:flex-row md:items-end">
           <div className="max-w-xl">
-            <p className="inline-flex items-center gap-2 font-['JetBrains_Mono'] text-[11px] font-semibold uppercase tracking-[0.18em] text-[#D7B98D]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#D7B98D]" aria-hidden="true" />
+            <p className="inline-flex items-center gap-2 font-['JetBrains_Mono'] text-[11px] font-semibold uppercase tracking-[0.18em] text-[#F2D06B]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#F2D06B]" aria-hidden="true" />
               02 / Tech Stack
             </p>
             <h2 className="mt-2 text-2xl font-bold text-[#F7F2EA] sm:text-3xl">
@@ -68,7 +68,7 @@ export function TechStackSection() {
 
           <a
             href="#contact"
-            className="inline-flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-full border border-[#6B6257] bg-white/[0.03] px-5 py-2 text-xs font-semibold text-[#F7F2EA] transition-all duration-150 hover:border-[#D7B98D] hover:bg-[#D7B98D] hover:text-[#151311] active:scale-[0.98]"
+            className="inline-flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-full border border-[#6B6257] bg-white/[0.03] px-5 py-2 text-xs font-semibold text-[#F7F2EA] transition-all duration-150 hover:border-[#F2D06B] hover:bg-[#F2D06B] hover:text-[#151311] active:scale-[0.98]"
           >
             <span>Discuss Architecture</span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -100,19 +100,19 @@ export function TechStackSection() {
                   onKeyDown={(e) => handleKeyDown(e, idx)}
                   className={`relative flex items-center gap-3.5 overflow-hidden rounded-xl border px-4 py-3.5 text-left transition-all duration-200 ${
                     isSelected
-                      ? 'border-[#D7B98D]/75 bg-[#1D1915] text-[#F7F2EA] shadow-[0_0_24px_rgba(215,185,141,0.14)]'
-                      : 'border-[#2C2620] bg-[#151311] text-[#8E867B] hover:border-[#D7B98D]/40 hover:text-[#F7F2EA]'
+                      ? 'border-[#F2D06B]/75 bg-[#1D1915] text-[#F7F2EA] shadow-[0_0_24px_rgba(215,185,141,0.14)]'
+                      : 'border-[#2C2620] bg-[#151311] text-[#8E867B] hover:border-[#F2D06B]/40 hover:text-[#F7F2EA]'
                   }`}
                 >
                   {isSelected && (
                     <span
                       aria-hidden="true"
-                      className="absolute inset-y-2 left-0 w-[3px] rounded-r-full bg-[#D7B98D]"
+                      className="absolute inset-y-2 left-0 w-[3px] rounded-r-full bg-[#F2D06B]"
                     />
                   )}
                   <span
                     className={`font-['JetBrains_Mono'] text-xs font-semibold tabular-nums ${
-                      isSelected ? 'text-[#D7B98D]' : 'text-[#6B6257]'
+                      isSelected ? 'text-[#F2D06B]' : 'text-[#6B6257]'
                     }`}
                   >
                     0{idx + 1}
@@ -136,7 +136,7 @@ export function TechStackSection() {
             <div className="flex items-start justify-between gap-4">
               <div>
                 <div className="flex items-baseline gap-2.5">
-                  <span className="font-['JetBrains_Mono'] text-sm font-semibold tabular-nums text-[#D7B98D]">
+                  <span className="font-['JetBrains_Mono'] text-sm font-semibold tabular-nums text-[#F2D06B]">
                     0{(activeIndex >= 0 ? activeIndex : 0) + 1}
                   </span>
                   <h3 className="text-xl font-bold text-[#F7F2EA]">{activeGroup.category}</h3>
@@ -145,7 +145,7 @@ export function TechStackSection() {
                   {activeGroup.tagline}
                 </p>
               </div>
-              <span className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#2C2620] bg-[#1D1915] text-[#D7B98D] sm:flex">
+              <span className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#2C2620] bg-[#1D1915] text-[#F2D06B] sm:flex">
                 <ActiveCategoryIcon className="h-4 w-4" aria-hidden="true" />
               </span>
             </div>
@@ -156,9 +156,9 @@ export function TechStackSection() {
                 return (
                   <div
                     key={tech.name}
-                    className="flex items-center gap-3.5 rounded-xl border border-[#2C2620] bg-[#1D1915] px-4 py-3 transition-colors duration-150 hover:border-[#D7B98D]/45"
+                    className="flex items-center gap-3.5 rounded-xl border border-[#2C2620] bg-[#1D1915] px-4 py-3 transition-colors duration-150 hover:border-[#F2D06B]/45"
                   >
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#2C2620] bg-[#151311] text-[#D7B98D]">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#2C2620] bg-[#151311] text-[#F2D06B]">
                       <TechIcon className="h-4 w-4" aria-hidden="true" />
                     </span>
                     <div className="min-w-0">

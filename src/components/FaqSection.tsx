@@ -13,11 +13,11 @@ export function FaqSection() {
   };
 
   return (
-    <section id="faq" className="luxury-section-seam bg-[#1A1714] py-10 sm:py-14">
+    <section id="faq" className="luxury-section-seam bg-gradient-to-b from-[#0F0C08]/70 via-[#19130A]/60 to-[#0B0907]/75 py-10 sm:py-14">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
         <Reveal direction="left" className="lg:col-span-4">
-          <p className="inline-flex items-center gap-2 font-['JetBrains_Mono'] text-xs font-semibold uppercase tracking-wider text-[#D7B98D]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#D7B98D]" aria-hidden="true" />
+          <p className="inline-flex items-center gap-2 font-['JetBrains_Mono'] text-xs font-semibold uppercase tracking-wider text-[#F2D06B]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#F2D06B]" aria-hidden="true" />
             05 / FAQ
           </p>
           <h2 className="mt-2 text-2xl font-bold text-[#F7F2EA] sm:text-3xl">
@@ -48,7 +48,7 @@ export function FaqSection() {
                     >
                       <span>{faq.question}</span>
                       {isOpen ? (
-                        <Minus className="h-4 w-4 shrink-0 text-[#D7B98D]" aria-hidden="true" />
+                        <Minus className="h-4 w-4 shrink-0 text-[#F2D06B]" aria-hidden="true" />
                       ) : (
                         <Plus className="h-4 w-4 shrink-0 text-[#B9B0A4]" aria-hidden="true" />
                       )}

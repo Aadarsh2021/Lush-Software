@@ -29,8 +29,8 @@ export function Footer() {
         {/* Top Editorial CTA Band */}
         <div className="grid items-end gap-6 pb-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <p className="inline-flex items-center gap-2 font-['JetBrains_Mono'] text-[11px] font-semibold uppercase tracking-[0.18em] text-[#D7B98D]">
-              <span className="h-1.5 w-1.5 bg-[#D7B98D]" aria-hidden="true" />
+            <p className="inline-flex items-center gap-2 font-['JetBrains_Mono'] text-[11px] font-semibold uppercase tracking-[0.18em] text-[#F2D06B]">
+              <span className="h-1.5 w-1.5 bg-[#F2D06B]" aria-hidden="true" />
               <span>LUSH SOFTWARE DEVELOPMENT &middot; DIGITAL STUDIO</span>
             </p>
             <h2 className="mt-4 font-['Schibsted_Grotesk'] text-4xl font-bold leading-[1.05] tracking-tight text-[#F7F2EA] sm:text-5xl">
@@ -43,17 +43,17 @@ export function Footer() {
           <div className="lg:col-span-5 lg:flex lg:justify-end">
             <a
               href="#contact"
-              className="group flex w-full max-w-sm items-center justify-between rounded-full border border-[#2C2620] bg-[#1A1714] px-7 py-4 transition-colors duration-200 hover:border-[#D7B98D]"
+              className="group flex w-full max-w-sm items-center justify-between rounded-full border border-[#2C2620] bg-[#1A1714] px-7 py-4 transition-colors duration-200 hover:border-[#F2D06B]"
             >
               <div>
                 <span className="block font-['JetBrains_Mono'] text-[10px] font-semibold uppercase tracking-[0.18em] text-[#B9B0A4]">
                   HAVE A PROJECT IN MIND?
                 </span>
-                <span className="mt-0.5 block text-lg font-bold text-[#F7F2EA] group-hover:text-[#D7B98D]">
+                <span className="mt-0.5 block text-lg font-bold text-[#F7F2EA] group-hover:text-[#F2D06B]">
                   Let&apos;s talk
                 </span>
               </div>
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F7F2EA] text-[#151311] transition-colors duration-200 group-hover:bg-[#D7B98D]">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F7F2EA] text-[#151311] transition-colors duration-200 group-hover:bg-[#F2D06B]">
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </span>
             </a>
@@ -72,7 +72,7 @@ export function Footer() {
                 aria-hidden="true"
                 className="shrink-0"
               >
-                <rect width="36" height="36" rx="8" fill="#D7B98D" />
+                <rect width="36" height="36" rx="8" fill="#F2D06B" />
                 <path d="M11 9.5V26.5H25V22.5H15.5V9.5H11Z" fill="#151311" />
                 <rect x="20.5" y="9.5" width="4.5" height="4.5" rx="1" fill="#6B4F34" />
               </svg>
@@ -100,7 +100,7 @@ export function Footer() {
                   href={COMPANY.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[#2C2620] bg-[#1A1714] px-4 py-2 text-xs font-medium text-[#F7F2EA] transition-colors hover:border-[#D7B98D] hover:text-[#D7B98D]"
+                  className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[#2C2620] bg-[#1A1714] px-4 py-2 text-xs font-medium text-[#F7F2EA] transition-colors hover:border-[#F2D06B] hover:text-[#F2D06B]"
                 >
                   <span>Instagram</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -109,7 +109,7 @@ export function Footer() {
                   href={COMPANY.whatsappBaseUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[#2C2620] bg-[#1A1714] px-4 py-2 text-xs font-medium text-[#F7F2EA] transition-colors hover:border-[#D7B98D] hover:text-[#D7B98D]"
+                  className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[#2C2620] bg-[#1A1714] px-4 py-2 text-xs font-medium text-[#F7F2EA] transition-colors hover:border-[#F2D06B] hover:text-[#F2D06B]"
                 >
                   <span>WhatsApp</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -119,7 +119,7 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-4">
-            <h3 className="font-['JetBrains_Mono'] text-xs font-semibold uppercase tracking-[0.18em] text-[#D7B98D]">
+            <h3 className="font-['JetBrains_Mono'] text-xs font-semibold uppercase tracking-[0.18em] text-[#F2D06B]">
               GET IN TOUCH
             </h3>
             <ul className="mt-4 space-y-3.5 text-sm text-[#F7F2EA]">
@@ -127,9 +127,9 @@ export function Footer() {
                 <li key={phone.href}>
                   <a
                     href={phone.href}
-                    className="inline-flex items-center gap-3 transition-colors hover:text-[#D7B98D]"
+                    className="inline-flex items-center gap-3 transition-colors hover:text-[#F2D06B]"
                   >
-                    <Phone className="h-4 w-4 shrink-0 text-[#D7B98D]" aria-hidden="true" />
+                    <Phone className="h-4 w-4 shrink-0 text-[#F2D06B]" aria-hidden="true" />
                     <span className="font-['JetBrains_Mono'] tabular-nums text-xs">
                       {phone.display}
                     </span>
@@ -141,9 +141,9 @@ export function Footer() {
                   href={COMPANY.whatsappBaseUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-3 transition-colors hover:text-[#D7B98D]"
+                  className="inline-flex items-center gap-3 transition-colors hover:text-[#F2D06B]"
                 >
-                  <MessageCircle className="h-4 w-4 shrink-0 text-[#D7B98D]" aria-hidden="true" />
+                  <MessageCircle className="h-4 w-4 shrink-0 text-[#F2D06B]" aria-hidden="true" />
                   <span className="text-xs">WhatsApp {COMPANY.phones[0].display}</span>
                 </a>
               </li>
@@ -152,9 +152,9 @@ export function Footer() {
                   href={COMPANY.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-start gap-3 text-xs leading-relaxed text-[#B9B0A4] transition-colors hover:text-[#D7B98D]"
+                  className="inline-flex items-start gap-3 text-xs leading-relaxed text-[#B9B0A4] transition-colors hover:text-[#F2D06B]"
                 >
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#D7B98D]" aria-hidden="true" />
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#F2D06B]" aria-hidden="true" />
                   <span>{COMPANY.fullAddress}</span>
                 </a>
               </li>
@@ -162,7 +162,7 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-3">
-            <h3 className="font-['JetBrains_Mono'] text-xs font-semibold uppercase tracking-[0.18em] text-[#D7B98D]">
+            <h3 className="font-['JetBrains_Mono'] text-xs font-semibold uppercase tracking-[0.18em] text-[#F2D06B]">
               EXPLORE
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
@@ -170,7 +170,7 @@ export function Footer() {
                 <li key={item.href}>
                   <a
                     href={item.href}
-                    className="inline-flex items-baseline gap-3 text-[#B9B0A4] transition-colors hover:text-[#D7B98D]"
+                    className="inline-flex items-baseline gap-3 text-[#B9B0A4] transition-colors hover:text-[#F2D06B]"
                   >
                     <span className="font-['JetBrains_Mono'] text-[11px] text-[#6B6257]">
                       {item.num}
@@ -190,7 +190,7 @@ export function Footer() {
           </p>
           <a
             href="#top"
-            className="inline-flex items-center gap-1.5 text-[#F7F2EA] transition-colors hover:text-[#D7B98D]"
+            className="inline-flex items-center gap-1.5 text-[#F7F2EA] transition-colors hover:text-[#F2D06B]"
           >
             <span>Back to top</span>
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

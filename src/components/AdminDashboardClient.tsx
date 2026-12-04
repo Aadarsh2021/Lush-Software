@@ -305,13 +305,13 @@ export function AdminDashboardClient({ adminEmail }: AdminDashboardClientProps) 
   const payTotalPages = Math.max(1, Math.ceil(paymentsTotal / PAGE_SIZE));
 
   return (
-    <div className="min-h-screen bg-[#12100E] text-[#F7F2EA]">
+    <div className="min-h-screen bg-[#090806]/65 text-[#F7F2EA]">
       <header className="border-b border-[#2C2620] bg-[#151311]">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-4">
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 font-['JetBrains_Mono'] text-xs text-[#B9B0A4] hover:text-[#D7B98D]"
+              className="inline-flex items-center gap-1.5 font-['JetBrains_Mono'] text-xs text-[#B9B0A4] hover:text-[#F2D06B]"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Site</span>
@@ -327,7 +327,7 @@ export function AdminDashboardClient({ adminEmail }: AdminDashboardClientProps) 
             <button
               type="button"
               onClick={() => void loadData()}
-              className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[#2C2620] bg-[#1A1714] px-4 py-2 text-xs font-semibold text-[#F7F2EA] hover:border-[#D7B98D]"
+              className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[#2C2620] bg-[#1A1714] px-4 py-2 text-xs font-semibold text-[#F7F2EA] hover:border-[#F2D06B]"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
               <span>Refresh</span>
@@ -335,7 +335,7 @@ export function AdminDashboardClient({ adminEmail }: AdminDashboardClientProps) 
             <button
               type="button"
               onClick={handleLogout}
-              className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[#6B6257] bg-white/[0.03] px-4 py-2 text-xs font-semibold text-[#F7F2EA] hover:border-[#D7B98D] hover:bg-[#D7B98D] hover:text-[#151311]"
+              className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[#6B6257] bg-white/[0.03] px-4 py-2 text-xs font-semibold text-[#F7F2EA] hover:border-[#F2D06B] hover:bg-[#F2D06B] hover:text-[#151311]"
             >
               <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Sign Out</span>
@@ -346,16 +346,16 @@ export function AdminDashboardClient({ adminEmail }: AdminDashboardClientProps) 
 
       <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
         {tableMissing && (
-          <div className="mb-6 rounded-2xl border border-[#D7B98D]/45 bg-[#1E1A16] p-5 text-sm">
+          <div className="mb-6 rounded-2xl border border-[#F2D06B]/45 bg-gradient-to-br from-[#17130E]/95 via-[#120F0B]/95 to-[#1C160D]/90 p-5 text-sm">
             <div className="flex items-start gap-3">
-              <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[#D7B98D]" />
+              <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[#F2D06B]" />
               <div>
                 <h2 className="font-bold text-[#F7F2EA]">Supabase Tables Not Created Yet</h2>
                 <p className="mt-1 text-xs leading-relaxed text-[#B9B0A4]">
-                  Run the SQL in <code className="text-[#D7B98D]">supabase/schema.sql</code> inside
+                  Run the SQL in <code className="text-[#F2D06B]">supabase/schema.sql</code> inside
                   your Supabase SQL Editor to create the{' '}
-                  <code className="text-[#D7B98D]">enquiries</code> and{' '}
-                  <code className="text-[#D7B98D]">payments</code> tables, then click Refresh.
+                  <code className="text-[#F2D06B]">enquiries</code> and{' '}
+                  <code className="text-[#F2D06B]">payments</code> tables, then click Refresh.
                 </p>
               </div>
             </div>
@@ -363,7 +363,7 @@ export function AdminDashboardClient({ adminEmail }: AdminDashboardClientProps) 
         )}
 
         {error && (
-          <div className="mb-6 rounded-2xl border border-red-400/35 bg-[#1E1A16] p-4 text-xs text-red-300">
+          <div className="mb-6 rounded-2xl border border-red-400/35 bg-gradient-to-br from-[#17130E]/95 via-[#120F0B]/95 to-[#1C160D]/90 p-4 text-xs text-red-300">
             {error}
           </div>
         )}
@@ -377,14 +377,14 @@ export function AdminDashboardClient({ adminEmail }: AdminDashboardClientProps) 
             <p className="mt-2 font-['Schibsted_Grotesk'] text-3xl font-bold tabular-nums text-[#F7F2EA]">
               {stats.totalEnquiries}
             </p>
-            <p className="mt-1 text-xs text-[#D7B98D]">{stats.newEnquiries} new awaiting reply</p>
+            <p className="mt-1 text-xs text-[#F2D06B]">{stats.newEnquiries} new awaiting reply</p>
           </div>
 
           <div className="rounded-2xl border border-[#2C2620] bg-[#1A1714] p-5">
             <span className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-wider text-[#B9B0A4]">
               Paid Amount
             </span>
-            <p className="mt-2 font-['Schibsted_Grotesk'] text-3xl font-bold tabular-nums text-[#D7B98D]">
+            <p className="mt-2 font-['Schibsted_Grotesk'] text-3xl font-bold tabular-nums text-[#F2D06B]">
               ₹{stats.paidTotal.toLocaleString('en-IN')}
             </p>
             <p className="mt-1 text-xs text-[#B9B0A4]">{stats.paidCount} payments completed</p>
@@ -419,7 +419,7 @@ export function AdminDashboardClient({ adminEmail }: AdminDashboardClientProps) 
               onClick={() => setActiveTab('enquiries')}
               className={`inline-flex min-h-10 items-center gap-2 rounded-full px-5 py-2 text-xs font-semibold uppercase tracking-wider transition-colors ${
                 activeTab === 'enquiries'
-                  ? 'bg-[#D7B98D] text-[#151311]'
+                  ? 'bg-[#F2D06B] text-[#151311]'
                   : 'border border-[#2C2620] bg-[#1A1714] text-[#B9B0A4] hover:text-[#F7F2EA]'
               }`}
             >
@@ -431,7 +431,7 @@ export function AdminDashboardClient({ adminEmail }: AdminDashboardClientProps) 
               onClick={() => setActiveTab('payments')}
               className={`inline-flex min-h-10 items-center gap-2 rounded-full px-5 py-2 text-xs font-semibold uppercase tracking-wider transition-colors ${
                 activeTab === 'payments'
-                  ? 'bg-[#D7B98D] text-[#151311]'
+                  ? 'bg-[#F2D06B] text-[#151311]'
                   : 'border border-[#2C2620] bg-[#1A1714] text-[#B9B0A4] hover:text-[#F7F2EA]'
               }`}
             >
@@ -444,7 +444,7 @@ export function AdminDashboardClient({ adminEmail }: AdminDashboardClientProps) 
             <button
               type="button"
               onClick={() => setShowAddPayment((prev) => !prev)}
-              className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[#D7B98D] bg-[#D7B98D]/10 px-4 py-2 text-xs font-semibold text-[#D7B98D] hover:bg-[#D7B98D] hover:text-[#151311]"
+              className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[#F2D06B] bg-[#F2D06B]/10 px-4 py-2 text-xs font-semibold text-[#F2D06B] hover:bg-[#F2D06B] hover:text-[#151311]"
             >
               <Plus className="h-3.5 w-3.5" />
               <span>Add Payment Record</span>
@@ -466,7 +466,7 @@ export function AdminDashboardClient({ adminEmail }: AdminDashboardClientProps) 
                   }}
                   className={`rounded-full px-3.5 py-1.5 font-['JetBrains_Mono'] text-xs uppercase ${
                     enquiryFilter === status
-                      ? 'bg-[#D7B98D] font-semibold text-[#151311]'
+                      ? 'bg-[#F2D06B] font-semibold text-[#151311]'
                       : 'border border-[#2C2620] bg-[#1A1714] text-[#B9B0A4]'
                   }`}
                 >
@@ -490,7 +490,7 @@ export function AdminDashboardClient({ adminEmail }: AdminDashboardClientProps) 
                       <div>
                         <div className="flex flex-wrap items-center gap-2.5">
                           <h3 className="text-base font-bold text-[#F7F2EA]">{item.full_name}</h3>
-                          <span className="rounded-full border border-[#D7B98D]/35 bg-[#D7B98D]/10 px-2.5 py-0.5 font-['JetBrains_Mono'] text-[11px] text-[#D7B98D]">
+                          <span className="rounded-full border border-[#F2D06B]/35 bg-[#F2D06B]/10 px-2.5 py-0.5 font-['JetBrains_Mono'] text-[11px] text-[#F2D06B]">
                             {item.service}
                           </span>
                           <span className="font-['JetBrains_Mono'] text-xs text-[#B9B0A4]">
@@ -508,9 +508,9 @@ export function AdminDashboardClient({ adminEmail }: AdminDashboardClientProps) 
                           href={`https://wa.me/${item.phone.replace(/\D/g, '')}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-[#2C2620] bg-[#151311] px-3.5 py-1.5 text-xs font-semibold text-[#F7F2EA] hover:border-[#D7B98D] hover:text-[#D7B98D]"
+                          className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-[#2C2620] bg-[#151311] px-3.5 py-1.5 text-xs font-semibold text-[#F7F2EA] hover:border-[#F2D06B] hover:text-[#F2D06B]"
                         >
-                          <MessageCircle className="h-3.5 w-3.5 text-[#D7B98D]" />
+                          <MessageCircle className="h-3.5 w-3.5 text-[#F2D06B]" />
                           <span>WhatsApp</span>
                         </a>
                         <select
@@ -522,7 +522,7 @@ export function AdminDashboardClient({ adminEmail }: AdminDashboardClientProps) 
                               e.target.value as EnquiryRow['status']
                             )
                           }
-                          className="min-h-9 rounded-full border border-[#2C2620] bg-[#151311] px-3 py-1.5 font-['JetBrains_Mono'] text-xs text-[#F7F2EA] focus:border-[#D7B98D] focus:outline-none"
+                          className="min-h-9 rounded-full border border-[#2C2620] bg-[#151311] px-3 py-1.5 font-['JetBrains_Mono'] text-xs text-[#F7F2EA] focus:border-[#F2D06B] focus:outline-none"
                         >
                           <option value="new">New</option>
                           <option value="contacted">Contacted</option>
@@ -564,7 +564,7 @@ export function AdminDashboardClient({ adminEmail }: AdminDashboardClientProps) 
                     type="button"
                     disabled={enqPage <= 1}
                     onClick={() => setEnqPage((p) => Math.max(1, p - 1))}
-                    className="inline-flex min-h-9 items-center gap-1 rounded-full border border-[#2C2620] bg-[#1A1714] px-3.5 py-1.5 font-semibold text-[#F7F2EA] disabled:cursor-not-allowed disabled:opacity-40 hover:border-[#D7B98D]"
+                    className="inline-flex min-h-9 items-center gap-1 rounded-full border border-[#2C2620] bg-[#1A1714] px-3.5 py-1.5 font-semibold text-[#F7F2EA] disabled:cursor-not-allowed disabled:opacity-40 hover:border-[#F2D06B]"
                   >
                     <ChevronLeft className="h-3.5 w-3.5" />
                     <span>Prev</span>
@@ -576,7 +576,7 @@ export function AdminDashboardClient({ adminEmail }: AdminDashboardClientProps) 
                     type="button"
                     disabled={enqPage >= enqTotalPages}
                     onClick={() => setEnqPage((p) => Math.min(enqTotalPages, p + 1))}
-                    className="inline-flex min-h-9 items-center gap-1 rounded-full border border-[#2C2620] bg-[#1A1714] px-3.5 py-1.5 font-semibold text-[#F7F2EA] disabled:cursor-not-allowed disabled:opacity-40 hover:border-[#D7B98D]"
+                    className="inline-flex min-h-9 items-center gap-1 rounded-full border border-[#2C2620] bg-[#1A1714] px-3.5 py-1.5 font-semibold text-[#F7F2EA] disabled:cursor-not-allowed disabled:opacity-40 hover:border-[#F2D06B]"
                   >
                     <span>Next</span>
                     <ChevronRight className="h-3.5 w-3.5" />
@@ -593,33 +593,33 @@ export function AdminDashboardClient({ adminEmail }: AdminDashboardClientProps) 
             {showAddPayment && (
               <form
                 onSubmit={handleAddPayment}
-                className="mb-6 grid gap-4 rounded-2xl border border-[#D7B98D]/40 bg-[#1A1714] p-5 sm:grid-cols-3"
+                className="mb-6 grid gap-4 rounded-2xl border border-[#F2D06B]/40 bg-[#1A1714] p-5 sm:grid-cols-3"
               >
                 <input
                   required
                   value={clientName}
                   onChange={(e) => setClientName(e.target.value)}
                   placeholder="Client Name *"
-                  className="min-h-10 rounded-xl border border-[#2C2620] bg-[#12100E] px-3 text-sm text-[#F7F2EA]"
+                  className="min-h-10 rounded-xl border border-[#2C2620] bg-[#090806]/65 px-3 text-sm text-[#F7F2EA]"
                 />
                 <input
                   value={clientEmail}
                   onChange={(e) => setClientEmail(e.target.value)}
                   placeholder="Client Email"
-                  className="min-h-10 rounded-xl border border-[#2C2620] bg-[#12100E] px-3 text-sm text-[#F7F2EA]"
+                  className="min-h-10 rounded-xl border border-[#2C2620] bg-[#090806]/65 px-3 text-sm text-[#F7F2EA]"
                 />
                 <input
                   value={clientPhone}
                   onChange={(e) => setClientPhone(e.target.value)}
                   placeholder="Client Phone"
-                  className="min-h-10 rounded-xl border border-[#2C2620] bg-[#12100E] px-3 text-sm text-[#F7F2EA]"
+                  className="min-h-10 rounded-xl border border-[#2C2620] bg-[#090806]/65 px-3 text-sm text-[#F7F2EA]"
                 />
                 <input
                   required
                   value={projectTitle}
                   onChange={(e) => setProjectTitle(e.target.value)}
                   placeholder="Project / Package Title *"
-                  className="min-h-10 rounded-xl border border-[#2C2620] bg-[#12100E] px-3 text-sm text-[#F7F2EA]"
+                  className="min-h-10 rounded-xl border border-[#2C2620] bg-[#090806]/65 px-3 text-sm text-[#F7F2EA]"
                 />
                 <input
                   required
@@ -628,12 +628,12 @@ export function AdminDashboardClient({ adminEmail }: AdminDashboardClientProps) 
                   value={amountInr}
                   onChange={(e) => setAmountInr(e.target.value)}
                   placeholder="Amount (INR) *"
-                  className="min-h-10 rounded-xl border border-[#2C2620] bg-[#12100E] px-3 text-sm text-[#F7F2EA]"
+                  className="min-h-10 rounded-xl border border-[#2C2620] bg-[#090806]/65 px-3 text-sm text-[#F7F2EA]"
                 />
                 <select
                   value={paymentStatus}
                   onChange={(e) => setPaymentStatus(e.target.value as 'pending' | 'paid')}
-                  className="min-h-10 rounded-xl border border-[#2C2620] bg-[#12100E] px-3 text-sm text-[#F7F2EA]"
+                  className="min-h-10 rounded-xl border border-[#2C2620] bg-[#090806]/65 px-3 text-sm text-[#F7F2EA]"
                 >
                   <option value="pending">Pending</option>
                   <option value="paid">Paid</option>
@@ -642,12 +642,12 @@ export function AdminDashboardClient({ adminEmail }: AdminDashboardClientProps) 
                   value={referenceId}
                   onChange={(e) => setReferenceId(e.target.value)}
                   placeholder="Razorpay / UPI Reference ID"
-                  className="min-h-10 rounded-xl border border-[#2C2620] bg-[#12100E] px-3 text-sm text-[#F7F2EA] sm:col-span-2"
+                  className="min-h-10 rounded-xl border border-[#2C2620] bg-[#090806]/65 px-3 text-sm text-[#F7F2EA] sm:col-span-2"
                 />
                 <button
                   type="submit"
                   disabled={savingPayment}
-                  className="min-h-10 rounded-full bg-[#D7B98D] px-5 text-sm font-semibold text-[#151311] hover:bg-[#E6CBA5]"
+                  className="min-h-10 rounded-full bg-[#F2D06B] px-5 text-sm font-semibold text-[#151311] hover:bg-[#FFE48F]"
                 >
                   {savingPayment ? 'Saving…' : 'Save Payment'}
                 </button>
@@ -665,7 +665,7 @@ export function AdminDashboardClient({ adminEmail }: AdminDashboardClientProps) 
                   }}
                   className={`rounded-full px-3.5 py-1.5 font-['JetBrains_Mono'] text-xs uppercase ${
                     paymentFilter === status
-                      ? 'bg-[#D7B98D] font-semibold text-[#151311]'
+                      ? 'bg-[#F2D06B] font-semibold text-[#151311]'
                       : 'border border-[#2C2620] bg-[#1A1714] text-[#B9B0A4]'
                   }`}
                 >
@@ -701,7 +701,7 @@ export function AdminDashboardClient({ adminEmail }: AdminDashboardClientProps) 
                           </div>
                         </td>
                         <td className="px-5 py-4 text-[#D2C9BD]">{pay.project_title}</td>
-                        <td className="px-5 py-4 font-['Schibsted_Grotesk'] font-bold tabular-nums text-[#D7B98D]">
+                        <td className="px-5 py-4 font-['Schibsted_Grotesk'] font-bold tabular-nums text-[#F2D06B]">
                           ₹{pay.amount_inr.toLocaleString('en-IN')}
                         </td>
                         <td className="px-5 py-4">
@@ -710,7 +710,7 @@ export function AdminDashboardClient({ adminEmail }: AdminDashboardClientProps) 
                               pay.status === 'paid'
                                 ? 'bg-emerald-500/15 text-emerald-300'
                                 : pay.status === 'pending'
-                                  ? 'bg-[#D7B98D]/15 text-[#D7B98D]'
+                                  ? 'bg-[#F2D06B]/15 text-[#F2D06B]'
                                   : 'bg-red-500/15 text-red-300'
                             }`}
                           >
@@ -735,7 +735,7 @@ export function AdminDashboardClient({ adminEmail }: AdminDashboardClientProps) 
                                   pay.status === 'paid' ? 'pending' : 'paid'
                                 )
                               }
-                              className="rounded-full border border-[#2C2620] bg-[#151311] px-3.5 py-1.5 text-xs font-semibold text-[#F7F2EA] hover:border-[#D7B98D] hover:text-[#D7B98D]"
+                              className="rounded-full border border-[#2C2620] bg-[#151311] px-3.5 py-1.5 text-xs font-semibold text-[#F7F2EA] hover:border-[#F2D06B] hover:text-[#F2D06B]"
                             >
                               {pay.status === 'paid' ? 'Mark Pending' : 'Mark Paid'}
                             </button>
@@ -774,7 +774,7 @@ export function AdminDashboardClient({ adminEmail }: AdminDashboardClientProps) 
                     type="button"
                     disabled={payPage <= 1}
                     onClick={() => setPayPage((p) => Math.max(1, p - 1))}
-                    className="inline-flex min-h-9 items-center gap-1 rounded-full border border-[#2C2620] bg-[#1A1714] px-3.5 py-1.5 font-semibold text-[#F7F2EA] disabled:cursor-not-allowed disabled:opacity-40 hover:border-[#D7B98D]"
+                    className="inline-flex min-h-9 items-center gap-1 rounded-full border border-[#2C2620] bg-[#1A1714] px-3.5 py-1.5 font-semibold text-[#F7F2EA] disabled:cursor-not-allowed disabled:opacity-40 hover:border-[#F2D06B]"
                   >
                     <ChevronLeft className="h-3.5 w-3.5" />
                     <span>Prev</span>
@@ -786,7 +786,7 @@ export function AdminDashboardClient({ adminEmail }: AdminDashboardClientProps) 
                     type="button"
                     disabled={payPage >= payTotalPages}
                     onClick={() => setPayPage((p) => Math.min(payTotalPages, p + 1))}
-                    className="inline-flex min-h-9 items-center gap-1 rounded-full border border-[#2C2620] bg-[#1A1714] px-3.5 py-1.5 font-semibold text-[#F7F2EA] disabled:cursor-not-allowed disabled:opacity-40 hover:border-[#D7B98D]"
+                    className="inline-flex min-h-9 items-center gap-1 rounded-full border border-[#2C2620] bg-[#1A1714] px-3.5 py-1.5 font-semibold text-[#F7F2EA] disabled:cursor-not-allowed disabled:opacity-40 hover:border-[#F2D06B]"
                   >
                     <span>Next</span>
                     <ChevronRight className="h-3.5 w-3.5" />
@@ -825,7 +825,7 @@ export function AdminDashboardClient({ adminEmail }: AdminDashboardClientProps) 
                 type="button"
                 disabled={deleting}
                 onClick={() => setDeleteTarget(null)}
-                className="inline-flex min-h-10 items-center justify-center rounded-full border border-[#2C2620] bg-[#151311] px-5 py-2 text-xs font-semibold text-[#F7F2EA] hover:border-[#D7B98D] disabled:opacity-50"
+                className="inline-flex min-h-10 items-center justify-center rounded-full border border-[#2C2620] bg-[#151311] px-5 py-2 text-xs font-semibold text-[#F7F2EA] hover:border-[#F2D06B] disabled:opacity-50"
               >
                 Cancel
               </button>

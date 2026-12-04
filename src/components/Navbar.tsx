@@ -57,7 +57,7 @@ export function Navbar() {
             aria-hidden="true"
             className="shrink-0"
           >
-            <rect width="36" height="36" rx="8" fill="#D7B98D" />
+            <rect width="36" height="36" rx="8" fill="#F2D06B" />
             <path d="M11 9.5V26.5H25V22.5H15.5V9.5H11Z" fill="#151311" />
             <rect x="20.5" y="9.5" width="4.5" height="4.5" rx="1" fill="#6B4F34" />
           </svg>
@@ -71,7 +71,7 @@ export function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className="relative py-1 text-sm font-medium text-[#B9B0A4] transition-colors after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:origin-left after:scale-x-0 after:bg-[#D7B98D] after:transition-transform after:duration-200 hover:text-[#F7F2EA] hover:after:scale-x-100"
+              className="relative py-1 text-sm font-medium text-[#B9B0A4] transition-colors after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:origin-left after:scale-x-0 after:bg-[#F2D06B] after:transition-transform after:duration-200 hover:text-[#F7F2EA] hover:after:scale-x-100"
             >
               {link.label}
             </a>
@@ -81,7 +81,7 @@ export function Navbar() {
         <div className="hidden items-center md:flex">
           <a
             href="#contact"
-            className="inline-flex min-h-10 items-center justify-center rounded-full border border-[#6B6257] bg-white/[0.03] px-5 py-2 text-sm font-semibold text-[#F7F2EA] transition-all duration-150 hover:border-[#D7B98D] hover:bg-[#D7B98D] hover:text-[#151311] active:scale-[0.98]"
+            className="inline-flex min-h-10 items-center justify-center rounded-full border border-[#6B6257] bg-white/[0.03] px-5 py-2 text-sm font-semibold text-[#F7F2EA] transition-all duration-150 hover:border-[#F2D06B] hover:bg-[#F2D06B] hover:text-[#151311] active:scale-[0.98]"
           >
             Start a Project
           </a>
@@ -93,7 +93,7 @@ export function Navbar() {
           aria-expanded={menuOpen}
           aria-controls="mobile-navigation"
           aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-[#2C2620] bg-white/[0.04] text-[#F7F2EA] transition-colors hover:border-[#D7B98D] md:hidden"
+          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-[#2C2620] bg-white/[0.04] text-[#F7F2EA] transition-colors hover:border-[#F2D06B] md:hidden"
         >
           {menuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
         </button>
@@ -126,7 +126,7 @@ export function Navbar() {
             <a
               href="#contact"
               onClick={closeMenu}
-              className="flex min-h-11 items-center justify-center rounded-full bg-[#D7B98D] px-4 text-sm font-semibold text-[#151311]"
+              className="flex min-h-11 items-center justify-center rounded-full bg-[#F2D06B] px-4 text-sm font-semibold text-[#151311]"
             >
               Start a Project
             </a>
@@ -136,7 +136,7 @@ export function Navbar() {
 
       <div aria-hidden="true" className="h-[2px] w-full bg-transparent">
         <div
-          className="h-full origin-left bg-gradient-to-r from-[#80602F] to-[#D7B98D] transition-transform duration-100 ease-out"
+          className="h-full origin-left bg-gradient-to-r from-[#80602F] to-[#F2D06B] transition-transform duration-100 ease-out"
           style={{ transform: `scaleX(${scrollProgress})` }}
         />
       </div>

@@ -12,8 +12,19 @@
     scroll-padding-top: 4.5rem;
     font-family: var(--font-sans);
     color: #f7f2ea;
-    background-color: #151311;
-    caret-color: #d7b98d;
+    background-color: #090806;
+    background-image:
+      radial-gradient(ellipse 85% 50% at 50% 0%, rgba(242, 208, 107, 0.14) 0%, transparent 62%),
+      radial-gradient(ellipse 65% 45% at 92% 28%, rgba(212, 175, 55, 0.11) 0%, transparent 58%),
+      radial-gradient(ellipse 70% 50% at 10% 72%, rgba(242, 208, 107, 0.09) 0%, transparent 60%),
+      linear-gradient(180deg, #070605 0%, #120e09 35%, #090806 70%, #141009 100%);
+    background-attachment: fixed;
+    caret-color: #f2d06b;
+  }
+
+  body {
+    min-height: 100vh;
+    background: transparent;
   }
 
   section[id] {
@@ -29,12 +40,12 @@
   }
 
   ::selection {
-    background-color: #d7b98d;
-    color: #151311;
+    background-color: #f2d06b;
+    color: #0e0b08;
   }
 
   :focus-visible {
-    outline: 2px solid #d7b98d;
+    outline: 2px solid #f2d06b;
     outline-offset: 2px;
   }
 
@@ -44,17 +55,17 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: #151311;
+    background: #090806;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #e5d8c3;
+    background: linear-gradient(180deg, #f9e498 0%, #d4af37 100%);
     border-radius: 9999px;
-    border: 2px solid #faf9f6;
+    border: 2px solid #090806;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #b38a54;
+    background: linear-gradient(180deg, #fff0b8 0%, #e6c458 100%);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -129,11 +140,11 @@
 .luxury-hero__image-wash {
   background: linear-gradient(
     90deg,
-    #12100e 0%,
-    rgba(18, 16, 14, 0.94) 36%,
-    rgba(18, 16, 14, 0.65) 58%,
-    rgba(18, 16, 14, 0.18) 85%,
-    rgba(18, 16, 14, 0.08) 100%
+    rgba(9, 8, 6, 0.96) 0%,
+    rgba(16, 13, 9, 0.9) 36%,
+    rgba(16, 13, 9, 0.6) 58%,
+    rgba(16, 13, 9, 0.16) 85%,
+    rgba(16, 13, 9, 0.08) 100%
   );
 }
 
@@ -190,5 +201,26 @@
   bottom: -1px;
   height: 1px;
   pointer-events: none;
-  background: linear-gradient(90deg, transparent 0%, rgba(215, 185, 141, 0.55) 50%, transparent 100%);
+  background: linear-gradient(90deg, transparent 0%, rgba(242, 208, 107, 0.72) 50%, transparent 100%);
+}
+
+.shiny-gold-bg {
+  background: linear-gradient(135deg, #fbf0c4 0%, #f2d06b 35%, #d4af37 68%, #f8e396 100%);
+  box-shadow:
+    0 4px 18px rgba(212, 175, 55, 0.28),
+    inset 0 1px 0 rgba(255, 252, 232, 0.75);
+}
+
+.shiny-gold-bg:hover {
+  background: linear-gradient(135deg, #fff6d6 0%, #f7dc84 35%, #e2be46 68%, #ffeda8 100%);
+  box-shadow:
+    0 6px 24px rgba(242, 208, 107, 0.38),
+    inset 0 1px 0 rgba(255, 255, 240, 0.85);
+}
+
+.shiny-gold-text {
+  background: linear-gradient(135deg, #fff3c4 0%, #f2d06b 38%, #d4af37 72%, #fbe89e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }

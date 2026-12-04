@@ -47,8 +47,8 @@ export function ProcessSection() {
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Reveal className="max-w-2xl">
-          <p className="inline-flex items-center gap-2 font-['JetBrains_Mono'] text-[11px] font-semibold uppercase tracking-[0.18em] text-[#D7B98D]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#D7B98D]" aria-hidden="true" />
+          <p className="inline-flex items-center gap-2 font-['JetBrains_Mono'] text-[11px] font-semibold uppercase tracking-[0.18em] text-[#F2D06B]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#F2D06B]" aria-hidden="true" />
             04 / Process
           </p>
           <h2 className="mt-2 text-2xl font-bold text-[#F7F2EA] sm:text-3xl">
@@ -63,7 +63,7 @@ export function ProcessSection() {
           {/* Center diagonal connector (02 -> 03) on desktop 2x2 grid */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 top-1/2 z-10 hidden h-5 w-5 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#D7B98D]/50 bg-[#161310] text-[#D7B98D] shadow-[0_0_12px_rgba(215,185,141,0.25)] md:flex"
+            className="pointer-events-none absolute left-1/2 top-1/2 z-10 hidden h-5 w-5 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#F2D06B]/50 bg-[#161310] text-[#F2D06B] shadow-[0_0_12px_rgba(215,185,141,0.25)] md:flex"
           >
             <ArrowDownLeft className="h-3 w-3" />
           </div>
@@ -72,13 +72,13 @@ export function ProcessSection() {
             {PROCESS_STEPS.map((item, idx) => (
               <li
                 key={item.step}
-                className="relative rounded-2xl border border-[#3A3128] bg-[#1A1714] p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D7B98D]/65 sm:p-6"
+                className="relative rounded-2xl border border-[#3A3128] bg-[#1A1714] p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#F2D06B]/65 sm:p-6"
               >
                 {/* Horizontal flow arrows: 01 -> 02 and 03 -> 04 */}
                 {(idx === 0 || idx === 2) && (
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute -right-4 top-1/2 z-10 hidden -translate-y-1/2 text-[#D7B98D]/80 md:block"
+                    className="pointer-events-none absolute -right-4 top-1/2 z-10 hidden -translate-y-1/2 text-[#F2D06B]/80 md:block"
                   >
                     <ArrowRight className="h-3.5 w-3.5" />
                   </span>
@@ -89,7 +89,7 @@ export function ProcessSection() {
                     <span
                       data-process-badge
                       data-active={idx === 0 ? 'true' : 'false'}
-                      className="inline-flex rounded-full border border-[#3A3128] bg-[#151311] px-3 py-1 font-['JetBrains_Mono'] text-xs font-bold tabular-nums text-[#D7B98D] transition-[background-color,color,border-color,transform] duration-300 data-[active=true]:border-[#D7B98D] data-[active=true]:bg-[#D7B98D] data-[active=true]:text-[#151311]"
+                      className="inline-flex rounded-full border border-[#3A3128] bg-[#151311] px-3 py-1 font-['JetBrains_Mono'] text-xs font-bold tabular-nums text-[#F2D06B] transition-[background-color,color,border-color,transform] duration-300 data-[active=true]:border-[#F2D06B] data-[active=true]:bg-[#F2D06B] data-[active=true]:text-[#151311]"
                     >
                       {item.step}
                     </span>
@@ -110,7 +110,7 @@ export function ProcessSection() {
                       {item.deliverables.map((deliv) => (
                         <li key={deliv} className="flex items-start gap-2">
                           <Check
-                            className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#D7B98D]"
+                            className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#F2D06B]"
                             aria-hidden="true"
                           />
                           <span>{deliv}</span>

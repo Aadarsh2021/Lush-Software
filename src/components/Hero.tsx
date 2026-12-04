@@ -53,7 +53,7 @@ export function Hero() {
     <section
       ref={heroRef}
       id="top"
-      className="luxury-section-seam relative flex min-h-[calc(100svh-4.25rem)] flex-col justify-between overflow-hidden bg-[#12100E] pt-6 pb-6 text-[#F7F2EA] sm:pt-10 sm:pb-8"
+      className="luxury-section-seam relative flex min-h-[calc(100svh-4.25rem)] flex-col justify-between overflow-hidden bg-[#090806]/65 pt-6 pb-6 text-[#F7F2EA] sm:pt-10 sm:pb-8"
     >
       <div ref={mediaRef} aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div className="luxury-hero__image absolute inset-0 w-full opacity-90" />
@@ -67,9 +67,9 @@ export function Hero() {
         <div className="max-w-4xl">
           <p
             data-enter
-            className="inline-flex items-center gap-2.5 font-['JetBrains_Mono'] text-[10px] font-medium uppercase tracking-[0.18em] text-[#D7B98D] sm:text-[11px] sm:tracking-[0.2em]"
+            className="inline-flex items-center gap-2.5 font-['JetBrains_Mono'] text-[10px] font-medium uppercase tracking-[0.18em] text-[#F2D06B] sm:text-[11px] sm:tracking-[0.2em]"
           >
-            <span className="h-px w-7 bg-[#D7B98D] sm:w-8" aria-hidden="true" />
+            <span className="h-px w-7 bg-[#F2D06B] sm:w-8" aria-hidden="true" />
             <span>Independent Digital Studio &middot; New Delhi</span>
           </p>
 
@@ -80,7 +80,7 @@ export function Hero() {
               </span>
             </span>
             <span className="block overflow-hidden pb-1">
-              <span data-clip-line className="block text-[#D7B98D] sm:whitespace-nowrap">
+              <span data-clip-line className="block text-[#F2D06B] sm:whitespace-nowrap">
                 Built for Real Growth.
               </span>
             </span>
@@ -93,15 +93,15 @@ export function Hero() {
 
           <div data-enter className="mt-4 flex flex-wrap items-center gap-3 sm:mt-5">
             <MagneticButton>
-              <a href="#contact" data-cursor="ENQUIRE" className="group inline-flex min-h-11 items-center justify-center gap-2.5 rounded-full bg-[#D7B98D] px-5 py-2.5 text-sm font-semibold text-[#151311] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#E6CBA5] active:scale-[0.98] sm:px-6">
+              <a href="#contact" data-cursor="ENQUIRE" className="group inline-flex min-h-11 items-center justify-center gap-2.5 rounded-full bg-[#F2D06B] px-5 py-2.5 text-sm font-semibold text-[#151311] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FFE48F] active:scale-[0.98] sm:px-6">
                 <span>Start a Project</span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
               </a>
             </MagneticButton>
 
             <MagneticButton strength={0.2}>
-              <a href={COMPANY.whatsappBaseUrl} target="_blank" rel="noopener noreferrer" data-cursor="CHAT" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[#8E806D] bg-[#151311]/45 px-5 py-2.5 text-sm font-semibold text-[#F7F2EA] backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D7B98D] hover:bg-[#D7B98D] hover:text-[#151311] active:scale-[0.98]">
-                <MessageCircle className="h-4 w-4 text-[#D7B98D]" aria-hidden="true" />
+              <a href={COMPANY.whatsappBaseUrl} target="_blank" rel="noopener noreferrer" data-cursor="CHAT" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[#8E806D] bg-[#151311]/45 px-5 py-2.5 text-sm font-semibold text-[#F7F2EA] backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#F2D06B] hover:bg-[#F2D06B] hover:text-[#151311] active:scale-[0.98]">
+                <MessageCircle className="h-4 w-4 text-[#F2D06B]" aria-hidden="true" />
                 <span>WhatsApp</span>
               </a>
             </MagneticButton>
@@ -109,12 +109,12 @@ export function Hero() {
 
           <div data-enter className="mt-4 hidden flex-wrap items-center gap-x-6 gap-y-2 pt-1 text-xs text-[#D2C9BD] sm:flex">
             <span className="inline-flex items-center gap-2">
-              <MapPin className="h-3.5 w-3.5 shrink-0 text-[#D7B98D]" aria-hidden="true" />
+              <MapPin className="h-3.5 w-3.5 shrink-0 text-[#F2D06B]" aria-hidden="true" />
               <span>Greater Kailash-1, New Delhi</span>
             </span>
             {COMPANY.phones.slice(0, 1).map((phone) => (
-              <a key={phone.href} href={phone.href} className="inline-flex items-center gap-1.5 font-['JetBrains_Mono'] text-xs font-medium text-[#F7F2EA] transition-colors hover:text-[#D7B98D]">
-                <Phone className="h-3.5 w-3.5 text-[#D7B98D]" aria-hidden="true" />
+              <a key={phone.href} href={phone.href} className="inline-flex items-center gap-1.5 font-['JetBrains_Mono'] text-xs font-medium text-[#F7F2EA] transition-colors hover:text-[#F2D06B]">
+                <Phone className="h-3.5 w-3.5 text-[#F2D06B]" aria-hidden="true" />
                 <span>{phone.display}</span>
               </a>
             ))}
@@ -123,8 +123,8 @@ export function Hero() {
       </div>
 
       <div className="relative z-10 mx-auto mt-6 flex w-full max-w-6xl items-center justify-between px-4 text-[10px] text-[#D2C9BD] sm:mt-8 sm:px-6 sm:text-[11px] lg:px-8">
-        <a href="#tech-stack" className="inline-flex items-center gap-2 font-['JetBrains_Mono'] uppercase tracking-[0.14em] transition-colors hover:text-[#D7B98D] sm:gap-2.5 sm:tracking-[0.16em]">
-          <ArrowDown className="h-3.5 w-3.5 text-[#D7B98D]" aria-hidden="true" />
+        <a href="#tech-stack" className="inline-flex items-center gap-2 font-['JetBrains_Mono'] uppercase tracking-[0.14em] transition-colors hover:text-[#F2D06B] sm:gap-2.5 sm:tracking-[0.16em]">
+          <ArrowDown className="h-3.5 w-3.5 text-[#F2D06B]" aria-hidden="true" />
           <span>Explore Stack &amp; Pricing</span>
         </a>
         <span className="hidden font-['JetBrains_Mono'] sm:inline">Web &middot; E-commerce &middot; Software &middot; Apps</span>

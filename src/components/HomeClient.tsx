@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { MessageCircle, Phone } from 'lucide-react';
+import { CheckCircle2, MessageCircle, Phone } from 'lucide-react';
 import { ContactSection } from './ContactSection';
 import { CustomCursor } from './CustomCursor';
 import { FaqSection } from './FaqSection';
@@ -27,6 +27,12 @@ export function HomeClient() {
   );
   const [activePackage, setActivePackage] = useState<PricingPackage | null>(null);
   const [showFloatingActions, setShowFloatingActions] = useState(false);
+  const [enquiryToast, setEnquiryToast] = useState(false);
+
+  const handleEnquirySubmitted = () => {
+    setEnquiryToast(true);
+    window.setTimeout(() => setEnquiryToast(false), 4500);
+  };
 
   useEffect(() => {
     const onScroll = () => setShowFloatingActions(window.scrollY > 320);
@@ -47,12 +53,12 @@ export function HomeClient() {
   };
 
   return (
-    <div className="min-h-screen bg-[#151311] text-[#F7F2EA]">
+    <div className="min-h-screen bg-transparent text-[#F7F2EA]">
       <CustomCursor />
 
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-[#D7B98D] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#151311]"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-[#F2D06B] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#151311]"
       >
         Skip to main content
       </a>
@@ -81,7 +87,19 @@ export function HomeClient() {
           key={activePackage.id}
           pkg={activePackage}
           onClose={() => setActivePackage(null)}
+          onEnquirySubmitted={handleEnquirySubmitted}
         />
+      )}
+
+      {enquiryToast && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed bottom-5 left-5 z-40 flex items-center gap-2.5 rounded-full border border-[#F2D06B]/60 bg-[#120F0B]/95 px-4 py-2.5 text-xs font-semibold text-[#F7F2EA] shadow-xl shadow-black/50 backdrop-blur-md sm:text-sm"
+        >
+          <CheckCircle2 className="h-4 w-4 shrink-0 text-[#F2D06B]" aria-hidden="true" />
+          <span>Enquiry submitted! Our team will contact you shortly.</span>
+        </div>
       )}
 
       {showFloatingActions && (
@@ -89,7 +107,7 @@ export function HomeClient() {
           <a
             href={COMPANY.phones[0].href}
             aria-label={`Call ${COMPANY.name}`}
-            className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-[#D7B98D]/45 bg-[#1E1A16] text-[#D7B98D] shadow-lg shadow-black/40 transition-all duration-150 hover:-translate-y-0.5 hover:border-[#D7B98D] hover:bg-[#D7B98D] hover:text-[#151311]"
+            className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-[#F2D06B]/45 bg-[#1E1A16] text-[#F2D06B] shadow-lg shadow-black/40 transition-all duration-150 hover:-translate-y-0.5 hover:border-[#F2D06B] hover:bg-[#F2D06B] hover:text-[#151311]"
           >
             <Phone className="h-5 w-5" aria-hidden="true" />
           </a>
