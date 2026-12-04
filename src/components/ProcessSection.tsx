@@ -43,7 +43,7 @@ export function ProcessSection() {
     <section
       ref={sectionRef}
       id="process"
-      className="luxury-section-seam bg-[#050505]/25 py-10 sm:py-14"
+      className="luxury-section-seam bg-[#0F0E0C] py-10 sm:py-14"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Reveal className="max-w-2xl">

@@ -14,7 +14,7 @@ const FOOTER_LINKS = [
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-[#050505]/45 pt-12 pb-8 text-[#F7F2EA]">
+    <footer className="relative overflow-hidden bg-[#161310] pt-12 pb-8 text-[#F7F2EA]">
       {/* Subtle concentric rings on right matching reference */}
       <div
         aria-hidden="true"
