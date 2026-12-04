@@ -50,6 +50,7 @@ export function ContactSection({
   const [submitNotice, setSubmitNotice] = useState<{
     kind: 'success' | 'error';
     text: string;
+    linkHref?: string;
   } | null>(null);
   const [copiedPhone, setCopiedPhone] = useState<string | null>(null);
 
@@ -173,16 +174,18 @@ export function ContactSection({
       keepalive: true,
     }).catch(() => undefined);
 
-    const openedWindow = window.open(url, '_blank', 'noopener,noreferrer');
-    if (!openedWindow) {
-      setSubmitNotice({
-        kind: 'error',
-        text: 'Popup blocked. Please allow popups or use the WhatsApp button on the left.',
-      });
-    } else {
+    const openedWindow = window.open(url, '_blank');
+    if (openedWindow) {
+      openedWindow.opener = null;
       setSubmitNotice({
         kind: 'success',
         text: 'WhatsApp opened with your enquiry and saved to our dashboard.',
+      });
+    } else {
+      setSubmitNotice({
+        kind: 'error',
+        text: 'Your browser blocked the new tab. Click below to open WhatsApp directly:',
+        linkHref: url,
       });
     }
   };
@@ -519,7 +522,7 @@ export function ContactSection({
             </div>
 
             {submitNotice && (
-              <p
+              <div
                 role="status"
                 aria-live="polite"
                 className={`mt-4 rounded-xl border px-4 py-3 text-xs font-medium ${
@@ -528,8 +531,19 @@ export function ContactSection({
                     : 'border-red-400/35 bg-[#151311] text-red-300'
                 }`}
               >
-                {submitNotice.text}
-              </p>
+                <p>{submitNotice.text}</p>
+                {submitNotice.linkHref && (
+                  <a
+                    href={submitNotice.linkHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2 inline-flex items-center gap-1.5 font-semibold text-[#D7B98D] underline underline-offset-4 hover:text-[#E6CBA5]"
+                  >
+                    <span>Open WhatsApp Enquiry</span>
+                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                )}
+              </div>
             )}
           </form>
         </Reveal>
