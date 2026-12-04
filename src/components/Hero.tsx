@@ -53,7 +53,7 @@ export function Hero() {
     <section
       ref={heroRef}
       id="top"
-      className="luxury-section-seam relative flex min-h-[calc(100svh-4rem)] flex-col justify-between overflow-hidden bg-[#12100E] pt-4 pb-5 text-[#F7F2EA] sm:pt-6 sm:pb-6"
+      className="luxury-section-seam relative overflow-hidden bg-[#12100E] py-10 text-[#F7F2EA] sm:py-12"
     >
       <div ref={mediaRef} aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div className="luxury-hero__image absolute inset-0 w-full opacity-90" />
@@ -122,7 +122,7 @@ export function Hero() {
         </div>
       </div>
 
-      <div className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between px-4 text-[10px] text-[#D2C9BD] sm:px-6 sm:text-[11px] lg:px-8">
+      <div className="relative z-10 mx-auto mt-6 flex w-full max-w-6xl items-center justify-between px-4 text-[10px] text-[#D2C9BD] sm:mt-8 sm:px-6 sm:text-[11px] lg:px-8">
         <a href="#tech-stack" className="inline-flex items-center gap-2 font-['JetBrains_Mono'] uppercase tracking-[0.14em] transition-colors hover:text-[#D7B98D] sm:gap-2.5 sm:tracking-[0.16em]">
           <ArrowDown className="h-3.5 w-3.5 text-[#D7B98D]" aria-hidden="true" />
           <span>Explore Stack &amp; Pricing</span>
