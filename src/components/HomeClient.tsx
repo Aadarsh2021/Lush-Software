@@ -13,11 +13,18 @@ import { PricingSection } from './PricingSection';
 import { ProblemsAndWhy } from './ProblemsAndWhy';
 import { ProcessSection } from './ProcessSection';
 import { TechStackSection } from './TechStackSection';
-import { BUDGET_OPTIONS, COMPANY, type PricingPackage, SERVICE_OPTIONS } from '../data/lushData';
+import {
+  COMPANY,
+  getDefaultBudgetForService,
+  type PricingPackage,
+  SERVICE_OPTIONS,
+} from '../data/lushData';
 
 export function HomeClient() {
   const [selectedService, setSelectedService] = useState<string>(SERVICE_OPTIONS[0]);
-  const [selectedBudget, setSelectedBudget] = useState<string>(BUDGET_OPTIONS[0]);
+  const [selectedBudget, setSelectedBudget] = useState<string>(() =>
+    getDefaultBudgetForService(SERVICE_OPTIONS[0])
+  );
   const [activePackage, setActivePackage] = useState<PricingPackage | null>(null);
   const [showFloatingActions, setShowFloatingActions] = useState(false);
 
@@ -30,6 +37,7 @@ export function HomeClient() {
 
   const handleServiceChange = (serviceOption: string) => {
     setSelectedService(serviceOption);
+    setSelectedBudget(getDefaultBudgetForService(serviceOption));
   };
 
   const handleSelectPackage = (pkg: PricingPackage) => {

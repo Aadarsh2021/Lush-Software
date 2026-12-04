@@ -398,3 +398,16 @@ export const BUDGET_OPTIONS = [
   '₹69,999 — App Development',
   'Other / Not Sure Yet',
 ] as const;
+
+export function getBudgetOptionsForService(serviceOption: string): string[] {
+  const pkg = PACKAGES.find((item) => item.serviceOption === serviceOption);
+  if (pkg) {
+    return [pkg.budgetOption, 'Other / Not Sure Yet'];
+  }
+  return [...BUDGET_OPTIONS];
+}
+
+export function getDefaultBudgetForService(serviceOption: string): string {
+  const pkg = PACKAGES.find((item) => item.serviceOption === serviceOption);
+  return pkg ? pkg.budgetOption : BUDGET_OPTIONS[BUDGET_OPTIONS.length - 1];
+}

@@ -3,7 +3,8 @@
 import { type FormEvent, useEffect, useMemo, useState } from 'react';
 import { ArrowRight, CheckCircle2, CreditCard, Loader2, ShieldCheck, X } from 'lucide-react';
 import {
-  BUDGET_OPTIONS,
+  getBudgetOptionsForService,
+  getDefaultBudgetForService,
   PACKAGES,
   type PricingPackage,
   SERVICE_OPTIONS,
@@ -78,6 +79,11 @@ export function PackageEnquiryModal({ pkg, onClose }: PackageEnquiryModalProps) 
     paymentRowId?: string | null;
     message?: string;
   } | null>(null);
+
+  const availableBudgets = useMemo(
+    () => getBudgetOptionsForService(service),
+    [service]
+  );
 
   const selectedPkg = useMemo(
     () => PACKAGES.find((item) => item.budgetOption === budget) ?? null,
@@ -333,7 +339,11 @@ export function PackageEnquiryModal({ pkg, onClose }: PackageEnquiryModalProps) 
                 <select
                   id="pkg-service"
                   value={service}
-                  onChange={(e) => setService(e.target.value)}
+                  onChange={(e) => {
+                    const nextService = e.target.value;
+                    setService(nextService);
+                    setBudget(getDefaultBudgetForService(nextService));
+                  }}
                   className="mt-1 block min-h-10 w-full rounded-xl border border-[#2C2620] bg-[#151311] px-3.5 py-2 text-sm text-[#F7F2EA] focus:border-[#D7B98D] focus:outline-none"
                 >
                   {SERVICE_OPTIONS.map((opt) => (
@@ -351,15 +361,10 @@ export function PackageEnquiryModal({ pkg, onClose }: PackageEnquiryModalProps) 
                 <select
                   id="pkg-budget"
                   value={budget}
-                  onChange={(e) => {
-                    const nextBudget = e.target.value;
-                    setBudget(nextBudget);
-                    const matched = PACKAGES.find((p) => p.budgetOption === nextBudget);
-                    if (matched) setService(matched.serviceOption);
-                  }}
+                  onChange={(e) => setBudget(e.target.value)}
                   className="mt-1 block min-h-10 w-full rounded-xl border border-[#2C2620] bg-[#151311] px-3.5 py-2 text-sm text-[#F7F2EA] focus:border-[#D7B98D] focus:outline-none"
                 >
-                  {BUDGET_OPTIONS.map((opt) => (
+                  {availableBudgets.map((opt) => (
                     <option key={opt} value={opt}>
                       {opt}
                     </option>

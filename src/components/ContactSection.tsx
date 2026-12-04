@@ -11,7 +11,7 @@ import {
   Phone,
   Send,
 } from 'lucide-react';
-import { BUDGET_OPTIONS, COMPANY, SERVICE_OPTIONS } from '../data/lushData';
+import { COMPANY, getBudgetOptionsForService, SERVICE_OPTIONS } from '../data/lushData';
 import { buildWhatsAppEnquiryUrl } from '../utils/whatsapp';
 import { Reveal } from './Reveal';
 
@@ -53,6 +53,8 @@ export function ContactSection({
     linkHref?: string;
   } | null>(null);
   const [copiedPhone, setCopiedPhone] = useState<string | null>(null);
+
+  const availableBudgets = getBudgetOptionsForService(selectedService);
 
   const validate = (values: FormState): FormErrors => {
     const nextErrors: FormErrors = {};
@@ -406,10 +408,11 @@ export function ContactSection({
                   value={selectedService}
                   onChange={(e) => {
                     onServiceChange(e.target.value);
-                    if (errors.service) {
+                    if (errors.service || errors.budget) {
                       setErrors((prev) => {
                         const copy = { ...prev };
                         delete copy.service;
+                        delete copy.budget;
                         return copy;
                       });
                     }
@@ -453,7 +456,7 @@ export function ContactSection({
                   aria-describedby={errors.budget ? 'budget-error' : undefined}
                   className="mt-1.5 block min-h-11 w-full rounded-xl border border-[#2C2620] bg-[#151311] px-3.5 py-2.5 text-sm text-[#F7F2EA] focus:border-[#D7B98D] focus:outline-none"
                 >
-                  {BUDGET_OPTIONS.map((option) => (
+                  {availableBudgets.map((option) => (
                     <option key={option} value={option}>
                       {option}
                     </option>
