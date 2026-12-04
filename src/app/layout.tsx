@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { FAQS } from '../data/lushData';
 import './globals.css';
 
 export const viewport: Viewport = {
@@ -7,29 +8,60 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://lush-software-black.vercel.app'),
-  title: 'Lush Software Development | Web, E-commerce & App Development',
+  title: 'Lush Software Development | Web, E-commerce & Mobile App Agency in New Delhi',
   description:
-    'Lush Software Development provides website development, e-commerce solutions, custom software, and mobile application development in New Delhi, India.',
+    'Lush Software Development in Greater Kailash-1, New Delhi builds high-converting business websites (from ₹9,999), UPI-ready e-commerce stores, custom web platforms, and Android/iOS mobile apps.',
+  keywords: [
+    'Lush Software Development',
+    'software development company New Delhi',
+    'website development company Greater Kailash',
+    'web development agency Delhi NCR',
+    'business website development India',
+    'affordable website design ₹9999',
+    'e-commerce website development UPI Razorpay',
+    'Shopify WordPress Webflow developer Delhi',
+    'Next.js React Angular development company',
+    'Node.js Python Laravel backend agency',
+    'mobile app development company New Delhi',
+    'React Native Flutter cross-platform app development',
+    'custom software solutions India',
+  ],
   alternates: {
     canonical: '/',
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
   },
   openGraph: {
-    title: 'Lush Software Development | Web, E-commerce & App Development',
+    title: 'Lush Software Development | Web, E-commerce & Mobile App Agency',
     description:
-      'Lush Software Development provides website development, e-commerce solutions, custom software, and mobile application development in New Delhi, India.',
+      'High-converting business websites, UPI-ready e-commerce stores, custom software, and cross-platform mobile apps built in New Delhi.',
     url: '/',
+    siteName: 'Lush Software Development',
     type: 'website',
     locale: 'en_IN',
+    images: [
+      {
+        url: '/images/lush-hero-editorial.png',
+        width: 1408,
+        height: 768,
+        alt: 'Lush Software Development — High-Converting Websites & Mobile Apps',
+      },
+    ],
   },
   twitter: {
-    card: 'summary',
-    title: 'Lush Software Development | Web, E-commerce & App Development',
+    card: 'summary_large_image',
+    title: 'Lush Software Development | Web, E-commerce & Mobile App Agency',
     description:
-      'Lush Software Development provides website development, e-commerce solutions, custom software, and mobile application development in New Delhi, India.',
+      'High-converting business websites, UPI-ready e-commerce stores, custom software, and cross-platform mobile apps built in New Delhi.',
+    images: ['/images/lush-hero-editorial.png'],
   },
   icons: {
     icon: '/favicon.svg',
@@ -38,19 +70,37 @@ export const metadata: Metadata = {
 
 const LOCAL_BUSINESS_SCHEMA = {
   '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
+  '@type': ['LocalBusiness', 'ProfessionalService'],
   name: 'Lush Software Development',
+  url: 'https://lush-software-black.vercel.app',
+  image: 'https://lush-software-black.vercel.app/images/lush-hero-editorial.png',
   description:
     'Lush Software Development provides website development, e-commerce solutions, custom software, and mobile application development in New Delhi, India.',
   telephone: ['+91-79999-99477'],
+  priceRange: '₹9,999 - ₹69,999+',
+  areaServed: ['New Delhi', 'Delhi NCR', 'India'],
   address: {
     '@type': 'PostalAddress',
     streetAddress: 'R-254, Greater Kailash-1',
     addressLocality: 'New Delhi',
+    addressRegion: 'Delhi',
     postalCode: '110048',
     addressCountry: 'IN',
   },
   sameAs: ['https://www.instagram.com/lush_softwaredevelopment/'],
+};
+
+const FAQ_SCHEMA = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQS.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.answer,
+    },
+  })),
 };
 
 export default function RootLayout({
@@ -72,6 +122,10 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(LOCAL_BUSINESS_SCHEMA) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_SCHEMA) }}
         />
         {children}
       </body>

@@ -47,8 +47,10 @@ export function ContactSection({
   });
   const [errors, setErrors] = useState<FormErrors>({});
   const [isPreparing, setIsPreparing] = useState(false);
-  const [whatsappHref, setWhatsappHref] = useState<string | null>(null);
-  const [popupNotice, setPopupNotice] = useState<string | null>(null);
+  const [submitNotice, setSubmitNotice] = useState<{
+    kind: 'success' | 'error';
+    text: string;
+  } | null>(null);
   const [copiedPhone, setCopiedPhone] = useState<string | null>(null);
 
   const validate = (values: FormState): FormErrors => {
@@ -99,9 +101,9 @@ export function ContactSection({
     }
   };
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setPopupNotice(null);
+    setSubmitNotice(null);
 
     const validationErrors = validate(form);
     const errorKeys = Object.keys(validationErrors) as (keyof FormState | 'service' | 'budget')[];
@@ -112,22 +114,77 @@ export function ContactSection({
     }
 
     setIsPreparing(true);
-    const url = buildWhatsAppEnquiryUrl({
+    try {
+      const res = await fetch('/api/enquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ...form,
+          service: selectedService,
+          budget: selectedBudget,
+        }),
+      });
+      const data = (await res.json()) as { ok?: boolean; error?: string };
+
+      if (!res.ok || !data.ok) {
+        setSubmitNotice({
+          kind: 'error',
+          text: data.error || 'Unable to send enquiry right now. Please try again.',
+        });
+        return;
+      }
+
+      setForm({ fullName: '', email: '', phone: '', description: '' });
+      setSubmitNotice({
+        kind: 'success',
+        text: 'Enquiry sent! We have received your message and our team will reach out shortly.',
+      });
+    } catch {
+      setSubmitNotice({
+        kind: 'error',
+        text: 'Network error while sending enquiry. Please try again.',
+      });
+    } finally {
+      setIsPreparing(false);
+    }
+  };
+
+  const handleWhatsAppEnquiry = () => {
+    setSubmitNotice(null);
+    const validationErrors = validate(form);
+    const errorKeys = Object.keys(validationErrors) as (keyof FormState | 'service' | 'budget')[];
+    if (errorKeys.length > 0) {
+      setErrors(validationErrors);
+      document.getElementById(errorKeys[0])?.focus();
+      return;
+    }
+
+    const payload = {
       ...form,
       service: selectedService,
       budget: selectedBudget,
-    });
-    setWhatsappHref(url);
+    };
+    const url = buildWhatsAppEnquiryUrl(payload);
+
+    void fetch('/api/enquiries', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      keepalive: true,
+    }).catch(() => undefined);
 
     const openedWindow = window.open(url, '_blank', 'noopener,noreferrer');
     if (!openedWindow) {
-      setPopupNotice(
-        'Your browser blocked the automatic WhatsApp tab. Use the direct WhatsApp link above to open your pre-filled enquiry.'
-      );
+      setSubmitNotice({
+        kind: 'error',
+        text: 'Popup blocked. Please allow popups or use the WhatsApp button on the left.',
+      });
     } else {
-      setPopupNotice('WhatsApp opened in a new tab with your pre-filled project enquiry.');
+      setSubmitNotice({
+        kind: 'success',
+        text: 'WhatsApp opened with your enquiry and saved to our dashboard.',
+      });
     }
-    setIsPreparing(false);
   };
 
   return (
@@ -258,7 +315,7 @@ export function ContactSection({
               <div>
                 <h3 className="text-lg font-bold text-[#F7F2EA] sm:text-xl">Project Enquiry</h3>
                 <p className="mt-1 text-xs text-[#B9B0A4] sm:text-sm">
-                  Validates your details and opens WhatsApp with your structured brief.
+                  Fill out your project details and send your enquiry directly to our team.
                 </p>
               </div>
               <span className="rounded-full border border-[#D7B98D]/35 bg-[#D7B98D]/10 px-3 py-1 font-['JetBrains_Mono'] text-xs font-semibold text-[#D7B98D]">
@@ -432,7 +489,7 @@ export function ContactSection({
               </div>
             </div>
 
-            <div className="mt-6 flex flex-wrap items-center gap-4">
+            <div className="mt-6 flex flex-wrap items-center gap-3">
               <button
                 type="submit"
                 disabled={isPreparing}
@@ -441,36 +498,37 @@ export function ContactSection({
                 {isPreparing ? (
                   <>
                     <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                    <span>Preparing WhatsApp Message…</span>
+                    <span>Sending…</span>
                   </>
                 ) : (
                   <>
                     <Send className="h-4 w-4" aria-hidden="true" />
-                    <span>Send Enquiry via WhatsApp</span>
+                    <span>Send Enquiry</span>
                   </>
                 )}
               </button>
 
-              {whatsappHref && (
-                <a
-                  href={whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-[#D7B98D] underline underline-offset-4 hover:text-[#E6CBA5]"
-                >
-                  <span>Open WhatsApp Enquiry Link</span>
-                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
-              )}
+              <button
+                type="button"
+                onClick={handleWhatsAppEnquiry}
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#6B6257] bg-white/[0.03] px-6 py-3 text-sm font-semibold text-[#F7F2EA] transition-all duration-150 hover:-translate-y-0.5 hover:border-[#D7B98D] hover:bg-[#D7B98D] hover:text-[#151311] active:scale-[0.98]"
+              >
+                <MessageCircle className="h-4 w-4 text-[#D7B98D]" aria-hidden="true" />
+                <span>Enquiry on WhatsApp</span>
+              </button>
             </div>
 
-            {popupNotice && (
+            {submitNotice && (
               <p
                 role="status"
                 aria-live="polite"
-                className="mt-4 rounded-xl border border-[#2C2620] bg-[#151311] px-4 py-3 text-xs font-medium text-[#F7F2EA]"
+                className={`mt-4 rounded-xl border px-4 py-3 text-xs font-medium ${
+                  submitNotice.kind === 'success'
+                    ? 'border-[#D7B98D]/45 bg-[#D7B98D]/10 text-[#D7B98D]'
+                    : 'border-red-400/35 bg-[#151311] text-red-300'
+                }`}
               >
-                {popupNotice}
+                {submitNotice.text}
               </p>
             )}
           </form>

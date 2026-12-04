@@ -7,6 +7,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: '*',
       allow: '/',
+      disallow: ['/admin', '/admin/', '/api', '/api/'],
     },
     sitemap: 'https://lush-software-black.vercel.app/sitemap.xml',
   };

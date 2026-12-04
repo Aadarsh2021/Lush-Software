@@ -17,7 +17,7 @@ export function ProblemsAndWhy() {
               Problems we solve
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-[#B9B0A4]">
-              Fixing slow sites, broken mobile checkouts, and scattered manual tools.
+              We build conversion-first websites, online stores, custom platforms, and mobile apps from the ground up.
             </p>
 
             <div className="mt-4 space-y-2">

@@ -53,7 +53,7 @@ export function Hero() {
     <section
       ref={heroRef}
       id="top"
-      className="luxury-section-seam relative overflow-hidden bg-[#12100E] py-10 text-[#F7F2EA] sm:py-12"
+      className="luxury-section-seam relative flex min-h-[calc(100svh-4.25rem)] flex-col justify-between overflow-hidden bg-[#12100E] pt-6 pb-6 text-[#F7F2EA] sm:pt-10 sm:pb-8"
     >
       <div ref={mediaRef} aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div className="luxury-hero__image absolute inset-0 w-full opacity-90" />
@@ -63,7 +63,7 @@ export function Hero() {
 
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_72%_42%,rgba(215,185,141,.1),transparent_42%)]" />
 
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pt-1 sm:px-6 sm:pt-2 lg:px-8">
+      <div className="relative z-10 mx-auto my-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl">
           <p
             data-enter
@@ -107,7 +107,7 @@ export function Hero() {
             </MagneticButton>
           </div>
 
-          <div data-enter className="mt-4 hidden flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/15 pt-3 text-xs text-[#D2C9BD] sm:flex">
+          <div data-enter className="mt-4 hidden flex-wrap items-center gap-x-6 gap-y-2 pt-1 text-xs text-[#D2C9BD] sm:flex">
             <span className="inline-flex items-center gap-2">
               <MapPin className="h-3.5 w-3.5 shrink-0 text-[#D7B98D]" aria-hidden="true" />
               <span>Greater Kailash-1, New Delhi</span>

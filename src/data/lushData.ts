@@ -199,24 +199,24 @@ export const PRICING_DISCLAIMER =
 
 export const PROBLEMS_SOLVED = [
   {
-    problem: 'Slow, template-heavy websites that fail to convert mobile visitors',
+    problem: 'Need a credible website that turns visitors into leads',
     solution:
-      'Mobile-first layouts, clean page speed optimization, and direct WhatsApp & enquiry hooks from the first screen.',
+      'We build fast, mobile-first business websites structured for clarity, SEO readiness, and direct WhatsApp & form enquiries.',
   },
   {
-    problem: 'Disconnected online stores with clunky checkout flows',
+    problem: 'Launching an online store built for Indian checkout habits',
     solution:
-      'Unified product catalogues, UPI/Card/NetBanking payment gateways, and shipping setup built for smooth mobile checkout.',
+      'We build complete e-commerce storefronts with product catalogues, UPI/Card/NetBanking gateways, and shipping workflows.',
   },
   {
-    problem: 'Manual spreadsheets and scattered operational tools',
+    problem: 'Outgrowing spreadsheets and rigid off-the-shelf templates',
     solution:
-      'Custom web applications, booking systems, and admin dashboards tailored to your exact workflows and APIs.',
+      'We build custom web platforms, booking systems, and admin dashboards tailored around your exact workflows and APIs.',
   },
   {
-    problem: 'Unclear timelines and opaque agency pricing',
+    problem: 'Shipping Android & iOS apps with predictable scope',
     solution:
-      'Transparent starting packages, defined delivery windows, and milestone-based reviews before launch.',
+      'We build cross-platform mobile apps and web systems with transparent starting packages, clear milestones, and on-time launches.',
   },
 ];
 
@@ -301,22 +301,20 @@ export const TECH_STACK: TechStackGroup[] = [
     tagline: 'Fast, responsive interfaces with crisp typography and smooth motion.',
     technologies: [
       { name: 'Next.js', role: 'App Router & SSR / Static Export' },
-      { name: 'React 19', role: 'Component Architecture' },
-      { name: 'TypeScript', role: 'Type-Safe UI & Contracts' },
-      { name: 'Tailwind CSS', role: 'Design Token Styling' },
-      { name: 'GSAP', role: 'Scroll & Micro-Animations' },
+      { name: 'React', role: 'Component Architecture' },
+      { name: 'Angular', role: 'Enterprise Web Applications' },
     ],
   },
   {
     id: 'backend',
     category: 'Backend',
-    tagline: 'Reliable APIs, authentication, and payment gateway integrations.',
+    tagline: 'Reliable APIs, authentication, and scalable server logic.',
     technologies: [
       { name: 'Node.js', role: 'Scalable Server Runtime' },
-      { name: 'Express / Fastify', role: 'REST & Webhook Services' },
-      { name: 'Next.js API Routes', role: 'Serverless Endpoints' },
-      { name: 'Razorpay / UPI', role: 'Instant Indian Payments' },
-      { name: 'JWT / OAuth', role: 'Secure Session Auth' },
+      { name: 'Express', role: 'REST & Webhook APIs' },
+      { name: 'Python', role: 'Backend & Automation Services' },
+      { name: 'PHP', role: 'Server-Side Web Engineering' },
+      { name: 'Laravel', role: 'Structured MVC Platforms' },
     ],
   },
   {
@@ -324,11 +322,10 @@ export const TECH_STACK: TechStackGroup[] = [
     category: 'App',
     tagline: 'Native-feel mobile applications for Android and iOS.',
     technologies: [
-      { name: 'React Native', role: 'Cross-Platform iOS & Android' },
-      { name: 'Expo', role: 'Rapid Builds & OTA Updates' },
+      { name: 'Cross-Platform App', role: 'Unified iOS & Android Codebase' },
+      { name: 'React Native', role: 'Native Performance & UI' },
       { name: 'Flutter', role: 'High-FPS Custom UI Apps' },
-      { name: 'Push Notifications', role: 'Order & Engagement Alerts' },
-      { name: 'Play Store / App Store', role: 'End-to-End Publishing' },
+      { name: 'Expo', role: 'Rapid Builds & OTA Updates' },
     ],
   },
   {
@@ -336,11 +333,10 @@ export const TECH_STACK: TechStackGroup[] = [
     category: 'Database',
     tagline: 'Structured, fast, and dependable data storage.',
     technologies: [
+      { name: 'MySQL', role: 'Relational Database Engine' },
       { name: 'PostgreSQL', role: 'Relational Transactional Data' },
       { name: 'MongoDB', role: 'Flexible Document Schemas' },
       { name: 'Supabase', role: 'Postgres + Auth + Storage' },
-      { name: 'Firebase', role: 'Realtime Sync & Cloud Store' },
-      { name: 'Redis', role: 'Low-Latency Caching' },
     ],
   },
   {
@@ -348,11 +344,10 @@ export const TECH_STACK: TechStackGroup[] = [
     category: 'CMS',
     tagline: 'Easy content and catalogue management for your team.',
     technologies: [
-      { name: 'Sanity', role: 'Structured Headless CMS' },
-      { name: 'Strapi', role: 'Self-Hosted Open-Source CMS' },
       { name: 'WordPress', role: 'Headless or Custom Themes' },
       { name: 'Shopify', role: 'Storefront & Inventory Sync' },
-      { name: 'Custom Admin', role: 'Tailored Order & Content Panel' },
+      { name: 'Webflow', role: 'Visual CMS & Marketing Sites' },
+      { name: 'Custom CMS', role: 'Tailored Order & Content Panel' },
     ],
   },
 ];

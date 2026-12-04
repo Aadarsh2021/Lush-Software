@@ -43,17 +43,17 @@ export function Footer() {
           <div className="lg:col-span-5 lg:flex lg:justify-end">
             <a
               href="#contact"
-              className="group flex w-full max-w-sm items-center justify-between border border-[#2C2620] bg-[#1A1714] px-6 py-5 transition-colors duration-200 hover:border-[#D7B98D]"
+              className="group flex w-full max-w-sm items-center justify-between rounded-full border border-[#2C2620] bg-[#1A1714] px-7 py-4 transition-colors duration-200 hover:border-[#D7B98D]"
             >
               <div>
                 <span className="block font-['JetBrains_Mono'] text-[10px] font-semibold uppercase tracking-[0.18em] text-[#B9B0A4]">
                   HAVE A PROJECT IN MIND?
                 </span>
-                <span className="mt-1 block text-lg font-bold text-[#F7F2EA] group-hover:text-[#D7B98D]">
+                <span className="mt-0.5 block text-lg font-bold text-[#F7F2EA] group-hover:text-[#D7B98D]">
                   Let&apos;s talk
                 </span>
               </div>
-              <span className="flex h-10 w-10 items-center justify-center bg-[#F7F2EA] text-[#151311] transition-colors duration-200 group-hover:bg-[#D7B98D]">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F7F2EA] text-[#151311] transition-colors duration-200 group-hover:bg-[#D7B98D]">
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </span>
             </a>
