@@ -305,7 +305,7 @@ export function AdminDashboardClient({ adminEmail }: AdminDashboardClientProps) 
   const payTotalPages = Math.max(1, Math.ceil(paymentsTotal / PAGE_SIZE));
 
   return (
-    <div className="min-h-screen bg-[#090806]/65 text-[#F7F2EA]">
+    <div className="min-h-screen bg-[#050505]/25 text-[#F7F2EA]">
       <header className="border-b border-[#2C2620] bg-[#151311]">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-4">
@@ -600,26 +600,26 @@ export function AdminDashboardClient({ adminEmail }: AdminDashboardClientProps) 
                   value={clientName}
                   onChange={(e) => setClientName(e.target.value)}
                   placeholder="Client Name *"
-                  className="min-h-10 rounded-xl border border-[#2C2620] bg-[#090806]/65 px-3 text-sm text-[#F7F2EA]"
+                  className="min-h-10 rounded-xl border border-[#2C2620] bg-[#050505]/25 px-3 text-sm text-[#F7F2EA]"
                 />
                 <input
                   value={clientEmail}
                   onChange={(e) => setClientEmail(e.target.value)}
                   placeholder="Client Email"
-                  className="min-h-10 rounded-xl border border-[#2C2620] bg-[#090806]/65 px-3 text-sm text-[#F7F2EA]"
+                  className="min-h-10 rounded-xl border border-[#2C2620] bg-[#050505]/25 px-3 text-sm text-[#F7F2EA]"
                 />
                 <input
                   value={clientPhone}
                   onChange={(e) => setClientPhone(e.target.value)}
                   placeholder="Client Phone"
-                  className="min-h-10 rounded-xl border border-[#2C2620] bg-[#090806]/65 px-3 text-sm text-[#F7F2EA]"
+                  className="min-h-10 rounded-xl border border-[#2C2620] bg-[#050505]/25 px-3 text-sm text-[#F7F2EA]"
                 />
                 <input
                   required
                   value={projectTitle}
                   onChange={(e) => setProjectTitle(e.target.value)}
                   placeholder="Project / Package Title *"
-                  className="min-h-10 rounded-xl border border-[#2C2620] bg-[#090806]/65 px-3 text-sm text-[#F7F2EA]"
+                  className="min-h-10 rounded-xl border border-[#2C2620] bg-[#050505]/25 px-3 text-sm text-[#F7F2EA]"
                 />
                 <input
                   required
@@ -628,12 +628,12 @@ export function AdminDashboardClient({ adminEmail }: AdminDashboardClientProps) 
                   value={amountInr}
                   onChange={(e) => setAmountInr(e.target.value)}
                   placeholder="Amount (INR) *"
-                  className="min-h-10 rounded-xl border border-[#2C2620] bg-[#090806]/65 px-3 text-sm text-[#F7F2EA]"
+                  className="min-h-10 rounded-xl border border-[#2C2620] bg-[#050505]/25 px-3 text-sm text-[#F7F2EA]"
                 />
                 <select
                   value={paymentStatus}
                   onChange={(e) => setPaymentStatus(e.target.value as 'pending' | 'paid')}
-                  className="min-h-10 rounded-xl border border-[#2C2620] bg-[#090806]/65 px-3 text-sm text-[#F7F2EA]"
+                  className="min-h-10 rounded-xl border border-[#2C2620] bg-[#050505]/25 px-3 text-sm text-[#F7F2EA]"
                 >
                   <option value="pending">Pending</option>
                   <option value="paid">Paid</option>
@@ -642,7 +642,7 @@ export function AdminDashboardClient({ adminEmail }: AdminDashboardClientProps) 
                   value={referenceId}
                   onChange={(e) => setReferenceId(e.target.value)}
                   placeholder="Razorpay / UPI Reference ID"
-                  className="min-h-10 rounded-xl border border-[#2C2620] bg-[#090806]/65 px-3 text-sm text-[#F7F2EA] sm:col-span-2"
+                  className="min-h-10 rounded-xl border border-[#2C2620] bg-[#050505]/25 px-3 text-sm text-[#F7F2EA] sm:col-span-2"
                 />
                 <button
                   type="submit"

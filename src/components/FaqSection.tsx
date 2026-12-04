@@ -13,7 +13,7 @@ export function FaqSection() {
   };
 
   return (
-    <section id="faq" className="luxury-section-seam bg-gradient-to-b from-[#0F0C08]/70 via-[#19130A]/60 to-[#0B0907]/75 py-10 sm:py-14">
+    <section id="faq" className="luxury-section-seam bg-[#050505]/25 py-10 sm:py-14">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
         <Reveal direction="left" className="lg:col-span-4">
           <p className="inline-flex items-center gap-2 font-['JetBrains_Mono'] text-xs font-semibold uppercase tracking-wider text-[#F2D06B]">

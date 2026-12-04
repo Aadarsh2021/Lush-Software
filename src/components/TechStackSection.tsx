@@ -53,7 +53,7 @@ export function TechStackSection() {
   };
 
   return (
-    <section id="tech-stack" className="luxury-section-seam bg-gradient-to-b from-[#070605]/55 via-[#120E08]/45 to-[#060504]/65 py-10 sm:py-14">
+    <section id="tech-stack" className="luxury-section-seam bg-[#050505]/25 py-10 sm:py-14">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Reveal className="flex flex-col justify-between gap-4 border-b border-[#2C2620] pb-5 md:flex-row md:items-end">
           <div className="max-w-xl">

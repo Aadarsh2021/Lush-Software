@@ -53,7 +53,8 @@ export function HomeClient() {
   };
 
   return (
-    <div className="min-h-screen bg-transparent text-[#F7F2EA]">
+    <div className="relative min-h-screen bg-transparent text-[#F7F2EA]">
+      <div aria-hidden="true" className="lush-gold-lines-bg pointer-events-none fixed inset-0 z-0" />
       <CustomCursor />
 
       <a
@@ -63,9 +64,10 @@ export function HomeClient() {
         Skip to main content
       </a>
 
-      <Navbar />
+      <div className="relative z-10">
+        <Navbar />
 
-      <main id="main-content">
+        <main id="main-content">
         <Hero />
         <ProblemsAndWhy />
         <TechStackSection />
@@ -81,6 +83,7 @@ export function HomeClient() {
       </main>
 
       <Footer />
+      </div>
 
       {activePackage && (
         <PackageEnquiryModal

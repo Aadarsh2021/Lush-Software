@@ -13,33 +13,12 @@
     font-family: var(--font-sans);
     color: #f7f2ea;
     background-color: #050505;
-    background-image:
-      repeating-linear-gradient(
-        125deg,
-        transparent 0px,
-        transparent 118px,
-        rgba(242, 208, 107, 0.09) 119px,
-        rgba(212, 175, 55, 0.03) 120px,
-        transparent 121px
-      ),
-      repeating-linear-gradient(
-        -55deg,
-        transparent 0px,
-        transparent 220px,
-        rgba(242, 208, 107, 0.05) 221px,
-        transparent 222px
-      ),
-      radial-gradient(ellipse 80% 50% at 50% 0%, rgba(242, 208, 107, 0.16) 0%, transparent 62%),
-      radial-gradient(ellipse 65% 45% at 92% 32%, rgba(212, 175, 55, 0.13) 0%, transparent 58%),
-      radial-gradient(ellipse 70% 50% at 8% 72%, rgba(242, 208, 107, 0.11) 0%, transparent 60%),
-      linear-gradient(180deg, #040404 0%, #0d0a06 32%, #050505 68%, #100c07 100%);
-    background-attachment: fixed;
     caret-color: #f2d06b;
   }
 
   body {
     min-height: 100vh;
-    background: transparent;
+    background: linear-gradient(180deg, #040404 0%, #0d0a06 35%, #050505 70%, #100c07 100%);
   }
 
   section[id] {
@@ -205,7 +184,7 @@
 
 .luxury-section-seam {
   position: relative;
-  border-bottom: 1px solid rgba(242, 208, 107, 0.24);
+  border-bottom: 1px solid rgba(242, 208, 107, 0.25);
 }
 
 .luxury-section-seam::after {
@@ -214,9 +193,42 @@
   left: 0;
   right: 0;
   bottom: -1px;
-  height: 1px;
+  height: 2px;
   pointer-events: none;
-  background: linear-gradient(90deg, transparent 0%, rgba(255, 232, 158, 0.85) 50%, transparent 100%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(212, 175, 55, 0.45) 20%,
+    rgba(255, 232, 158, 0.95) 50%,
+    rgba(212, 175, 55, 0.45) 80%,
+    transparent 100%
+  );
+  box-shadow: 0 0 12px rgba(242, 208, 107, 0.45);
+}
+
+.lush-gold-lines-bg {
+  background-color: #050505;
+  background-image:
+    repeating-linear-gradient(
+      125deg,
+      transparent 0px,
+      transparent 136px,
+      rgba(212, 175, 55, 0.08) 137px,
+      rgba(255, 228, 143, 0.34) 138px,
+      rgba(212, 175, 55, 0.08) 139px,
+      transparent 140px
+    ),
+    repeating-linear-gradient(
+      -55deg,
+      transparent 0px,
+      transparent 238px,
+      rgba(242, 208, 107, 0.16) 239px,
+      transparent 240px
+    ),
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(242, 208, 107, 0.18) 0%, transparent 62%),
+    radial-gradient(ellipse 65% 45% at 92% 32%, rgba(212, 175, 55, 0.14) 0%, transparent 58%),
+    radial-gradient(ellipse 70% 50% at 8% 74%, rgba(242, 208, 107, 0.13) 0%, transparent 60%),
+    linear-gradient(180deg, #040404 0%, #100c07 35%, #050505 70%, #120d07 100%);
 }
 
 .shiny-gold-bg {
