@@ -1,32 +1,40 @@
-# React + TypeScript + Vite
+# Lush Software Development
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Marketing website for Lush Software Development, built with Next.js App Router, React, TypeScript, Tailwind CSS, and Three.js.
 
-Currently, two official plugins are available:
+## Requirements
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Node.js 22.10 or later
+- npm (the repository includes `package-lock.json`)
 
-## React Compiler
+## Local development
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+From the project directory, install the locked dependencies and start the development server:
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```powershell
+npm ci
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Open [http://localhost:3000](http://localhost:3000). The development server supports hot reload.
+
+## Project commands
+
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the local Next.js development server |
+| `npm run lint` | Lint the `src` directory with Oxlint |
+| `npm run typecheck` | Check TypeScript types without emitting files |
+| `npm run build` | Create and validate the production static export |
+| `npm start` | Start the Next.js production server (for non-export deployments) |
+| `npm test` | Run the enquiry URL unit tests |
+
+## Production output
+
+This project sets `output: 'export'` in `next.config.ts`. Run `npm run build` to generate the static website in `out/`. Deploy the contents of `out/` to any static hosting provider. The export includes the home page, `robots.txt`, and `sitemap.xml`.
+
+Static export does not run a Next.js server in production. Server-dependent features such as API routes and server actions are not available in this deployment mode.
+
+## Updating business details
+
+The company name, phone numbers, WhatsApp link, address, and social links are defined in `src/data/lushData.ts`. Page metadata and the LocalBusiness structured data are in `src/app/layout.tsx`. Update both where applicable so the visible contact details and search metadata remain consistent.

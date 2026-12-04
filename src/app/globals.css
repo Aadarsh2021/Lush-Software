@@ -2,6 +2,7 @@
 
 :root {
   --font-display: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-editorial: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
@@ -84,6 +85,56 @@
   }
   to {
     transform: translateX(-50%);
+  }
+}
+
+@keyframes luxuryGridReveal {
+  from { opacity: 0; transform: scale(1.04); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes luxuryGlowDrift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: .76; }
+  50% { transform: translate3d(-1.5%, 1%, 0) scale(1.04); opacity: 1; }
+}
+
+@keyframes luxuryLineSweep {
+  0%, 100% { transform: scaleX(.82); transform-origin: left; opacity: .35; }
+  50% { transform: scaleX(1); transform-origin: left; opacity: .72; }
+}
+
+.luxury-hero {
+  isolation: isolate;
+}
+
+.luxury-hero__grid {
+  background-image:
+    linear-gradient(rgba(247, 242, 234, .035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(247, 242, 234, .035) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 75% 72% at 76% 42%, black 0%, transparent 78%);
+  animation: luxuryGridReveal 1.8s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.luxury-hero__glow {
+  animation: luxuryGlowDrift 10s ease-in-out infinite;
+}
+
+.luxury-hero__device {
+  filter: drop-shadow(0 28px 44px rgba(0, 0, 0, .22));
+}
+
+.luxury-hero__device-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(215, 185, 141, .8), transparent);
+  animation: luxuryLineSweep 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .luxury-hero__grid,
+  .luxury-hero__glow,
+  .luxury-hero__device-line {
+    animation: none;
   }
 }
 

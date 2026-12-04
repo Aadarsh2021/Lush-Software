@@ -50,7 +50,7 @@ export function Navbar() {
       className={`sticky top-0 z-40 border-b backdrop-blur-md transition-colors duration-200 ${
         pastHero
           ? 'border-[#E8E7EF] bg-[#FAFAFC]/95 text-[#171923]'
-          : 'border-white/10 bg-[#17111D]/92 text-white'
+          : 'border-[#6B6257]/30 bg-[#151311]/90 text-[#F7F2EA]'
       }`}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
@@ -67,9 +67,9 @@ export function Navbar() {
             aria-hidden="true"
             className="shrink-0"
           >
-            <rect width="36" height="36" rx="8" fill="#5145CD" />
+            <rect width="36" height="36" rx="8" fill="#D7B98D" />
             <path d="M11 9.5V26.5H25V22.5H15.5V9.5H11Z" fill="#FFFFFF" />
-            <rect x="20.5" y="9.5" width="4.5" height="4.5" rx="1" fill="#F36B21" />
+            <rect x="20.5" y="9.5" width="4.5" height="4.5" rx="1" fill="#6B4F34" />
           </svg>
           <span
             className={`font-['Schibsted_Grotesk'] text-base font-bold tracking-tight ${
@@ -88,7 +88,7 @@ export function Navbar() {
               className={`relative py-1 text-sm font-medium transition-colors after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:origin-left after:scale-x-0 after:bg-[#5145CD] after:transition-transform after:duration-200 hover:after:scale-x-100 ${
                 pastHero
                   ? 'text-[#626274] hover:text-[#171923]'
-                  : 'text-[#C8C3D4] hover:text-white'
+                  : 'text-[#B9B0A4] hover:text-[#F7F2EA]'
               }`}
             >
               {link.label}
@@ -102,7 +102,7 @@ export function Navbar() {
             className={`inline-flex min-h-10 items-center justify-center rounded-full px-5 py-2 text-sm font-semibold transition-all duration-150 ${
               pastHero
                 ? 'bg-[#171923] text-white hover:bg-[#5145CD]'
-                : 'border border-white/25 bg-white/5 text-white hover:border-[#F36B21] hover:bg-[#F36B21]'
+                : 'border border-[#6B6257] bg-white/[0.03] text-[#F7F2EA] hover:border-[#D7B98D] hover:bg-[#D7B98D] hover:text-[#1B1713]'
             }`}
           >
             Start a Project

@@ -22,12 +22,12 @@ export function ProcessSection() {
       gsap.from(rail, {
         scaleX: 0,
         transformOrigin: 'left center',
-        duration: 0.9,
-        ease: 'power3.out',
+        ease: 'none',
         scrollTrigger: {
           trigger: section,
-          start: 'top 78%',
-          once: true,
+          start: 'top 80%',
+          end: 'center 45%',
+          scrub: 0.6,
         },
       });
     }, sectionRef);

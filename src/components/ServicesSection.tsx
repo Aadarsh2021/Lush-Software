@@ -11,9 +11,9 @@ interface ServicesSectionProps {
 }
 
 function ServiceInteractivePreview({ serviceId }: { serviceId: string }) {
-  if (serviceId === 'ecommerce-development') {
+  if (serviceId === 'ecommer ce-development') {
     return (
-      <div className="rounded-xl border border-[#E8E7EF] bg-white p-4 shadow-xs transition-transform duration-300 hover:[transform:perspective(900px)_rotateX(2deg)_rotateY(-3deg)]">
+      <div className="rounded-xl border border-[#E8E7EF] bg-white p-4 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#5145CD]/35 hover:shadow-md">
         <div className="flex items-center justify-between border-b border-[#E8E7EF] pb-2.5 text-xs">
           <span className="font-['JetBrains_Mono'] font-semibold text-[#5145CD]">
             STOREFRONT ARCHITECTURE
@@ -45,7 +45,7 @@ function ServiceInteractivePreview({ serviceId }: { serviceId: string }) {
 
   if (serviceId === 'custom-software') {
     return (
-      <div className="rounded-xl border border-[#E8E7EF] bg-white p-4 shadow-xs transition-transform duration-300 hover:[transform:perspective(900px)_rotateX(2deg)_rotateY(-3deg)]">
+      <div className="rounded-xl border border-[#E8E7EF] bg-white p-4 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#5145CD]/35 hover:shadow-md">
         <div className="flex items-center justify-between border-b border-[#E8E7EF] pb-2.5 text-xs">
           <span className="font-['JetBrains_Mono'] font-semibold text-[#5145CD]">
             SYSTEMS &amp; WORKFLOWS
@@ -77,7 +77,7 @@ function ServiceInteractivePreview({ serviceId }: { serviceId: string }) {
 
   if (serviceId === 'mobile-app-development') {
     return (
-      <div className="rounded-xl border border-[#E8E7EF] bg-white p-4 shadow-xs transition-transform duration-300 hover:[transform:perspective(900px)_rotateX(2deg)_rotateY(-3deg)]">
+      <div className="rounded-xl border border-[#E8E7EF] bg-white p-4 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#5145CD]/35 hover:shadow-md">
         <div className="flex items-center justify-between border-b border-[#E8E7EF] pb-2.5 text-xs">
           <span className="font-['JetBrains_Mono'] font-semibold text-[#5145CD]">
             MOBILE &amp; BACKEND STACK
@@ -108,7 +108,7 @@ function ServiceInteractivePreview({ serviceId }: { serviceId: string }) {
   }
 
   return (
-    <div className="rounded-xl border border-[#E8E7EF] bg-white p-4 shadow-xs transition-transform duration-300 hover:[transform:perspective(900px)_rotateX(2deg)_rotateY(-3deg)]">
+    <div className="rounded-xl border border-[#E8E7EF] bg-white p-4 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#5145CD]/35 hover:shadow-md">
       <div className="flex items-center justify-between border-b border-[#E8E7EF] pb-2.5 text-xs">
         <span className="font-['JetBrains_Mono'] font-semibold text-[#5145CD]">
           WEBSITE BLUEPRINT
@@ -209,17 +209,15 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                   data-cursor="EXPLORE"
                   onClick={() => setActiveId(service.id)}
                   onKeyDown={(e) => handleTabKeyDown(e, idx)}
-                  className={`flex min-h-16 w-full items-center justify-between gap-4 rounded-xl border px-5 py-4 text-left transition-all duration-150 ${
-                    isSelected
+                  className={`flex min-h-16 w-full items-center justify-between gap-4 rounded-xl border px-5 py-4 text-left transition-all duration-150 ${isSelected
                       ? 'border-[#5145CD] bg-[#5145CD] text-white shadow-md shadow-[#5145CD]/20'
                       : 'border-[#E8E7EF] bg-[#FAFAFC] text-[#171923] hover:-translate-y-0.5 hover:border-[#5145CD]/50 hover:bg-white'
-                  }`}
+                    }`}
                 >
                   <div className="flex items-baseline gap-3.5">
                     <span
-                      className={`font-['JetBrains_Mono'] tabular-nums text-xs ${
-                        isSelected ? 'text-[#D6D2FA]' : 'text-[#626274]'
-                      }`}
+                      className={`font-['JetBrains_Mono'] tabular-nums text-xs ${isSelected ? 'text-[#D6D2FA]' : 'text-[#626274]'
+                        }`}
                     >
                       0{idx + 1}
                     </span>
@@ -228,9 +226,8 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                         {service.title}
                       </span>
                       <span
-                        className={`mt-0.5 block font-['JetBrains_Mono'] text-xs ${
-                          isSelected ? 'text-[#ECEBFF]' : 'text-[#626274]'
-                        }`}
+                        className={`mt-0.5 block font-['JetBrains_Mono'] text-xs ${isSelected ? 'text-[#ECEBFF]' : 'text-[#626274]'
+                          }`}
                       >
                         {service.recommendedPackage}
                       </span>

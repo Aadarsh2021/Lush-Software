@@ -33,7 +33,7 @@ function createSoftShadowTexture(): THREE.CanvasTexture {
   const grad = ctx.createRadialGradient(256, 256, 18, 256, 256, 245);
   grad.addColorStop(0, 'rgba(5, 3, 10, 0.78)');
   grad.addColorStop(0.45, 'rgba(14, 9, 24, 0.42)');
-  grad.addColorStop(1, 'rgba(23, 17, 29, 0)');
+  grad.addColorStop(1, 'rgba(21, 19, 17, 0)');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, 512, 512);
   const tex = new THREE.CanvasTexture(canvas);
@@ -50,7 +50,7 @@ function createGlassSheenTexture(): THREE.CanvasTexture {
   grad.addColorStop(0, 'rgba(255, 255, 255, 0.16)');
   grad.addColorStop(0.32, 'rgba(255, 255, 255, 0.04)');
   grad.addColorStop(0.55, 'rgba(255, 255, 255, 0)');
-  grad.addColorStop(1, 'rgba(81, 69, 205, 0.05)');
+  grad.addColorStop(1, 'rgba(215, 185, 141, 0.08)');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, 512, 512);
   const tex = new THREE.CanvasTexture(canvas);
@@ -105,8 +105,8 @@ export function HeroDeviceShowcase() {
     camera.position.set(0.12, 0.56, 5.55);
     camera.lookAt(0.12, 0.08, 0.12);
 
-    // Studio & Brand Lighting: deep plum atmosphere, #5145CD purple key, #F36B21 subtle orange rim
-    const ambient = new THREE.AmbientLight(0xdcd6ff, 0.35);
+    // Warm studio lighting keeps the hardware polished and quietly premium.
+    const ambient = new THREE.AmbientLight(0xf0e3d0, 0.38);
     scene.add(ambient);
 
     const studioKey = new THREE.DirectionalLight(0xffffff, 1.55);
@@ -122,15 +122,15 @@ export function HeroDeviceShowcase() {
     studioKey.shadow.bias = -0.0005;
     scene.add(studioKey);
 
-    const purpleKey = new THREE.PointLight(0x5145cd, 20, 16, 1.5);
-    purpleKey.position.set(-2.9, 2.4, 3.6);
-    scene.add(purpleKey);
+    const champagneKey = new THREE.PointLight(0xc7a06b, 18, 16, 1.5);
+    champagneKey.position.set(-2.9, 2.4, 3.6);
+    scene.add(champagneKey);
 
-    const orangeRim = new THREE.PointLight(0xf36b21, 13, 14, 1.6);
-    orangeRim.position.set(3.4, -0.8, 2.4);
-    scene.add(orangeRim);
+    const bronzeRim = new THREE.PointLight(0x8f6240, 11, 14, 1.6);
+    bronzeRim.position.set(3.4, -0.8, 2.4);
+    scene.add(bronzeRim);
 
-    const topRim = new THREE.DirectionalLight(0x8d84f0, 0.95);
+    const topRim = new THREE.DirectionalLight(0xe0c59d, 0.82);
     topRim.position.set(-2.5, 3.5, -4.0);
     scene.add(topRim);
 
@@ -144,19 +144,19 @@ export function HeroDeviceShowcase() {
     disposables.push(laptopTex, keyboardTex, phoneTex, shadowTex, sheenTex);
 
     const aluminumMat = new THREE.MeshPhysicalMaterial({
-      color: 0x241f30,
+      color: 0x3a322b,
       metalness: 0.92,
       roughness: 0.2,
       clearcoat: 0.42,
       clearcoatRoughness: 0.2,
     });
     const darkAnodizedMat = new THREE.MeshStandardMaterial({
-      color: 0x110e18,
+      color: 0x171512,
       metalness: 0.82,
       roughness: 0.34,
     });
     const darkGlassMat = new THREE.MeshPhysicalMaterial({
-      color: 0x07050c,
+      color: 0x090807,
       metalness: 0.1,
       roughness: 0.06,
       clearcoat: 1.0,
@@ -421,15 +421,22 @@ export function HeroDeviceShowcase() {
     );
 
     const handleResize = () => {
+      if (!container) return;
       const w = container.clientWidth || 640;
       const h = container.clientHeight || 500;
+      if (w === 0 || h === 0) return;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
     };
 
-    const resizeObserver = new ResizeObserver(handleResize);
+    const resizeObserver = new ResizeObserver(() => {
+      handleResize();
+    });
     resizeObserver.observe(container);
+
+    // Initial explicit sizing call
+    handleResize();
 
     if (prefersReducedMotion) {
       renderer.render(scene, camera);
@@ -507,8 +514,8 @@ export function HeroDeviceShowcase() {
       laptopAoMat.opacity = 0.78 - laptopFloatY * 1.2;
       phoneAoMat.opacity = 0.7 - phoneFloatY * 1.2;
 
-      purpleKey.intensity = 20 + Math.sin(elapsed * 0.85) * 2.5;
-      orangeRim.intensity = 13 + Math.cos(elapsed * 1.05) * 2.0;
+      champagneKey.intensity = 18 + Math.sin(elapsed * 0.85) * 2.2;
+      bronzeRim.intensity = 11 + Math.cos(elapsed * 1.05) * 1.8;
 
       renderer.render(scene, camera);
       rafId = window.requestAnimationFrame(animate);

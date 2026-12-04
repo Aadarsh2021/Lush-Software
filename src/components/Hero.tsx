@@ -3,9 +3,12 @@
 import { useEffect, useRef } from 'react';
 import dynamic from 'next/dynamic';
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowDown, ArrowRight, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { COMPANY } from '../data/lushData';
 import { MagneticButton } from './MagneticButton';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const HeroDeviceShowcase = dynamic(
   () => import('./HeroDeviceShowcase').then((mod) => mod.HeroDeviceShowcase),
@@ -14,6 +17,7 @@ const HeroDeviceShowcase = dynamic(
 
 export function Hero() {
   const heroRef = useRef<HTMLElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const el = heroRef.current;
@@ -22,23 +26,37 @@ export function Hero() {
 
     const ctx = gsap.context(() => {
       gsap.from('[data-clip-line]', {
-        yPercent: 110,
+        yPercent: 108,
         opacity: 0,
-        duration: 0.85,
-        stagger: 0.11,
-        ease: 'power4.out',
+        duration: 1.05,
+        stagger: 0.14,
+        ease: 'power3.out',
         clearProps: 'transform,opacity',
       });
 
       gsap.from('[data-enter]', {
-        y: 22,
+        y: 18,
         opacity: 0,
-        duration: 0.7,
-        delay: 0.25,
-        stagger: 0.08,
-        ease: 'power3.out',
+        duration: 0.85,
+        delay: 0.34,
+        stagger: 0.11,
+        ease: 'power2.out',
         clearProps: 'transform,opacity',
       });
+
+      if (stageRef.current) {
+        gsap.to(stageRef.current, {
+          y: 44,
+          opacity: 0.86,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.6,
+          },
+        });
+      }
     }, heroRef);
 
     return () => ctx.revert();
@@ -48,66 +66,64 @@ export function Hero() {
     <section
       ref={heroRef}
       id="top"
-      className="relative flex min-h-[calc(100vh-4rem)] flex-col justify-between overflow-hidden bg-[#17111D] py-14 text-white sm:py-20 lg:py-22"
+      className="luxury-hero relative flex min-h-[calc(100svh-4rem)] flex-col justify-between overflow-hidden bg-[#151311] py-10 text-[#F7F2EA] sm:py-16 lg:py-20"
     >
-      {/* Volumetric purple & warm orange ambient atmosphere */}
+      <div aria-hidden="true" className="luxury-hero__grid pointer-events-none absolute inset-0" />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
+        className="luxury-hero__glow pointer-events-none absolute inset-0"
         style={{
           backgroundImage:
-            'radial-gradient(circle at 74% 38%, rgba(81, 69, 205, 0.34) 0%, transparent 52%), radial-gradient(circle at 18% 82%, rgba(243, 107, 33, 0.12) 0%, transparent 45%)',
+            'radial-gradient(circle at 76% 40%, rgba(199, 155, 104, 0.18) 0%, transparent 37%), radial-gradient(circle at 12% 86%, rgba(109, 80, 51, 0.18) 0%, transparent 38%)',
         }}
       />
 
-      <div className="relative mx-auto my-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
-          <div className="relative z-10 lg:col-span-6 lg:pr-4">
+      <div className="relative z-10 mx-auto my-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-16">
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,0.92fr)_minmax(480px,1.08fr)] lg:items-center lg:gap-4">
+          <div className="relative z-10 lg:max-w-[680px] lg:pr-5">
             <p
               data-enter
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1 font-['JetBrains_Mono'] text-xs font-medium text-[#C4BFFF]"
+              className="inline-flex items-center gap-3 font-['JetBrains_Mono'] text-[10px] font-medium uppercase tracking-[0.22em] text-[#D7B98D]"
             >
-              <span className="h-2 w-2 rounded-full bg-[#F36B21]" aria-hidden="true" />
-              <span>Greater Kailash-1, New Delhi</span>
+              <span className="h-px w-9 bg-[#C7A06B]" aria-hidden="true" />
+              <span>Independent digital studio · New Delhi</span>
             </p>
 
-            <h1 className="mt-6 text-[2.65rem] font-extrabold leading-[1.02] tracking-tight text-white sm:text-6xl lg:text-[4.25rem]">
-              <span className="block overflow-hidden">
-                <span data-clip-line className="block">
-                  Websites &amp; apps
+            <h1 className="mt-8 max-w-[760px] font-['Cormorant_Garamond'] text-[3.8rem] font-medium leading-[0.9] tracking-[-0.045em] text-[#F7F2EA] sm:text-[5.4rem] lg:text-[7.3rem]">
+              <span className="block overflow-hidden pb-2">
+                <span data-clip-line className="block italic">
+                  Digital presence,
                 </span>
               </span>
-              <span className="block overflow-hidden">
-                <span data-clip-line className="block text-[#8D84F0]">
-                  engineered
+              <span className="block overflow-hidden pb-2">
+                <span data-clip-line className="block">
+                  considered deeply.
                 </span>
               </span>
-              <span className="block overflow-hidden">
-                <span data-clip-line className="block">
-                  to convert.
+              <span className="block overflow-hidden pb-2">
+                <span data-clip-line className="block text-[#D7B98D]">
+                  built to perform.
                 </span>
               </span>
             </h1>
 
             <p
               data-enter
-              className="mt-6 max-w-xl text-base leading-relaxed text-[#C8C3D4] sm:text-lg"
+              className="mt-8 max-w-[550px] text-[15px] leading-[1.75] text-[#B9B0A4] sm:text-lg"
             >
-              {COMPANY.name} builds fast business websites, UPI-ready e-commerce stores, custom web
-              platforms, and mobile apps—with clear starting estimates and direct engineering
-              accountability.
+              {COMPANY.name} creates high-performance websites, commerce experiences and bespoke software for businesses that care how every detail feels.
             </p>
 
-            <div data-enter className="mt-9 flex flex-wrap items-center gap-4">
+            <div data-enter className="mt-10 flex flex-wrap items-center gap-3">
               <MagneticButton>
                 <a
                   href="#contact"
                   data-cursor="ENQUIRE"
-                  className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#F36B21] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-[#F36B21]/25 transition-colors duration-150 hover:bg-[#D95914]"
+                  className="group inline-flex min-h-12 items-center justify-center gap-4 bg-[#D7B98D] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#1B1713] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#E6CBA5] active:scale-[0.98]"
                 >
-                  <span>Start a Project</span>
+                  <span>Start a conversation</span>
                   <ArrowRight
-                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                    className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
                     aria-hidden="true"
                   />
                 </a>
@@ -119,16 +135,16 @@ export function Hero() {
                   target="_blank"
                   rel="noopener noreferrer"
                   data-cursor="CHAT"
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-white/20 bg-white/6 px-5 py-3 text-sm font-semibold text-white transition-colors duration-150 hover:border-[#5145CD] hover:bg-[#5145CD]/25"
+                  className="inline-flex min-h-12 items-center justify-center gap-3 border border-[#6B6257] bg-white/[0.03] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#F7F2EA] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#D7B98D] hover:bg-white/[0.07] active:scale-[0.98]"
                 >
-                  <MessageCircle className="h-4 w-4 text-[#F36B21]" aria-hidden="true" />
-                  <span>WhatsApp Direct</span>
+                  <MessageCircle className="h-4 w-4 text-[#D7B98D]" aria-hidden="true" />
+                  <span>WhatsApp</span>
                 </a>
               </MagneticButton>
 
               <a
                 href="#pricing"
-                className="inline-flex min-h-12 items-center justify-center px-3 py-3 text-sm font-semibold text-[#C8C3D4] underline decoration-white/25 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
+                className="inline-flex min-h-12 items-center justify-center px-3 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#B9B0A4] underline decoration-[#6B6257] underline-offset-8 transition-colors hover:text-[#F7F2EA] hover:decoration-[#D7B98D]"
               >
                 View Packages
               </a>
@@ -136,19 +152,19 @@ export function Hero() {
 
             <div
               data-enter
-              className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-white/10 pt-6 text-sm text-[#A9A3BA]"
+              className="mt-12 flex flex-wrap items-center gap-x-7 gap-y-3 border-t border-[#6B6257]/35 pt-5 text-xs text-[#958B7F]"
             >
               <span className="inline-flex items-center gap-2">
-                <MapPin className="h-4 w-4 shrink-0 text-[#F36B21]" aria-hidden="true" />
+                <MapPin className="h-4 w-4 shrink-0 text-[#D7B98D]" aria-hidden="true" />
                 <span>R-254, Greater Kailash-1, New Delhi</span>
               </span>
               {COMPANY.phones.map((phone) => (
                 <a
                   key={phone.href}
                   href={phone.href}
-                  className="inline-flex items-center gap-1.5 font-['JetBrains_Mono'] tabular-nums text-xs font-medium text-white underline decoration-white/25 underline-offset-4 transition-colors hover:text-[#C4BFFF] hover:decoration-[#C4BFFF]"
+                  className="inline-flex items-center gap-1.5 font-['JetBrains_Mono'] tabular-nums text-[11px] font-medium text-[#F7F2EA] underline decoration-[#6B6257] underline-offset-4 transition-colors hover:text-[#D7B98D] hover:decoration-[#D7B98D]"
                 >
-                  <Phone className="h-3.5 w-3.5 text-[#8D84F0]" aria-hidden="true" />
+                  <Phone className="h-3.5 w-3.5 text-[#D7B98D]" aria-hidden="true" />
                   <span>{phone.display}</span>
                 </a>
               ))}
@@ -156,25 +172,26 @@ export function Hero() {
           </div>
 
           {/* Full-Bleed Right 3D Laptop & Smartphone Product Showcase */}
-          <div data-enter className="lg:col-span-6">
-            <div className="relative h-[360px] w-full sm:h-[440px] lg:h-[600px] lg:w-[50vw]">
+          <div data-enter className="relative lg:-mr-16">
+            <div ref={stageRef} className="luxury-hero__device relative h-[390px] w-full sm:h-[500px] lg:h-[660px]">
               <HeroDeviceShowcase />
+              <div aria-hidden="true" className="luxury-hero__device-line absolute bottom-[10%] left-[8%] right-[3%]" />
             </div>
           </div>
         </div>
       </div>
 
       {/* Subtle Scroll Cue */}
-      <div className="relative mx-auto mt-8 flex w-full max-w-6xl items-center justify-between px-4 text-xs text-[#A9A3BA] sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto mt-8 flex w-full max-w-[1440px] items-center justify-between px-5 text-[10px] text-[#958B7F] sm:px-8 lg:px-16">
         <a
           href="#services"
-          className="inline-flex items-center gap-2 font-['JetBrains_Mono'] uppercase tracking-wider transition-colors hover:text-white"
+          className="inline-flex items-center gap-3 font-['JetBrains_Mono'] uppercase tracking-[0.18em] transition-colors hover:text-[#F7F2EA]"
         >
-          <ArrowDown className="h-3.5 w-3.5 animate-bounce text-[#F36B21]" aria-hidden="true" />
-          <span>Explore Services &amp; Pricing</span>
+          <ArrowDown className="h-3.5 w-3.5 text-[#D7B98D]" aria-hidden="true" />
+          <span>Scroll to explore</span>
         </a>
         <span className="hidden font-['JetBrains_Mono'] sm:inline">
-          Web &middot; E-commerce &middot; Custom Software &middot; Apps
+          Web · Commerce · Software · Apps
         </span>
       </div>
     </section>
