@@ -7,8 +7,8 @@ import { ArrowDown, ArrowRight, MapPin, MessageCircle, Phone } from 'lucide-reac
 import { COMPANY } from '../data/lushData';
 import { MagneticButton } from './MagneticButton';
 
-const HeroWebGLStage = dynamic(
-  () => import('./HeroWebGLStage').then((mod) => mod.HeroWebGLStage),
+const HeroDeviceShowcase = dynamic(
+  () => import('./HeroDeviceShowcase').then((mod) => mod.HeroDeviceShowcase),
   { ssr: false }
 );
 
@@ -155,10 +155,10 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Open Three.js Interactive 3D Website & Mobile Stage */}
+          {/* Cinematic 3D Laptop & Smartphone Product Showcase */}
           <div data-enter className="lg:col-span-6">
-            <div className="relative h-[340px] w-full sm:h-[420px] lg:h-[490px]">
-              <HeroWebGLStage />
+            <div className="relative h-[340px] w-full sm:h-[420px] lg:h-[500px]">
+              <HeroDeviceShowcase />
             </div>
           </div>
         </div>
