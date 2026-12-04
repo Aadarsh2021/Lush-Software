@@ -6,15 +6,30 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://lush-software-black.vercel.app'),
   title: 'Lush Software Development | Web, E-commerce & App Development',
   description:
     'Lush Software Development provides website development, e-commerce solutions, custom software, and mobile application development in New Delhi, India.',
+  alternates: {
+    canonical: '/',
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
   openGraph: {
     title: 'Lush Software Development | Web, E-commerce & App Development',
     description:
       'Lush Software Development provides website development, e-commerce solutions, custom software, and mobile application development in New Delhi, India.',
+    url: '/',
     type: 'website',
     locale: 'en_IN',
+  },
+  twitter: {
+    card: 'summary',
+    title: 'Lush Software Development | Web, E-commerce & App Development',
+    description:
+      'Lush Software Development provides website development, e-commerce solutions, custom software, and mobile application development in New Delhi, India.',
   },
   icons: {
     icon: '/favicon.svg',

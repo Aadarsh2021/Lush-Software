@@ -1,10 +1,15 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import dynamic from 'next/dynamic';
 import gsap from 'gsap';
 import { ArrowRight, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { COMPANY } from '../data/lushData';
-import { HeroCanvas3D } from './HeroCanvas3D';
+
+const HeroCanvas3D = dynamic(
+  () => import('./HeroCanvas3D').then((mod) => mod.HeroCanvas3D),
+  { ssr: false }
+);
 
 const MARQUEE_ITEMS = [
   'Website Development',

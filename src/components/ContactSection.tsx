@@ -104,8 +104,10 @@ export function ContactSection({
     setPopupNotice(null);
 
     const validationErrors = validate(form);
-    if (Object.keys(validationErrors).length > 0) {
+    const errorKeys = Object.keys(validationErrors) as (keyof FormState | 'service' | 'budget')[];
+    if (errorKeys.length > 0) {
       setErrors(validationErrors);
+      document.getElementById(errorKeys[0])?.focus();
       return;
     }
 
@@ -120,7 +122,11 @@ export function ContactSection({
     const openedWindow = window.open(url, '_blank', 'noopener,noreferrer');
     if (!openedWindow) {
       setPopupNotice(
-        'Your browser blocked the automatic WhatsApp tab. Use the direct WhatsApp button below to open your pre-filled enquiry.'
+        'Your browser blocked the automatic WhatsApp tab. Use the direct WhatsApp link above to open your pre-filled enquiry.'
+      );
+    } else {
+      setPopupNotice(
+        'WhatsApp opened in a new tab with your pre-filled project enquiry.'
       );
     }
     setIsPreparing(false);

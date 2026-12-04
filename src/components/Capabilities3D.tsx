@@ -148,7 +148,7 @@ export function Capabilities3D({ activeServiceId, onSelectService }: Capabilitie
       : CAPABILITY_KEYS.filter((k) => k.serviceId === filterId);
 
   const selectedKey =
-    CAPABILITY_KEYS.find((k) => k.id === activeKeyId) ??
+    visibleKeys.find((k) => k.id === activeKeyId) ??
     visibleKeys[0] ??
     CAPABILITY_KEYS[0];
 
@@ -169,9 +169,12 @@ export function Capabilities3D({ activeServiceId, onSelectService }: Capabilitie
               <button
                 key={filter.id}
                 type="button"
+                aria-pressed={isActiveFilter}
                 onClick={() => {
                   setFilterId(filter.id);
                   if (filter.id !== 'all') {
+                    const firstInGroup = CAPABILITY_KEYS.find((k) => k.serviceId === filter.id);
+                    if (firstInGroup) setActiveKeyId(firstInGroup.id);
                     onSelectService(filter.id);
                   }
                 }}

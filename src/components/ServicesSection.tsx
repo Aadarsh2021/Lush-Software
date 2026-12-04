@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { type KeyboardEvent, useRef, useState } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
 import { SERVICES } from '../data/lushData';
 import { Capabilities3D } from './Capabilities3D';
@@ -12,7 +12,26 @@ interface ServicesSectionProps {
 
 export function ServicesSection({ onSelectService }: ServicesSectionProps) {
   const [activeId, setActiveId] = useState<string>(SERVICES[0].id);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const activeService = SERVICES.find((s) => s.id === activeId) ?? SERVICES[0];
+
+  const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    let nextIndex = -1;
+    if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
+      nextIndex = (index + 1) % SERVICES.length;
+    } else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
+      nextIndex = (index - 1 + SERVICES.length) % SERVICES.length;
+    } else if (event.key === 'Home') {
+      nextIndex = 0;
+    } else if (event.key === 'End') {
+      nextIndex = SERVICES.length - 1;
+    }
+    if (nextIndex !== -1) {
+      event.preventDefault();
+      setActiveId(SERVICES[nextIndex].id);
+      tabRefs.current[nextIndex]?.focus();
+    }
+  };
 
   return (
     <section id="services" className="border-b border-[#E4E7F2] bg-white py-16 sm:py-24">
@@ -46,12 +65,17 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
               return (
                 <button
                   key={service.id}
+                  ref={(el) => {
+                    tabRefs.current[idx] = el;
+                  }}
                   type="button"
                   role="tab"
+                  tabIndex={isSelected ? 0 : -1}
                   aria-selected={isSelected}
                   aria-controls={`panel-${service.id}`}
                   id={`tab-${service.id}`}
                   onClick={() => setActiveId(service.id)}
+                  onKeyDown={(e) => handleTabKeyDown(e, idx)}
                   className={`flex min-h-16 w-full items-center justify-between gap-4 rounded-xl border px-5 py-4 text-left transition-all duration-150 ${
                     isSelected
                       ? 'border-[#4338CA] bg-[#4338CA] text-white shadow-md shadow-[#4338CA]/20'
