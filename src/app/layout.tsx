@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 
 export const viewport: Viewport = {
-  themeColor: '#17111D',
+  themeColor: '#151311',
 };
 
 export const metadata: Metadata = {
@@ -42,7 +42,7 @@ const LOCAL_BUSINESS_SCHEMA = {
   name: 'Lush Software Development',
   description:
     'Lush Software Development provides website development, e-commerce solutions, custom software, and mobile application development in New Delhi, India.',
-  telephone: ['+91-97180-39346', '+91-79999-99477'],
+  telephone: ['+91-79999-99477'],
   address: {
     '@type': 'PostalAddress',
     streetAddress: 'R-254, Greater Kailash-1',
@@ -68,7 +68,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="overflow-x-hidden bg-[#FAFAFC] text-[#171923] antialiased">
+      <body className="overflow-x-hidden bg-[#151311] text-[#F7F2EA] antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(LOCAL_BUSINESS_SCHEMA) }}

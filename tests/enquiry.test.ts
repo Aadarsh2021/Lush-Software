@@ -32,7 +32,7 @@ test('buildWhatsAppEnquiryUrl encodes enquiry fields to verified WhatsApp number
     description: 'Need UPI & shipping setup for online store.',
   });
 
-  assert.ok(url.startsWith('https://wa.me/919718039346?text='));
+  assert.ok(url.startsWith('https://wa.me/917999999477?text='));
   const decoded = decodeURIComponent(url.split('?text=')[1]);
   assert.match(decoded, /Name: Aarav Sharma/);
   assert.match(decoded, /Email: aarav@example\.com/);
@@ -44,8 +44,8 @@ test('buildWhatsAppEnquiryUrl encodes enquiry fields to verified WhatsApp number
 
 test('verified company pricing and contact details remain intact', () => {
   assert.equal(COMPANY.name, 'Lush Software Development');
-  assert.equal(COMPANY.phones[0].display, '+91 97180 39346');
-  assert.equal(COMPANY.phones[1].display, '+91 79999 99477');
+  assert.equal(COMPANY.phones.length, 1);
+  assert.equal(COMPANY.phones[0].display, '+91 79999 99477');
   assert.equal(PACKAGES.length, 4);
   assert.deepEqual(
     PACKAGES.map((p) => p.price),

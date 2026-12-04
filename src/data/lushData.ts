@@ -23,7 +23,16 @@ export interface PricingPackage {
 export interface ProcessStep {
   step: string;
   title: string;
+  timeframe: string;
   detail: string;
+  deliverables: string[];
+}
+
+export interface TechStackGroup {
+  id: string;
+  category: string;
+  tagline: string;
+  technologies: { name: string; role: string }[];
 }
 
 export interface FaqItem {
@@ -34,11 +43,8 @@ export interface FaqItem {
 export const COMPANY = {
   name: 'Lush Software Development',
   category: 'Software Development and Digital Solutions',
-  phones: [
-    { display: '+91 97180 39346', href: 'tel:+919718039346' },
-    { display: '+91 79999 99477', href: 'tel:+917999999477' },
-  ],
-  whatsappBaseUrl: 'https://wa.me/919718039346',
+  phones: [{ display: '+91 79999 99477', href: 'tel:+917999999477' }],
+  whatsappBaseUrl: 'https://wa.me/917999999477',
   instagramUrl: 'https://www.instagram.com/lush_softwaredevelopment/',
   instagramHandle: '@lush_softwaredevelopment',
   addressLine1: 'R-254, Greater Kailash-1,',
@@ -241,26 +247,113 @@ export const PROCESS_STEPS: ProcessStep[] = [
   {
     step: '01',
     title: 'Discovery & Scope Alignment',
+    timeframe: 'Day 1',
     detail:
-      'We review your business goals, target users, required features, and timeline to confirm the right package or custom scope.',
+      'We audit your business goals, target audience, core user journeys, and technical constraints to lock a clear scope and fixed starting estimate.',
+    deliverables: [
+      'Requirements & competitor brief',
+      'Feature & integration checklist',
+      'Confirmed delivery timeline & milestones',
+    ],
   },
   {
     step: '02',
     title: 'Architecture & UI/UX Design',
+    timeframe: 'Day 2–3',
     detail:
-      'We structure page hierarchy, user flows, and responsive layouts so every screen stays clear and conversion-focused.',
+      'We craft high-contrast wireframes, visual hierarchy, and mobile-first layouts engineered to guide visitors smoothly toward enquiries or checkout.',
+    deliverables: [
+      'Sitemap & conversion-focused wireframes',
+      'Design system (typography, dark/gold tokens)',
+      'Interactive desktop & mobile layout review',
+    ],
   },
   {
     step: '03',
-    title: 'Development & Integrations',
+    title: 'Engineering & Integrations',
+    timeframe: 'Core Sprint',
     detail:
-      'Frontend, backend, payment gateways, shipping, or third-party APIs are built and verified through milestone reviews.',
+      'Frontend, backend APIs, payment gateways (UPI/Cards/NetBanking), CMS schemas, and analytics are built cleanly with milestone check-ins.',
+    deliverables: [
+      'Production Next.js / mobile codebase',
+      'Razorpay / UPI, shipping & webhook setup',
+      'Staging preview link for live testing',
+    ],
   },
   {
     step: '04',
-    title: 'Testing, Revisions & Launch',
+    title: 'QA, Revisions & Launch',
+    timeframe: 'Launch Day',
     detail:
-      'After responsive checks, speed optimization, and your included revision rounds, your website or app goes live.',
+      'We run cross-device responsiveness, Core Web Vitals, SEO metadata, and your included revision rounds before deploying cleanly to production.',
+    deliverables: [
+      'Mobile, tablet & desktop QA pass',
+      'On-page SEO, sitemap & speed tuning',
+      'Domain cutover, SSL & handover support',
+    ],
+  },
+];
+
+export const TECH_STACK: TechStackGroup[] = [
+  {
+    id: 'frontend',
+    category: 'Frontend',
+    tagline: 'Fast, responsive interfaces with crisp typography and smooth motion.',
+    technologies: [
+      { name: 'Next.js', role: 'App Router & SSR / Static Export' },
+      { name: 'React 19', role: 'Component Architecture' },
+      { name: 'TypeScript', role: 'Type-Safe UI & Contracts' },
+      { name: 'Tailwind CSS', role: 'Design Token Styling' },
+      { name: 'GSAP', role: 'Scroll & Micro-Animations' },
+    ],
+  },
+  {
+    id: 'backend',
+    category: 'Backend',
+    tagline: 'Reliable APIs, authentication, and payment gateway integrations.',
+    technologies: [
+      { name: 'Node.js', role: 'Scalable Server Runtime' },
+      { name: 'Express / Fastify', role: 'REST & Webhook Services' },
+      { name: 'Next.js API Routes', role: 'Serverless Endpoints' },
+      { name: 'Razorpay / UPI', role: 'Instant Indian Payments' },
+      { name: 'JWT / OAuth', role: 'Secure Session Auth' },
+    ],
+  },
+  {
+    id: 'app',
+    category: 'App',
+    tagline: 'Native-feel mobile applications for Android and iOS.',
+    technologies: [
+      { name: 'React Native', role: 'Cross-Platform iOS & Android' },
+      { name: 'Expo', role: 'Rapid Builds & OTA Updates' },
+      { name: 'Flutter', role: 'High-FPS Custom UI Apps' },
+      { name: 'Push Notifications', role: 'Order & Engagement Alerts' },
+      { name: 'Play Store / App Store', role: 'End-to-End Publishing' },
+    ],
+  },
+  {
+    id: 'database',
+    category: 'Database',
+    tagline: 'Structured, fast, and dependable data storage.',
+    technologies: [
+      { name: 'PostgreSQL', role: 'Relational Transactional Data' },
+      { name: 'MongoDB', role: 'Flexible Document Schemas' },
+      { name: 'Supabase', role: 'Postgres + Auth + Storage' },
+      { name: 'Firebase', role: 'Realtime Sync & Cloud Store' },
+      { name: 'Redis', role: 'Low-Latency Caching' },
+    ],
+  },
+  {
+    id: 'cms',
+    category: 'CMS',
+    tagline: 'Easy content and catalogue management for your team.',
+    technologies: [
+      { name: 'Sanity', role: 'Structured Headless CMS' },
+      { name: 'Strapi', role: 'Self-Hosted Open-Source CMS' },
+      { name: 'WordPress', role: 'Headless or Custom Themes' },
+      { name: 'Shopify', role: 'Storefront & Inventory Sync' },
+      { name: 'Custom Admin', role: 'Tailored Order & Content Panel' },
+    ],
   },
 ];
 
@@ -288,7 +381,7 @@ export const FAQS: FaqItem[] = [
   {
     question: 'How do I start a project or get a custom quote?',
     answer:
-      'Fill out the enquiry form on this page with your service and project details—it opens a pre-filled WhatsApp message directly to our team at +91 97180 39346. You can also call us on +91 97180 39346 or +91 79999 99477.',
+      'Fill out the enquiry form on this page with your service and project details—it opens a pre-filled WhatsApp message directly to our team at +91 79999 99477. You can also call us directly on +91 79999 99477.',
   },
 ];
 

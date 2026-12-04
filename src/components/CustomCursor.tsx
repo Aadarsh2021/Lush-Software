@@ -63,8 +63,8 @@ export function CustomCursor() {
         style={{ visibility: 'hidden' }}
         className={`pointer-events-none fixed left-0 top-0 z-50 -translate-x-1/2 -translate-y-1/2 rounded-full border transition-[width,height,background-color,border-color] duration-200 ${
           hasLabel
-            ? 'flex h-16 w-16 items-center justify-center border-[#F36B21] bg-[#5145CD]/90 text-[10px] font-bold tracking-wider text-white shadow-lg'
-            : 'h-8 w-8 border-[#5145CD]/55 bg-transparent'
+            ? 'flex h-16 w-16 items-center justify-center border-[#80602F] bg-[#80602F]/90 text-[10px] font-bold tracking-wider text-white shadow-lg'
+            : 'h-8 w-8 border-[#80602F]/55 bg-transparent'
         }`}
       >
         {hasLabel ? label : null}
@@ -73,7 +73,7 @@ export function CustomCursor() {
         ref={dotRef}
         aria-hidden="true"
         style={{ visibility: 'hidden' }}
-        className={`pointer-events-none fixed left-0 top-0 z-50 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F36B21] transition-opacity duration-150 ${
+        className={`pointer-events-none fixed left-0 top-0 z-50 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#80602F] transition-opacity duration-150 ${
           hasLabel ? 'h-0 w-0 opacity-0' : 'h-1.5 w-1.5 opacity-100'
         }`}
       />
