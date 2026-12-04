@@ -46,10 +46,10 @@ test('verified company pricing and contact details remain intact', () => {
   assert.equal(COMPANY.name, 'Lush Software Development');
   assert.equal(COMPANY.phones.length, 1);
   assert.equal(COMPANY.phones[0].display, '+91 79999 99477');
-  assert.equal(PACKAGES.length, 4);
+  assert.equal(PACKAGES.length, 6);
   assert.deepEqual(
     PACKAGES.map((p) => p.price),
-    ['₹9,999', '₹21,999', "Let's Talk", '₹69,999']
+    ['₹9,999', '₹21,999', "Let's Talk", '₹69,999', '₹5,999', '₹1,49,999']
   );
   assert.equal(
     PRICING_DISCLAIMER,

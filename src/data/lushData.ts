@@ -200,6 +200,44 @@ export const PACKAGES: PricingPackage[] = [
     serviceOption: 'Mobile App Development',
     budgetOption: '₹69,999 — App Development',
   },
+  {
+    id: 'starter-static-website',
+    name: 'Starter Static Website',
+    price: '₹5,999',
+    amountInr: 5999,
+    delivery: 'Delivery in 24–48 hours',
+    description:
+      'A fast, clean 2-page static website to launch your brand online with direct enquiries.',
+    features: [
+      '2 custom static pages (Home & Contact/About).',
+      'Mobile-responsive & fast-loading layout.',
+      'Direct WhatsApp & enquiry button integration.',
+      'Basic on-page SEO meta tags.',
+      '1 round of design revision.',
+      'Domain not included.',
+    ],
+    serviceOption: 'Website Development',
+    budgetOption: '₹5,999 — Starter Static Website',
+  },
+  {
+    id: 'dynamic-website-app',
+    name: 'Dynamic Website + App',
+    price: '₹1,49,999',
+    amountInr: 149999,
+    delivery: 'Delivery in 4–6 weeks',
+    description:
+      'A complete dynamic web platform paired with Android/iOS mobile apps and unified backend.',
+    features: [
+      'Full dynamic website with admin dashboard & CMS.',
+      'Android & iOS cross-platform mobile application.',
+      'Shared backend APIs, auth & database sync.',
+      'Payment gateway (UPI, Cards, NetBanking) integration.',
+      'Milestone-based testing, revisions & launch support.',
+      'Domain not included.',
+    ],
+    serviceOption: 'Dynamic Website + Mobile App',
+    budgetOption: '₹1,49,999 — Dynamic Website + App',
+  },
 ];
 
 export const PRICING_DISCLAIMER =
@@ -393,25 +431,33 @@ export const SERVICE_OPTIONS = [
   'E-commerce Development',
   'Custom Software Solutions',
   'Mobile App Development',
+  'Dynamic Website + Mobile App',
 ] as const;
 
 export const BUDGET_OPTIONS = [
+  '₹5,999 — Starter Static Website',
   '₹9,999 — Budget-Friendly Website',
   '₹21,999 — E-commerce Website',
   "Let's Talk — Custom Solution",
   '₹69,999 — App Development',
+  '₹1,49,999 — Dynamic Website + App',
   'Other / Not Sure Yet',
 ] as const;
 
 export function getBudgetOptionsForService(serviceOption: string): string[] {
-  const pkg = PACKAGES.find((item) => item.serviceOption === serviceOption);
-  if (pkg) {
-    return [pkg.budgetOption, 'Other / Not Sure Yet'];
+  const matching = PACKAGES.filter((item) => item.serviceOption === serviceOption).map(
+    (item) => item.budgetOption
+  );
+  if (matching.length > 0) {
+    return [...matching, 'Other / Not Sure Yet'];
   }
   return [...BUDGET_OPTIONS];
 }
 
 export function getDefaultBudgetForService(serviceOption: string): string {
-  const pkg = PACKAGES.find((item) => item.serviceOption === serviceOption);
-  return pkg ? pkg.budgetOption : BUDGET_OPTIONS[BUDGET_OPTIONS.length - 1];
+  const matching = PACKAGES.filter((item) => item.serviceOption === serviceOption);
+  if (matching.length > 0) {
+    return matching[matching.length - 1].budgetOption;
+  }
+  return BUDGET_OPTIONS[BUDGET_OPTIONS.length - 1];
 }
