@@ -9,10 +9,15 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
     font-family: var(--font-sans);
     color: #f7f2ea;
     background-color: #151311;
     caret-color: #d7b98d;
+  }
+
+  section[id] {
+    scroll-margin-top: 4.5rem;
   }
 
   h1,
