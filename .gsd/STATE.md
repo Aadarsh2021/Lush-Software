@@ -68,3 +68,18 @@
 
 **Risks/Debt:**
 - The new art/text overlap and first-screen CTA position still need browser screenshot review when headless Chrome is available.
+
+## Follow-up — Full-bleed Hero Composition
+
+**Objective:** Replace the boxed hero image with an uncropped full-background image, use the requested growth headline, and keep the full hero composition visible beneath the header.
+
+**Changes:**
+- Moved the replacement laptop artwork into a full-bleed background layer and kept a dark gradient over it for headline contrast.
+- Updated the headline to “High-Converting Websites Built for Real Growth.”
+- Sized the hero against the viewport minus the sticky header and tightened the content spacing so both actions and the scroll cue fit together.
+
+**Verification:**
+- `npm run typecheck`: passed.
+- `npm run lint`: passed with two existing `layout.tsx` Fast Refresh warnings.
+- `npm run build`: passed.
+- Visual screenshot review remains unavailable because headless Chrome did not start.

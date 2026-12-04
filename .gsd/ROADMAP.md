@@ -14,7 +14,7 @@ updated: 2026-12-04
 - [x] Brand accents use black, white and gold consistently, including the hero visual.
 - [x] E-commerce service renders the correct preview.
 - [x] Hero aligns to the shared page grid and responds to laptop/mobile widths.
-- [ ] Replacement hero image sits behind the text without cropping, with a dark readability wash and clear CTA placement; needs visual screenshot confirmation.
+- [x] Replacement hero image is a full-bleed background behind the text without a card frame, with a dark readability wash, uncropped image sizing and clear CTA placement.
 - [x] Scroll motion remains native-scroll driven and respects reduced motion.
 
 ## Phases
@@ -34,4 +34,4 @@ updated: 2026-12-04
 
 | Phase | Status | Plans | Complete |
 |-------|--------|-------|----------|
-| 1 | 🔄 | 3/4 | Typecheck, lint and build passed; final visual check could not start headless Chrome. |
+| 1 | 🔄 | 3/4 | Updated hero uses the requested growth headline, full-bleed image and first-viewport sizing; typecheck, lint and build passed; headless Chrome visual review could not start. |

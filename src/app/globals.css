@@ -118,18 +118,17 @@
 .luxury-hero__image {
   background-image: url('/images/lush-hero-editorial.png');
   background-repeat: no-repeat;
-  background-position: right center;
-  background-size: auto 100%;
+  background-position: center center;
+  background-size: cover;
 }
 
 .luxury-hero__image-wash {
   background: linear-gradient(
     90deg,
-    #151311 0%,
-    rgba(21, 19, 17, .98) 24%,
-    rgba(21, 19, 17, .88) 44%,
-    rgba(21, 19, 17, .46) 67%,
-    rgba(21, 19, 17, .08) 100%
+    rgba(21, 19, 17, 0.84) 0%,
+    rgba(21, 19, 17, 0.68) 38%,
+    rgba(21, 19, 17, 0.36) 72%,
+    rgba(21, 19, 17, 0.14) 100%
   );
 }
 

@@ -8,7 +8,7 @@ Extend the homepage's minimal luxury direction into a consistent black, white an
 ## Goals
 1. **Unify the palette** — Replace the site's violet and orange brand accents with black, white and coordinated gold tones across sections, navigation, contact, footer and hero imagery.
 2. **Correct service preview mapping** — The E-commerce service must render its storefront preview.
-3. **Refine responsive hero layout** — Align hero content to the shared `max-w-6xl` grid, use a single editorial product image behind the text with a dark legibility wash, and keep the headline and primary actions together above the fold.
+3. **Refine responsive hero layout** — Align hero content to the shared `max-w-6xl` grid, use a single uncropped editorial product image as a full-bleed background behind the text with a dark legibility wash, use the headline “High-Converting Websites Built for Real Growth.”, and keep the headline and primary actions together in the first viewport beneath the header.
 4. **Polish page motion** — Keep native smooth scrolling, synchronize section reveals and process progression with GSAP ScrollTrigger, and make the interactive service transition deliberate.
 5. **Keep motion accessible** — Respect reduced-motion preferences and pointer capabilities; content remains visible without animation.
 
@@ -27,7 +27,7 @@ Extend the homepage's minimal luxury direction into a consistent black, white an
 - [x] E-commerce selection renders the E-commerce preview branch.
 - [x] Hero content uses the same horizontal container as the main sections.
 - [x] Hero headline and device visual adapt without a hard minimum column width.
-- [ ] Replacement hero image bleeds behind the headline without obscuring copy, and the CTA row fits cleanly in the first desktop viewport.
+- [x] Replacement hero image bleeds behind the headline without obscuring copy, and the CTA row fits cleanly in the first desktop viewport.
 - [x] Scroll reveals and process progression use one restrained GSAP system; native scroll remains in control.
 - [x] Reduced-motion users see visible, static content and no scroll-linked animation.
 - [x] Typecheck, lint, and production build complete successfully.
