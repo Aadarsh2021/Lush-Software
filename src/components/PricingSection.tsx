@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowRight, Check } from 'lucide-react';
+import { ArrowRight, Check, X } from 'lucide-react';
 import { PACKAGES, type PricingPackage, PRICING_DISCLAIMER } from '../data/lushData';
 import { Reveal } from './Reveal';
 import { SpotlightCard } from './SpotlightCard';
@@ -67,15 +67,27 @@ export function PricingSection({ onSelectPackage }: PricingSectionProps) {
                       </p>
 
                       <ul className="mt-4 space-y-2 border-t border-[#2C2620] pt-3.5 text-xs text-[#F7F2EA] sm:text-sm">
-                        {pkg.features.map((feature) => (
-                          <li key={feature} className="flex items-start gap-2.5">
-                            <Check
-                              className="mt-0.5 h-4 w-4 shrink-0 text-[#F2D06B]"
-                              aria-hidden="true"
-                            />
-                            <span>{feature}</span>
-                          </li>
-                        ))}
+                        {pkg.features.map((feature) => {
+                          const isExcluded = feature.toLowerCase().includes('not included');
+                          return (
+                            <li key={feature} className="flex items-start gap-2.5">
+                              {isExcluded ? (
+                                <X
+                                  className="mt-0.5 h-4 w-4 shrink-0 text-red-400"
+                                  aria-hidden="true"
+                                />
+                              ) : (
+                                <Check
+                                  className="mt-0.5 h-4 w-4 shrink-0 text-[#F2D06B]"
+                                  aria-hidden="true"
+                                />
+                              )}
+                              <span className={isExcluded ? 'text-[#B9B0A4]' : undefined}>
+                                {feature}
+                              </span>
+                            </li>
+                          );
+                        })}
                       </ul>
                     </div>
 
