@@ -26,75 +26,129 @@ export function HeroCanvas3D() {
 
     const scene = new THREE.Scene();
     const width = container.clientWidth || 560;
-    const height = container.clientHeight || 440;
+    const height = container.clientHeight || 420;
 
-    const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
-    camera.position.set(0, 0, 6.8);
+    const camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 100);
+    camera.position.set(4.6, 3.6, 5.4);
+    camera.lookAt(0, 0.1, 0);
 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(width, height);
     renderer.setClearColor(0x000000, 0);
     container.appendChild(renderer.domElement);
 
-    // Rich studio lighting on dark stage
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.9);
     scene.add(ambientLight);
 
-    const indigoLight = new THREE.DirectionalLight(0x818cf8, 2.4);
-    indigoLight.position.set(4, 5, 5);
-    scene.add(indigoLight);
+    const keyLight = new THREE.DirectionalLight(0x818cf8, 2.2);
+    keyLight.position.set(5, 8, 6);
+    scene.add(keyLight);
 
-    const coralLight = new THREE.DirectionalLight(0xf97316, 1.9);
-    coralLight.position.set(-5, -3, 4);
-    scene.add(coralLight);
+    const accentLight = new THREE.DirectionalLight(0xf97316, 1.6);
+    accentLight.position.set(-5, 2, -4);
+    scene.add(accentLight);
 
-    const rimLight = new THREE.PointLight(0x38bdf8, 2.2, 18);
-    rimLight.position.set(0, 3, 3);
-    scene.add(rimLight);
+    const rootGroup = new THREE.Group();
+    scene.add(rootGroup);
 
-    const group = new THREE.Group();
+    // Subtle isometric architectural floor grid
+    const grid = new THREE.GridHelper(7.5, 14, 0x4338ca, 0x1e243b);
+    grid.position.y = -1.55;
+    (grid.material as THREE.Material).transparent = true;
+    (grid.material as THREE.Material).opacity = 0.45;
+    rootGroup.add(grid);
 
-    // Sculptural glossy TorusKnot
-    const knotGeo = new THREE.TorusKnotGeometry(1.28, 0.36, 160, 28);
-    const knotMat = new THREE.MeshStandardMaterial({
-      color: 0x4f46e5,
-      roughness: 0.2,
-      metalness: 0.65,
-    });
-    const knotMesh = new THREE.Mesh(knotGeo, knotMat);
-    group.add(knotMesh);
+    const disposables: { dispose: () => void }[] = [grid.geometry];
 
-    // Subtle wireframe halo ring
-    const ringGeo = new THREE.TorusGeometry(2.25, 0.018, 16, 96);
-    const ringMat = new THREE.MeshBasicMaterial({
+    // Helper to build an exploded 3D software layer slab with crisp glowing edge lines
+    const createLayerSlab = (
+      w: number,
+      h: number,
+      d: number,
+      yPos: number,
+      fillColor: number,
+      edgeColor: number,
+      opacity: number
+    ) => {
+      const layer = new THREE.Group();
+      layer.position.y = yPos;
+
+      const boxGeo = new THREE.BoxGeometry(w, h, d);
+      const boxMat = new THREE.MeshStandardMaterial({
+        color: fillColor,
+        roughness: 0.25,
+        metalness: 0.35,
+        transparent: true,
+        opacity,
+      });
+      const mesh = new THREE.Mesh(boxGeo, boxMat);
+      layer.add(mesh);
+
+      const edgesGeo = new THREE.EdgesGeometry(boxGeo);
+      const edgesMat = new THREE.LineBasicMaterial({
+        color: edgeColor,
+        transparent: true,
+        opacity: 0.9,
+      });
+      const edges = new THREE.LineSegments(edgesGeo, edgesMat);
+      layer.add(edges);
+
+      disposables.push(boxGeo, boxMat, edgesGeo, edgesMat);
+      return layer;
+    };
+
+    // Layer 1 (Bottom): Infrastructure & Database Core
+    const infraLayer = createLayerSlab(3.2, 0.16, 2.4, -0.95, 0x1e1b4b, 0x6366f1, 0.78);
+    rootGroup.add(infraLayer);
+
+    // Layer 2 (Middle): API & Business Logic Engine
+    const apiLayer = createLayerSlab(2.7, 0.16, 2.0, 0.0, 0x312e81, 0x38bdf8, 0.72);
+    rootGroup.add(apiLayer);
+
+    // Layer 3 (Top): UI / Storefront / Mobile Interface
+    const uiLayer = createLayerSlab(2.2, 0.14, 1.6, 0.95, 0x4338ca, 0xfb923c, 0.68);
+    rootGroup.add(uiLayer);
+
+    // Floating 3D UI module blocks sitting on the top UI layer
+    const uiBlock1 = createLayerSlab(0.85, 0.12, 0.55, 1.18, 0xf97316, 0xfed7aa, 0.92);
+    uiBlock1.position.set(-0.48, 1.18, -0.25);
+    rootGroup.add(uiBlock1);
+
+    const uiBlock2 = createLayerSlab(0.75, 0.12, 0.95, 1.18, 0x38bdf8, 0xe0f2fe, 0.88);
+    uiBlock2.position.set(0.55, 1.18, 0.15);
+    rootGroup.add(uiBlock2);
+
+    // Vertical data-flow connectors linking the 3 layers
+    const pillarGeo = new THREE.CylinderGeometry(0.02, 0.02, 1.9, 12);
+    const pillarMat = new THREE.MeshBasicMaterial({
       color: 0x818cf8,
       transparent: true,
-      opacity: 0.38,
+      opacity: 0.45,
     });
-    const ringMesh = new THREE.Mesh(ringGeo, ringMat);
-    ringMesh.rotation.x = Math.PI / 2.6;
-    group.add(ringMesh);
+    disposables.push(pillarGeo, pillarMat);
 
-    // Orbiting accent spheres
-    const sphereGeo = new THREE.SphereGeometry(0.16, 24, 24);
-    const coralMat = new THREE.MeshStandardMaterial({
-      color: 0xf97316,
-      roughness: 0.25,
-      metalness: 0.4,
+    const pillarCoords: [number, number][] = [
+      [-0.9, -0.65],
+      [0.9, -0.65],
+      [-0.9, 0.65],
+      [0.9, 0.65],
+    ];
+    for (const [px, pz] of pillarCoords) {
+      const pillar = new THREE.Mesh(pillarGeo, pillarMat);
+      pillar.position.set(px, 0, pz);
+      rootGroup.add(pillar);
+    }
+
+    // Traveling glowing data pulses along the 4 pillars
+    const pulseGeo = new THREE.BoxGeometry(0.09, 0.09, 0.09);
+    const pulseMat = new THREE.MeshBasicMaterial({ color: 0xf97316 });
+    disposables.push(pulseGeo, pulseMat);
+    const pulses = pillarCoords.map(([px, pz]) => {
+      const pulse = new THREE.Mesh(pulseGeo, pulseMat);
+      pulse.position.set(px, 0, pz);
+      rootGroup.add(pulse);
+      return pulse;
     });
-    const skyMat = new THREE.MeshStandardMaterial({
-      color: 0x38bdf8,
-      roughness: 0.25,
-      metalness: 0.4,
-    });
-
-    const orbitSphere1 = new THREE.Mesh(sphereGeo, coralMat);
-    const orbitSphere2 = new THREE.Mesh(sphereGeo, skyMat);
-    orbitSphere2.scale.setScalar(0.72);
-    group.add(orbitSphere1);
-    group.add(orbitSphere2);
-
-    scene.add(group);
 
     const pointer = { x: 0, y: 0, targetX: 0, targetY: 0 };
     const onPointerMove = (e: PointerEvent) => {
@@ -126,17 +180,22 @@ export function HeroCanvas3D() {
       pointer.x += (pointer.targetX - pointer.x) * 0.06;
       pointer.y += (pointer.targetY - pointer.y) * 0.06;
 
-      knotMesh.rotation.x = t * 0.24 + pointer.y * 0.45;
-      knotMesh.rotation.y = t * 0.34 + pointer.x * 0.55;
+      // Gentle exploded-stack breathing
+      infraLayer.position.y = -0.95 + Math.sin(t * 1.1) * 0.04;
+      apiLayer.position.y = 0.0 + Math.sin(t * 1.1 + 0.8) * 0.06;
+      uiLayer.position.y = 0.95 + Math.sin(t * 1.1 + 1.6) * 0.08;
+      uiBlock1.position.y = 1.18 + Math.sin(t * 1.1 + 1.6) * 0.08 + Math.sin(t * 1.8) * 0.03;
+      uiBlock2.position.y = 1.18 + Math.sin(t * 1.1 + 1.6) * 0.08 + Math.cos(t * 1.6) * 0.03;
 
-      ringMesh.rotation.z = t * 0.18;
-      ringMesh.rotation.y = pointer.x * 0.25;
+      // Data pulses flowing up/down between layers
+      pulses.forEach((pulse, i) => {
+        pulse.position.y = Math.sin(t * 2.0 + i * 1.4) * 0.88;
+        pulse.rotation.y = t * 1.5;
+      });
 
-      orbitSphere1.position.set(Math.cos(t * 0.9) * 2.25, Math.sin(t * 0.9) * 0.85, Math.sin(t * 0.9) * 1.4);
-      orbitSphere2.position.set(Math.cos(t * 0.9 + Math.PI) * 2.25, Math.sin(t * 0.9 + Math.PI) * 0.85, Math.sin(t * 0.9 + Math.PI) * 1.4);
-
-      group.rotation.y = pointer.x * 0.2;
-      group.rotation.x = -pointer.y * 0.15;
+      // Smooth turntable + pointer parallax
+      rootGroup.rotation.y = Math.sin(t * 0.25) * 0.28 + pointer.x * 0.45;
+      rootGroup.rotation.x = -pointer.y * 0.16;
 
       renderer.render(scene, camera);
     };
@@ -147,13 +206,9 @@ export function HeroCanvas3D() {
       window.cancelAnimationFrame(rafId);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('resize', onResize);
-      knotGeo.dispose();
-      knotMat.dispose();
-      ringGeo.dispose();
-      ringMat.dispose();
-      sphereGeo.dispose();
-      coralMat.dispose();
-      skyMat.dispose();
+      for (const d of disposables) {
+        d.dispose();
+      }
       renderer.dispose();
       if (renderer.domElement.parentNode === container) {
         container.removeChild(renderer.domElement);
