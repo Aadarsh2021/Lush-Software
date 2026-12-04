@@ -1,13 +1,141 @@
 'use client';
 
 import { type KeyboardEvent, useRef, useState } from 'react';
-import { ArrowRight, Check } from 'lucide-react';
+import { ArrowRight, Check, Code2, CreditCard, Globe, Layers, Smartphone } from 'lucide-react';
 import { SERVICES } from '../data/lushData';
 import { Capabilities3D } from './Capabilities3D';
 import { Reveal } from './Reveal';
 
 interface ServicesSectionProps {
   onSelectService: (serviceTitle: string, budgetOption: string) => void;
+}
+
+function ServiceInteractivePreview({ serviceId }: { serviceId: string }) {
+  if (serviceId === 'ecommerce-development') {
+    return (
+      <div className="rounded-xl border border-[#E8E7EF] bg-white p-4 shadow-xs transition-transform duration-300 hover:[transform:perspective(900px)_rotateX(2deg)_rotateY(-3deg)]">
+        <div className="flex items-center justify-between border-b border-[#E8E7EF] pb-2.5 text-xs">
+          <span className="font-['JetBrains_Mono'] font-semibold text-[#5145CD]">
+            STOREFRONT ARCHITECTURE
+          </span>
+          <span className="rounded-full bg-[#F36B21]/10 px-2.5 py-0.5 font-semibold text-[#F36B21]">
+            UPI · Cards · Shipping
+          </span>
+        </div>
+        <div className="mt-3 grid grid-cols-3 gap-2.5 text-xs">
+          <div className="rounded-lg border border-[#E8E7EF] bg-[#FAFAFC] p-3">
+            <Globe className="h-4 w-4 text-[#5145CD]" aria-hidden="true" />
+            <div className="mt-2 font-bold text-[#171923]">15 Pages</div>
+            <div className="text-[11px] text-[#626274]">Catalogue setup</div>
+          </div>
+          <div className="rounded-lg border border-[#E8E7EF] bg-[#FAFAFC] p-3">
+            <CreditCard className="h-4 w-4 text-[#F36B21]" aria-hidden="true" />
+            <div className="mt-2 font-bold text-[#171923]">Checkout</div>
+            <div className="text-[11px] text-[#626274]">Fast mobile cart</div>
+          </div>
+          <div className="rounded-lg border border-[#E8E7EF] bg-[#FAFAFC] p-3">
+            <Layers className="h-4 w-4 text-[#5145CD]" aria-hidden="true" />
+            <div className="mt-2 font-bold text-[#171923]">4–6 Days</div>
+            <div className="text-[11px] text-[#626274]">3 revisions</div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (serviceId === 'custom-software') {
+    return (
+      <div className="rounded-xl border border-[#E8E7EF] bg-white p-4 shadow-xs transition-transform duration-300 hover:[transform:perspective(900px)_rotateX(2deg)_rotateY(-3deg)]">
+        <div className="flex items-center justify-between border-b border-[#E8E7EF] pb-2.5 text-xs">
+          <span className="font-['JetBrains_Mono'] font-semibold text-[#5145CD]">
+            SYSTEMS &amp; WORKFLOWS
+          </span>
+          <span className="rounded-full bg-[#5145CD]/10 px-2.5 py-0.5 font-semibold text-[#5145CD]">
+            Milestone Reviews
+          </span>
+        </div>
+        <div className="mt-3 grid grid-cols-3 gap-2.5 text-xs">
+          <div className="rounded-lg border border-[#E8E7EF] bg-[#FAFAFC] p-3">
+            <Code2 className="h-4 w-4 text-[#5145CD]" aria-hidden="true" />
+            <div className="mt-2 font-bold text-[#171923]">Custom App</div>
+            <div className="text-[11px] text-[#626274]">Tailored scope</div>
+          </div>
+          <div className="rounded-lg border border-[#E8E7EF] bg-[#FAFAFC] p-3">
+            <Layers className="h-4 w-4 text-[#F36B21]" aria-hidden="true" />
+            <div className="mt-2 font-bold text-[#171923]">Dashboards</div>
+            <div className="text-[11px] text-[#626274]">APIs &amp; booking</div>
+          </div>
+          <div className="rounded-lg border border-[#E8E7EF] bg-[#FAFAFC] p-3">
+            <Globe className="h-4 w-4 text-[#5145CD]" aria-hidden="true" />
+            <div className="mt-2 font-bold text-[#171923]">7–14 Days</div>
+            <div className="text-[11px] text-[#626274]">Security tuned</div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (serviceId === 'mobile-app-development') {
+    return (
+      <div className="rounded-xl border border-[#E8E7EF] bg-white p-4 shadow-xs transition-transform duration-300 hover:[transform:perspective(900px)_rotateX(2deg)_rotateY(-3deg)]">
+        <div className="flex items-center justify-between border-b border-[#E8E7EF] pb-2.5 text-xs">
+          <span className="font-['JetBrains_Mono'] font-semibold text-[#5145CD]">
+            MOBILE &amp; BACKEND STACK
+          </span>
+          <span className="rounded-full bg-[#F36B21]/10 px-2.5 py-0.5 font-semibold text-[#F36B21]">
+            Android · iOS
+          </span>
+        </div>
+        <div className="mt-3 grid grid-cols-3 gap-2.5 text-xs">
+          <div className="rounded-lg border border-[#E8E7EF] bg-[#FAFAFC] p-3">
+            <Smartphone className="h-4 w-4 text-[#5145CD]" aria-hidden="true" />
+            <div className="mt-2 font-bold text-[#171923]">Cross-Platform</div>
+            <div className="text-[11px] text-[#626274]">UI/UX &amp; build</div>
+          </div>
+          <div className="rounded-lg border border-[#E8E7EF] bg-[#FAFAFC] p-3">
+            <Code2 className="h-4 w-4 text-[#F36B21]" aria-hidden="true" />
+            <div className="mt-2 font-bold text-[#171923]">Admin + API</div>
+            <div className="text-[11px] text-[#626274]">Connected core</div>
+          </div>
+          <div className="rounded-lg border border-[#E8E7EF] bg-[#FAFAFC] p-3">
+            <Layers className="h-4 w-4 text-[#5145CD]" aria-hidden="true" />
+            <div className="mt-2 font-bold text-[#171923]">2–4 Weeks</div>
+            <div className="text-[11px] text-[#626274]">Milestone QA</div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="rounded-xl border border-[#E8E7EF] bg-white p-4 shadow-xs transition-transform duration-300 hover:[transform:perspective(900px)_rotateX(2deg)_rotateY(-3deg)]">
+      <div className="flex items-center justify-between border-b border-[#E8E7EF] pb-2.5 text-xs">
+        <span className="font-['JetBrains_Mono'] font-semibold text-[#5145CD]">
+          WEBSITE BLUEPRINT
+        </span>
+        <span className="rounded-full bg-[#5145CD]/10 px-2.5 py-0.5 font-semibold text-[#5145CD]">
+          48h Delivery
+        </span>
+      </div>
+      <div className="mt-3 grid grid-cols-3 gap-2.5 text-xs">
+        <div className="rounded-lg border border-[#E8E7EF] bg-[#FAFAFC] p-3">
+          <Globe className="h-4 w-4 text-[#5145CD]" aria-hidden="true" />
+          <div className="mt-2 font-bold text-[#171923]">Up to 5 Pages</div>
+          <div className="text-[11px] text-[#626274]">Mobile-first</div>
+        </div>
+        <div className="rounded-lg border border-[#E8E7EF] bg-[#FAFAFC] p-3">
+          <Code2 className="h-4 w-4 text-[#F36B21]" aria-hidden="true" />
+          <div className="mt-2 font-bold text-[#171923]">On-Page SEO</div>
+          <div className="text-[11px] text-[#626274]">Speed tuned</div>
+        </div>
+        <div className="rounded-lg border border-[#E8E7EF] bg-[#FAFAFC] p-3">
+          <Layers className="h-4 w-4 text-[#5145CD]" aria-hidden="true" />
+          <div className="mt-2 font-bold text-[#171923]">WhatsApp</div>
+          <div className="text-[11px] text-[#626274]">Form &amp; direct</div>
+        </div>
+      </div>
+    </div>
+  );
 }
 
 export function ServicesSection({ onSelectService }: ServicesSectionProps) {
@@ -74,6 +202,7 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                   aria-selected={isSelected}
                   aria-controls={`panel-${service.id}`}
                   id={`tab-${service.id}`}
+                  data-cursor="EXPLORE"
                   onClick={() => setActiveId(service.id)}
                   onKeyDown={(e) => handleTabKeyDown(e, idx)}
                   className={`flex min-h-16 w-full items-center justify-between gap-4 rounded-xl border px-5 py-4 text-left transition-all duration-150 ${
@@ -124,11 +253,15 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
               {activeService.summary}
             </p>
 
-            <div className="mt-6 rounded-xl border border-[#E8E7EF] bg-white p-5">
+            <div className="mt-5">
+              <ServiceInteractivePreview serviceId={activeService.id} />
+            </div>
+
+            <div className="mt-5 rounded-xl border border-[#E8E7EF] bg-white p-5">
               <h4 className="font-['JetBrains_Mono'] text-xs font-semibold uppercase tracking-wider text-[#5145CD]">
                 Deliverables
               </h4>
-              <ul className="mt-4 space-y-3">
+              <ul className="mt-4 space-y-2.5">
                 {activeService.deliverables.map((item) => (
                   <li key={item} className="flex items-start gap-3 text-sm text-[#171923]">
                     <Check

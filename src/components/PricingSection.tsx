@@ -36,7 +36,7 @@ export function PricingSection({ onSelectPackage }: PricingSectionProps) {
                       : 'border-[#E8E7EF] shadow-2xs hover:border-[#5145CD]/60'
                   }`}
                 >
-                  <article className="relative flex h-full flex-col justify-between">
+                  <article data-cursor="SELECT" className="relative flex h-full flex-col justify-between">
                     <div>
                       <div className="flex items-center justify-between gap-2 border-b border-[#E8E7EF] pb-3">
                         <span className="font-['JetBrains_Mono'] text-xs text-[#626274]">
