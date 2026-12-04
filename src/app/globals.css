@@ -12,12 +12,27 @@
     scroll-padding-top: 4.5rem;
     font-family: var(--font-sans);
     color: #f7f2ea;
-    background-color: #090806;
+    background-color: #050505;
     background-image:
-      radial-gradient(ellipse 85% 50% at 50% 0%, rgba(242, 208, 107, 0.14) 0%, transparent 62%),
-      radial-gradient(ellipse 65% 45% at 92% 28%, rgba(212, 175, 55, 0.11) 0%, transparent 58%),
-      radial-gradient(ellipse 70% 50% at 10% 72%, rgba(242, 208, 107, 0.09) 0%, transparent 60%),
-      linear-gradient(180deg, #070605 0%, #120e09 35%, #090806 70%, #141009 100%);
+      repeating-linear-gradient(
+        125deg,
+        transparent 0px,
+        transparent 118px,
+        rgba(242, 208, 107, 0.09) 119px,
+        rgba(212, 175, 55, 0.03) 120px,
+        transparent 121px
+      ),
+      repeating-linear-gradient(
+        -55deg,
+        transparent 0px,
+        transparent 220px,
+        rgba(242, 208, 107, 0.05) 221px,
+        transparent 222px
+      ),
+      radial-gradient(ellipse 80% 50% at 50% 0%, rgba(242, 208, 107, 0.16) 0%, transparent 62%),
+      radial-gradient(ellipse 65% 45% at 92% 32%, rgba(212, 175, 55, 0.13) 0%, transparent 58%),
+      radial-gradient(ellipse 70% 50% at 8% 72%, rgba(242, 208, 107, 0.11) 0%, transparent 60%),
+      linear-gradient(180deg, #040404 0%, #0d0a06 32%, #050505 68%, #100c07 100%);
     background-attachment: fixed;
     caret-color: #f2d06b;
   }
@@ -190,7 +205,7 @@
 
 .luxury-section-seam {
   position: relative;
-  border-bottom: 1px solid #3a3128;
+  border-bottom: 1px solid rgba(242, 208, 107, 0.24);
 }
 
 .luxury-section-seam::after {
@@ -201,7 +216,7 @@
   bottom: -1px;
   height: 1px;
   pointer-events: none;
-  background: linear-gradient(90deg, transparent 0%, rgba(242, 208, 107, 0.72) 50%, transparent 100%);
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 232, 158, 0.85) 50%, transparent 100%);
 }
 
 .shiny-gold-bg {
