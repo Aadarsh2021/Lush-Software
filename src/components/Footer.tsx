@@ -63,27 +63,12 @@ export function Footer() {
         {/* Middle 3-Column Grid */}
         <div className="grid gap-8 border-t border-[#2C2620] py-10 md:grid-cols-12">
           <div className="md:col-span-5">
-            <div className="flex items-center gap-3">
-              <svg
-                width="34"
-                height="34"
-                viewBox="0 0 36 36"
-                fill="none"
-                aria-hidden="true"
-                className="shrink-0"
-              >
-                <rect width="36" height="36" rx="8" fill="#F2D06B" />
-                <path d="M11 9.5V26.5H25V22.5H15.5V9.5H11Z" fill="#151311" />
-                <rect x="20.5" y="9.5" width="4.5" height="4.5" rx="1" fill="#6B4F34" />
-              </svg>
-              <div>
-                <span className="block font-['Schibsted_Grotesk'] text-base font-bold tracking-wide text-[#F7F2EA]">
-                  LUSH SOFTWARE
-                </span>
-                <span className="block font-['JetBrains_Mono'] text-[10px] uppercase tracking-[0.25em] text-[#B9B0A4]">
-                  DEVELOPMENT
-                </span>
-              </div>
+            <div className="flex items-center">
+              <img
+                src="/images/lush-gold-logo.png"
+                alt={COMPANY.name}
+                className="h-14 w-auto object-contain mix-blend-screen sm:h-16"
+              />
             </div>
 
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-[#B9B0A4]">

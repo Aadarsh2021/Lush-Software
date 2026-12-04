@@ -46,24 +46,14 @@ export function Navbar() {
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
         <a
           href="#top"
-          className="flex items-center gap-3 transition-opacity hover:opacity-85"
+          className="flex items-center transition-opacity hover:opacity-90"
           aria-label={`${COMPANY.name} — Home`}
         >
-          <svg
-            width="32"
-            height="32"
-            viewBox="0 0 36 36"
-            fill="none"
-            aria-hidden="true"
-            className="shrink-0"
-          >
-            <rect width="36" height="36" rx="8" fill="#F2D06B" />
-            <path d="M11 9.5V26.5H25V22.5H15.5V9.5H11Z" fill="#151311" />
-            <rect x="20.5" y="9.5" width="4.5" height="4.5" rx="1" fill="#6B4F34" />
-          </svg>
-          <span className="font-['Schibsted_Grotesk'] text-base font-bold tracking-tight text-[#F7F2EA]">
-            Lush Software Development
-          </span>
+          <img
+            src="/images/lush-gold-logo.png"
+            alt={COMPANY.name}
+            className="h-10 w-auto object-contain mix-blend-screen sm:h-11"
+          />
         </a>
 
         <nav aria-label="Primary navigation" className="hidden items-center gap-8 md:flex">
