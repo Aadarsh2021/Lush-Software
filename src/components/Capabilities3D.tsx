@@ -153,11 +153,11 @@ export function Capabilities3D({ activeServiceId, onSelectService }: Capabilitie
     CAPABILITY_KEYS[0];
 
   return (
-    <div className="mt-12 rounded-2xl border border-[#D5DAE8] bg-[#F4F5FB] p-6 sm:p-8">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E4E7F2] pb-5">
+    <div className="mt-12 rounded-2xl border border-[#E8E7EF] bg-[#FAFAFC] p-6 sm:p-8">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E8E7EF] pb-5">
         <div>
-          <h3 className="text-lg font-bold text-[#0C0F1A]">Capability Matrix</h3>
-          <p className="mt-0.5 text-xs text-[#475069]">
+          <h3 className="text-lg font-bold text-[#171923]">Capability Matrix</h3>
+          <p className="mt-0.5 text-xs text-[#626274]">
             Select any tile to inspect its deliverable and switch the active service above.
           </p>
         </div>
@@ -180,8 +180,8 @@ export function Capabilities3D({ activeServiceId, onSelectService }: Capabilitie
                 }}
                 className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
                   isActiveFilter
-                    ? 'bg-[#4338CA] text-white'
-                    : 'border border-[#D5DAE8] bg-white text-[#475069] hover:border-[#4338CA] hover:text-[#4338CA]'
+                    ? 'bg-[#5145CD] text-white'
+                    : 'border border-[#E8E7EF] bg-white text-[#626274] hover:border-[#5145CD] hover:text-[#5145CD]'
                 }`}
               >
                 {filter.label}
@@ -195,20 +195,20 @@ export function Capabilities3D({ activeServiceId, onSelectService }: Capabilitie
         {visibleKeys.map((item) => {
           const Icon = item.icon;
           const isMatchingService = item.serviceId === activeServiceId;
-          const isKeyActive = item.id === activeKeyId;
+          const isKeyActive = item.id === selectedKey.id;
 
           return (
             <SpotlightCard
               key={item.id}
               spotlightColor={
-                isKeyActive ? 'rgba(255, 255, 255, 0.14)' : 'rgba(67, 56, 202, 0.12)'
+                isKeyActive ? 'rgba(255, 255, 255, 0.14)' : 'rgba(81, 69, 205, 0.1)'
               }
               className={`rounded-xl border transition-all duration-150 hover:-translate-y-0.5 ${
                 isKeyActive
-                  ? 'border-[#0C0F1A] bg-[#0C0F1A] text-white shadow-md'
+                  ? 'border-[#5145CD] bg-[#5145CD] text-white shadow-md shadow-[#5145CD]/20'
                   : isMatchingService
-                    ? 'border-[#4338CA] bg-white text-[#0C0F1A] shadow-xs'
-                    : 'border-[#D5DAE8] bg-white text-[#0C0F1A] hover:border-[#4338CA]/60'
+                    ? 'border-[#5145CD]/60 bg-white text-[#171923] shadow-2xs'
+                    : 'border-[#E8E7EF] bg-white text-[#171923] hover:border-[#5145CD]/50'
               }`}
             >
               <button
@@ -223,16 +223,16 @@ export function Capabilities3D({ activeServiceId, onSelectService }: Capabilitie
                   <Icon
                     className={`h-4 w-4 ${
                       isKeyActive
-                        ? 'text-[#FB923C]'
+                        ? 'text-[#F36B21]'
                         : isMatchingService
-                          ? 'text-[#4338CA]'
-                          : 'text-[#64748B]'
+                          ? 'text-[#5145CD]'
+                          : 'text-[#626274]'
                     }`}
                     aria-hidden="true"
                   />
                   <span
                     className={`font-['JetBrains_Mono'] text-[10px] ${
-                      isKeyActive ? 'text-[#94A3B8]' : 'text-[#64748B]'
+                      isKeyActive ? 'text-[#D6D2FA]' : 'text-[#626274]'
                     }`}
                   >
                     {item.shortCode}
@@ -247,12 +247,12 @@ export function Capabilities3D({ activeServiceId, onSelectService }: Capabilitie
         })}
       </div>
 
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#E4E7F2] pt-4 text-sm">
-        <p className="text-[#0C0F1A]">
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#E8E7EF] pt-4 text-sm">
+        <p className="text-[#171923]">
           <span className="font-bold">{selectedKey.label}:</span>{' '}
-          <span className="text-[#475069]">{selectedKey.detail}</span>
+          <span className="text-[#626274]">{selectedKey.detail}</span>
         </p>
-        <span className="font-['JetBrains_Mono'] text-xs font-medium text-[#4338CA]">
+        <span className="font-['JetBrains_Mono'] text-xs font-medium text-[#5145CD]">
           {selectedKey.shortCode} / 12
         </span>
       </div>

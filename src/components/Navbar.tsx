@@ -15,6 +15,7 @@ const NAV_LINKS = [
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [pastHero, setPastHero] = useState(false);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -25,11 +26,12 @@ export function Navbar() {
     const onScroll = () => {
       const doc = document.documentElement;
       const scrollable = doc.scrollHeight - window.innerHeight;
-      if (scrollable <= 0) {
-        setScrollProgress(0);
-        return;
+      if (scrollable > 0) {
+        setScrollProgress(Math.min(1, Math.max(0, window.scrollY / scrollable)));
       }
-      setScrollProgress(Math.min(1, Math.max(0, window.scrollY / scrollable)));
+      const heroEl = document.getElementById('top');
+      const threshold = heroEl ? heroEl.offsetHeight - 72 : 520;
+      setPastHero(window.scrollY > threshold);
     };
 
     onScroll();
@@ -44,11 +46,17 @@ export function Navbar() {
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#E4E7F2] bg-white/95 backdrop-blur-md">
+    <header
+      className={`sticky top-0 z-40 border-b backdrop-blur-md transition-colors duration-200 ${
+        pastHero
+          ? 'border-[#E8E7EF] bg-[#FAFAFC]/95 text-[#171923]'
+          : 'border-white/10 bg-[#17111D]/92 text-white'
+      }`}
+    >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
         <a
           href="#top"
-          className="flex items-center gap-3 text-[#0C0F1A] transition-opacity hover:opacity-85"
+          className="flex items-center gap-3 transition-opacity hover:opacity-85"
           aria-label={`${COMPANY.name} — Home`}
         >
           <svg
@@ -59,11 +67,15 @@ export function Navbar() {
             aria-hidden="true"
             className="shrink-0"
           >
-            <rect width="36" height="36" rx="8" fill="#4338CA" />
+            <rect width="36" height="36" rx="8" fill="#5145CD" />
             <path d="M11 9.5V26.5H25V22.5H15.5V9.5H11Z" fill="#FFFFFF" />
-            <rect x="20.5" y="9.5" width="4.5" height="4.5" rx="1" fill="#F97316" />
+            <rect x="20.5" y="9.5" width="4.5" height="4.5" rx="1" fill="#F36B21" />
           </svg>
-          <span className="font-['Schibsted_Grotesk'] text-base font-bold tracking-tight text-[#0C0F1A]">
+          <span
+            className={`font-['Schibsted_Grotesk'] text-base font-bold tracking-tight ${
+              pastHero ? 'text-[#171923]' : 'text-white'
+            }`}
+          >
             Lush Software Development
           </span>
         </a>
@@ -73,7 +85,11 @@ export function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className="relative py-1 text-sm font-medium text-[#475069] transition-colors after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:origin-left after:scale-x-0 after:bg-[#4338CA] after:transition-transform after:duration-200 hover:text-[#0C0F1A] hover:after:scale-x-100"
+              className={`relative py-1 text-sm font-medium transition-colors after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:origin-left after:scale-x-0 after:bg-[#5145CD] after:transition-transform after:duration-200 hover:after:scale-x-100 ${
+                pastHero
+                  ? 'text-[#626274] hover:text-[#171923]'
+                  : 'text-[#C8C3D4] hover:text-white'
+              }`}
             >
               {link.label}
             </a>
@@ -83,7 +99,7 @@ export function Navbar() {
         <div className="hidden items-center md:flex">
           <a
             href="#contact"
-            className="inline-flex min-h-10 items-center justify-center rounded-lg bg-[#4338CA] px-4 py-2 text-sm font-semibold text-white shadow-sm shadow-[#4338CA]/25 transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#3730A3] active:translate-y-0"
+            className="inline-flex min-h-10 items-center justify-center rounded-lg bg-[#F36B21] px-4 py-2 text-sm font-semibold text-white shadow-sm shadow-[#F36B21]/25 transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#D95914] active:translate-y-0"
           >
             Start a Project
           </a>
@@ -95,7 +111,11 @@ export function Navbar() {
           aria-expanded={menuOpen}
           aria-controls="mobile-navigation"
           aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-[#D5DAE8] bg-white text-[#0C0F1A] transition-colors hover:bg-[#F4F5FB] md:hidden"
+          className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border transition-colors md:hidden ${
+            pastHero
+              ? 'border-[#E8E7EF] bg-white text-[#171923] hover:bg-[#FAFAFC]'
+              : 'border-white/15 bg-white/5 text-white hover:bg-white/10'
+          }`}
         >
           {menuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
         </button>
@@ -104,7 +124,11 @@ export function Navbar() {
       {menuOpen && (
         <div
           id="mobile-navigation"
-          className="border-t border-[#E4E7F2] bg-white px-4 py-4 md:hidden"
+          className={`border-t px-4 py-4 md:hidden ${
+            pastHero
+              ? 'border-[#E8E7EF] bg-white text-[#171923]'
+              : 'border-white/10 bg-[#1D1526] text-white'
+          }`}
         >
           <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
             {NAV_LINKS.map((link) => (
@@ -112,23 +136,33 @@ export function Navbar() {
                 key={link.href}
                 href={link.href}
                 onClick={closeMenu}
-                className="flex min-h-11 items-center rounded-lg px-3 text-base font-medium text-[#0C0F1A] hover:bg-[#F4F5FB]"
+                className={`flex min-h-11 items-center rounded-lg px-3 text-base font-medium ${
+                  pastHero ? 'hover:bg-[#FAFAFC]' : 'hover:bg-white/10'
+                }`}
               >
                 {link.label}
               </a>
             ))}
           </nav>
-          <div className="mt-4 flex flex-col gap-2.5 border-t border-[#E4E7F2] pt-4">
+          <div
+            className={`mt-4 flex flex-col gap-2.5 border-t pt-4 ${
+              pastHero ? 'border-[#E8E7EF]' : 'border-white/10'
+            }`}
+          >
             <a
               href={COMPANY.phones[0].href}
-              className="flex min-h-11 items-center justify-center rounded-lg border border-[#D5DAE8] bg-[#F4F5FB] px-4 font-['JetBrains_Mono'] text-sm font-medium text-[#0C0F1A]"
+              className={`flex min-h-11 items-center justify-center rounded-lg border px-4 font-['JetBrains_Mono'] text-sm font-medium ${
+                pastHero
+                  ? 'border-[#E8E7EF] bg-[#FAFAFC] text-[#171923]'
+                  : 'border-white/15 bg-white/5 text-white'
+              }`}
             >
               {COMPANY.phones[0].display}
             </a>
             <a
               href="#contact"
               onClick={closeMenu}
-              className="flex min-h-11 items-center justify-center rounded-lg bg-[#4338CA] px-4 text-sm font-semibold text-white"
+              className="flex min-h-11 items-center justify-center rounded-lg bg-[#F36B21] px-4 text-sm font-semibold text-white"
             >
               Start a Project
             </a>
@@ -138,7 +172,7 @@ export function Navbar() {
 
       <div aria-hidden="true" className="h-[2px] w-full bg-transparent">
         <div
-          className="h-full origin-left bg-gradient-to-r from-[#4338CA] to-[#F97316] transition-transform duration-100 ease-out"
+          className="h-full origin-left bg-gradient-to-r from-[#5145CD] to-[#F36B21] transition-transform duration-100 ease-out"
           style={{ transform: `scaleX(${scrollProgress})` }}
         />
       </div>

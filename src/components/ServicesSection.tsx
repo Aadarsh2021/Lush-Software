@@ -34,19 +34,19 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
   };
 
   return (
-    <section id="services" className="border-b border-[#E4E7F2] bg-white py-16 sm:py-24">
+    <section id="services" className="border-b border-[#E8E7EF] bg-white py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <Reveal className="flex flex-col justify-between gap-4 border-b border-[#E4E7F2] pb-8 sm:flex-row sm:items-end">
+        <Reveal className="flex flex-col justify-between gap-4 border-b border-[#E8E7EF] pb-8 sm:flex-row sm:items-end">
           <div className="max-w-2xl">
-            <h2 className="text-3xl font-bold text-[#0C0F1A] sm:text-4xl">Services</h2>
-            <p className="mt-2.5 text-base leading-relaxed text-[#475069]">
+            <h2 className="text-3xl font-bold text-[#171923] sm:text-4xl">Services</h2>
+            <p className="mt-2.5 text-base leading-relaxed text-[#626274]">
               Focused engineering across business websites, online storefronts, custom web
               applications, and mobile apps.
             </p>
           </div>
           <a
             href="#pricing"
-            className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[#4338CA] underline decoration-[#C7CBE0] underline-offset-4 hover:text-[#3730A3] hover:decoration-[#4338CA]"
+            className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[#5145CD] underline decoration-[#E8E7EF] underline-offset-4 hover:text-[#3E33B0] hover:decoration-[#5145CD]"
           >
             <span>See starting packages</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -78,14 +78,14 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                   onKeyDown={(e) => handleTabKeyDown(e, idx)}
                   className={`flex min-h-16 w-full items-center justify-between gap-4 rounded-xl border px-5 py-4 text-left transition-all duration-150 ${
                     isSelected
-                      ? 'border-[#4338CA] bg-[#4338CA] text-white shadow-md shadow-[#4338CA]/20'
-                      : 'border-[#D5DAE8] bg-white text-[#0C0F1A] hover:-translate-y-0.5 hover:border-[#4338CA]/60 hover:bg-[#F4F5FB]'
+                      ? 'border-[#5145CD] bg-[#5145CD] text-white shadow-md shadow-[#5145CD]/20'
+                      : 'border-[#E8E7EF] bg-[#FAFAFC] text-[#171923] hover:-translate-y-0.5 hover:border-[#5145CD]/50 hover:bg-white'
                   }`}
                 >
                   <div className="flex items-baseline gap-3.5">
                     <span
                       className={`font-['JetBrains_Mono'] tabular-nums text-xs ${
-                        isSelected ? 'text-[#C7D2FE]' : 'text-[#64748B]'
+                        isSelected ? 'text-[#D6D2FA]' : 'text-[#626274]'
                       }`}
                     >
                       0{idx + 1}
@@ -96,7 +96,7 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                       </span>
                       <span
                         className={`mt-0.5 block font-['JetBrains_Mono'] text-xs ${
-                          isSelected ? 'text-[#E0E7FF]' : 'text-[#475069]'
+                          isSelected ? 'text-[#ECEBFF]' : 'text-[#626274]'
                         }`}
                       >
                         {service.recommendedPackage}
@@ -104,7 +104,7 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                     </div>
                   </div>
                   <ArrowRight
-                    className={`h-4 w-4 shrink-0 ${isSelected ? 'text-white' : 'text-[#64748B]'}`}
+                    className={`h-4 w-4 shrink-0 ${isSelected ? 'text-white' : 'text-[#626274]'}`}
                     aria-hidden="true"
                   />
                 </button>
@@ -117,22 +117,22 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
             role="tabpanel"
             id={`panel-${activeService.id}`}
             aria-labelledby={`tab-${activeService.id}`}
-            className="animate-panel-reveal rounded-2xl border border-[#D5DAE8] bg-[#F4F5FB] p-6 shadow-xs sm:p-8 lg:col-span-7"
+            className="animate-panel-reveal rounded-2xl border border-[#E8E7EF] bg-[#FAFAFC] p-6 shadow-2xs sm:p-8 lg:col-span-7"
           >
-            <h3 className="text-2xl font-bold text-[#0C0F1A]">{activeService.title}</h3>
-            <p className="mt-3 text-base leading-relaxed text-[#475069]">
+            <h3 className="text-2xl font-bold text-[#171923]">{activeService.title}</h3>
+            <p className="mt-3 text-base leading-relaxed text-[#626274]">
               {activeService.summary}
             </p>
 
-            <div className="mt-6 rounded-xl border border-[#E4E7F2] bg-white p-5">
-              <h4 className="font-['JetBrains_Mono'] text-xs font-semibold uppercase tracking-wider text-[#4338CA]">
+            <div className="mt-6 rounded-xl border border-[#E8E7EF] bg-white p-5">
+              <h4 className="font-['JetBrains_Mono'] text-xs font-semibold uppercase tracking-wider text-[#5145CD]">
                 Deliverables
               </h4>
               <ul className="mt-4 space-y-3">
                 {activeService.deliverables.map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-sm text-[#0C0F1A]">
+                  <li key={item} className="flex items-start gap-3 text-sm text-[#171923]">
                     <Check
-                      className="mt-0.5 h-4 w-4 shrink-0 text-[#059669]"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[#5145CD]"
                       aria-hidden="true"
                     />
                     <span>{item}</span>
@@ -143,15 +143,15 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
 
             <div className="mt-7 flex flex-wrap items-center justify-between gap-4">
               <div>
-                <span className="block text-xs text-[#475069]">Starting track</span>
-                <span className="font-['JetBrains_Mono'] text-sm font-semibold text-[#0C0F1A]">
+                <span className="block text-xs text-[#626274]">Starting track</span>
+                <span className="font-['JetBrains_Mono'] text-sm font-semibold text-[#171923]">
                   {activeService.recommendedPackage}
                 </span>
               </div>
               <button
                 type="button"
                 onClick={() => onSelectService(activeService.title, activeService.budgetOption)}
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#EA580C] px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-[#EA580C]/20 transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#C2410C] active:translate-y-0"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#F36B21] px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-[#F36B21]/20 transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#D95914] active:translate-y-0"
               >
                 <span>Enquire about {activeService.shortLabel}</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
