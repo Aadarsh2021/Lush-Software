@@ -53,7 +53,7 @@ export function Hero() {
     <section
       ref={heroRef}
       id="top"
-      className="luxury-section-seam relative flex h-[calc(100svh-4.75rem)] min-h-[34rem] flex-col justify-between overflow-hidden bg-[#12100E] py-5 text-[#F7F2EA] sm:py-6 md:h-[calc(100svh-4rem)] md:min-h-[38rem] md:py-7"
+      className="luxury-section-seam relative flex min-h-[calc(100svh-4.25rem)] flex-col justify-between overflow-hidden bg-[#12100E] pt-6 pb-7 text-[#F7F2EA] sm:pt-8 sm:pb-9"
     >
       <div ref={mediaRef} aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div className="luxury-hero__image absolute inset-0 w-full opacity-90" />
@@ -63,8 +63,8 @@ export function Hero() {
 
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_72%_42%,rgba(215,185,141,.1),transparent_42%)]" />
 
-      <div className="relative z-10 mx-auto my-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-[49rem] lg:w-[53%]">
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pt-2 sm:px-6 sm:pt-4 lg:px-8">
+        <div className="max-w-2xl">
           <p
             data-enter
             className="inline-flex items-center gap-2.5 font-['JetBrains_Mono'] text-[10px] font-medium uppercase tracking-[0.18em] text-[#D7B98D] sm:text-[11px] sm:tracking-[0.2em]"
@@ -73,17 +73,24 @@ export function Hero() {
             <span>Independent Digital Studio &middot; New Delhi</span>
           </p>
 
-          <h1 className="mt-4 max-w-[49rem] font-['Cormorant_Garamond'] text-[clamp(3rem,6.5vw,5.8rem)] font-medium leading-[0.91] tracking-[-0.035em] text-[#F7F2EA] sm:mt-5">
-            <span className="block overflow-hidden pb-1"><span data-clip-line className="block">High-Converting</span></span>
-            <span className="block overflow-hidden pb-1"><span data-clip-line className="block italic">Websites Built for</span></span>
-            <span className="block overflow-hidden pb-1"><span data-clip-line className="block text-[#D7B98D]">Real Growth.</span></span>
+          <h1 className="mt-4 text-[clamp(2.2rem,4.5vw,4rem)] font-bold leading-[1.04] tracking-[-0.03em] text-[#F7F2EA] sm:mt-5">
+            <span className="block overflow-hidden pb-1">
+              <span data-clip-line className="block">
+                High-Converting Websites
+              </span>
+            </span>
+            <span className="block overflow-hidden pb-1">
+              <span data-clip-line className="block text-[#D7B98D]">
+                Built for Real Growth.
+              </span>
+            </span>
           </h1>
 
-          <p data-enter className="mt-3 max-w-lg text-[13px] leading-relaxed text-[#D2C9BD] sm:mt-4 sm:text-base">
+          <p data-enter className="mt-4 max-w-lg text-sm leading-relaxed text-[#D2C9BD] sm:text-base">
             {COMPANY.name} builds fast business websites, UPI-ready e-commerce stores, custom platforms, and mobile apps with transparent pricing.
           </p>
 
-          <div data-enter className="mt-4 flex flex-wrap items-center gap-2.5 sm:mt-5 sm:gap-3">
+          <div data-enter className="mt-5 flex flex-wrap items-center gap-3 sm:mt-6">
             <MagneticButton>
               <a href="#contact" data-cursor="ENQUIRE" className="group inline-flex min-h-11 items-center justify-center gap-2.5 rounded-full bg-[#D7B98D] px-5 py-2.5 text-sm font-semibold text-[#151311] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#E6CBA5] active:scale-[0.98] sm:px-6">
                 <span>Start a Project</span>
