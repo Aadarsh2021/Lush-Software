@@ -132,26 +132,10 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Framed 3D Interactive WebGL Stage */}
+          {/* Open 3D Website & Mobile Creation Scene (no dark box) */}
           <div data-enter className="lg:col-span-6">
-            <div className="relative overflow-hidden rounded-2xl border border-[#1E243B] bg-[#0C0F1A] shadow-2xl shadow-[#0C0F1A]/20">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0"
-                style={{
-                  backgroundImage:
-                    'radial-gradient(circle at 50% 45%, rgba(79, 70, 229, 0.25) 0%, transparent 65%)',
-                }}
-              />
-              <div className="relative h-[320px] w-full sm:h-[380px] lg:h-[420px]">
-                <HeroCanvas3D />
-              </div>
-              <div className="relative flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-[#111629]/90 px-5 py-3 text-xs text-[#CBD5E1]">
-                <span className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-wider text-[#A5B4FC]">
-                  Interactive 3D Studio Stage
-                </span>
-                <span>Web &middot; E-commerce &middot; Custom Software &middot; Mobile</span>
-              </div>
+            <div className="h-[320px] w-full sm:h-[380px] lg:h-[430px]">
+              <HeroCanvas3D />
             </div>
           </div>
         </div>
