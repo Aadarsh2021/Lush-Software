@@ -11,13 +11,13 @@ interface PricingSectionProps {
 
 export function PricingSection({ onSelectPackage }: PricingSectionProps) {
   return (
-    <section id="pricing" className="border-b border-[#E2E5E0] bg-[#F2F4F1] py-16 sm:py-24">
+    <section id="pricing" className="border-b border-[#E4E7F2] bg-[#F4F5FB] py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Reveal className="max-w-2xl">
-          <h2 className="text-3xl font-bold text-[#111613] sm:text-4xl">
+          <h2 className="text-3xl font-bold text-[#0C0F1A] sm:text-4xl">
             Packages &amp; Pricing
           </h2>
-          <p className="mt-3 text-base leading-relaxed text-[#525C56]">
+          <p className="mt-3 text-base leading-relaxed text-[#475069]">
             Clear starting estimates for websites, online stores, custom systems, and mobile apps.
           </p>
         </Reveal>
@@ -27,34 +27,34 @@ export function PricingSection({ onSelectPackage }: PricingSectionProps) {
             const isFeatured = Boolean(pkg.featured);
 
             return (
-              <Reveal key={pkg.id} delayMs={idx * 70} className="flex">
+              <Reveal key={pkg.id} delayMs={idx * 75} className="flex">
                 <SpotlightCard
                   spotlightColor={
-                    isFeatured ? 'rgba(167, 243, 208, 0.14)' : 'rgba(12, 107, 78, 0.09)'
+                    isFeatured ? 'rgba(99, 102, 241, 0.22)' : 'rgba(67, 56, 202, 0.09)'
                   }
-                  className={`flex w-full flex-col justify-between rounded-xl border p-6 transition-all duration-200 hover:-translate-y-0.5 ${
+                  className={`flex w-full flex-col justify-between rounded-2xl border p-6 transition-all duration-200 hover:-translate-y-0.5 ${
                     isFeatured
-                      ? 'border-[#111613] bg-[#111613] text-white shadow-[0_7px_0_#0C6B4E]'
-                      : 'border-[#D4D8D2] bg-white text-[#111613] shadow-[0_5px_0_#E2E5E0] hover:border-[#111613]'
+                      ? 'border-[#1E243B] bg-[#0C0F1A] text-white shadow-xl shadow-[#0C0F1A]/15'
+                      : 'border-[#D5DAE8] bg-white text-[#0C0F1A] shadow-xs hover:border-[#4338CA]'
                   }`}
                 >
                   <article className="relative flex h-full flex-col justify-between">
                     <div>
                       <div
                         className={`flex items-center justify-between gap-2 border-b pb-3 ${
-                          isFeatured ? 'border-white/12' : 'border-[#E5E8E3]'
+                          isFeatured ? 'border-white/12' : 'border-[#E4E7F2]'
                         }`}
                       >
                         <span
                           className={`font-['JetBrains_Mono'] text-xs ${
-                            isFeatured ? 'text-[#C4CCC7]' : 'text-[#525C56]'
+                            isFeatured ? 'text-[#CBD5E1]' : 'text-[#475069]'
                           }`}
                         >
                           {pkg.delivery}
                         </span>
                         {isFeatured && (
-                          <span className="inline-flex items-center gap-1.5 font-['JetBrains_Mono'] text-[11px] font-semibold uppercase tracking-wider text-[#A7F3D0]">
-                            <span className="h-1.5 w-1.5 rounded-full bg-[#C84B24]" aria-hidden="true" />
+                          <span className="inline-flex items-center gap-1.5 font-['JetBrains_Mono'] text-[11px] font-semibold uppercase tracking-wider text-[#FB923C]">
+                            <span className="h-1.5 w-1.5 rounded-full bg-[#FB923C]" aria-hidden="true" />
                             Popular
                           </span>
                         )}
@@ -62,7 +62,7 @@ export function PricingSection({ onSelectPackage }: PricingSectionProps) {
 
                       <h3
                         className={`mt-4 text-lg font-bold ${
-                          isFeatured ? 'text-white' : 'text-[#111613]'
+                          isFeatured ? 'text-white' : 'text-[#0C0F1A]'
                         }`}
                       >
                         {pkg.name}
@@ -71,7 +71,7 @@ export function PricingSection({ onSelectPackage }: PricingSectionProps) {
                       <div className="mt-2">
                         <span
                           className={`font-['Schibsted_Grotesk'] tabular-nums text-3xl font-bold ${
-                            isFeatured ? 'text-[#A7F3D0]' : 'text-[#111613]'
+                            isFeatured ? 'text-[#FB923C]' : 'text-[#4338CA]'
                           }`}
                         >
                           {pkg.price}
@@ -80,7 +80,7 @@ export function PricingSection({ onSelectPackage }: PricingSectionProps) {
 
                       <p
                         className={`mt-3 text-sm leading-relaxed ${
-                          isFeatured ? 'text-[#C4CCC7]' : 'text-[#525C56]'
+                          isFeatured ? 'text-[#CBD5E1]' : 'text-[#475069]'
                         }`}
                       >
                         {pkg.description}
@@ -89,15 +89,15 @@ export function PricingSection({ onSelectPackage }: PricingSectionProps) {
                       <ul
                         className={`mt-6 space-y-2.5 border-t pt-5 text-sm ${
                           isFeatured
-                            ? 'border-white/12 text-[#EAEFED]'
-                            : 'border-[#E5E8E3] text-[#111613]'
+                            ? 'border-white/12 text-[#E2E8F0]'
+                            : 'border-[#E4E7F2] text-[#0C0F1A]'
                         }`}
                       >
                         {pkg.features.map((feature) => (
                           <li key={feature} className="flex items-start gap-2.5">
                             <Check
                               className={`mt-0.5 h-4 w-4 shrink-0 ${
-                                isFeatured ? 'text-[#A7F3D0]' : 'text-[#0C6B4E]'
+                                isFeatured ? 'text-[#38BDF8]' : 'text-[#059669]'
                               }`}
                               aria-hidden="true"
                             />
@@ -111,10 +111,10 @@ export function PricingSection({ onSelectPackage }: PricingSectionProps) {
                       <button
                         type="button"
                         onClick={() => onSelectPackage(pkg.serviceOption, pkg.budgetOption)}
-                        className={`inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-md border px-4 py-2.5 text-sm font-semibold transition-all duration-150 ${
+                        className={`inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-all duration-150 ${
                           isFeatured
-                            ? 'border-[#0C6B4E] bg-[#0C6B4E] text-white shadow-[0_3px_0_#084D38] hover:-translate-y-0.5 hover:bg-[#084D38] active:translate-y-0.5 active:shadow-none'
-                            : 'border-[#D4D8D2] bg-[#FBFBF9] text-[#111613] shadow-[0_3px_0_#E2E5E0] hover:-translate-y-0.5 hover:border-[#111613] hover:bg-[#111613] hover:text-white active:translate-y-0.5 active:shadow-none'
+                            ? 'bg-[#EA580C] text-white shadow-md shadow-[#EA580C]/25 hover:-translate-y-0.5 hover:bg-[#C2410C]'
+                            : 'bg-[#4338CA] text-white shadow-xs hover:-translate-y-0.5 hover:bg-[#3730A3]'
                         }`}
                       >
                         <span>Enquire Now</span>
@@ -128,7 +128,7 @@ export function PricingSection({ onSelectPackage }: PricingSectionProps) {
           })}
         </div>
 
-        <p className="mt-7 text-sm text-[#525C56]">{PRICING_DISCLAIMER}</p>
+        <p className="mt-7 text-sm text-[#475069]">{PRICING_DISCLAIMER}</p>
       </div>
     </section>
   );

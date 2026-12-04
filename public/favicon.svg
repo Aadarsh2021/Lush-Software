@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" fill="none">
-  <rect width="36" height="36" rx="6" fill="#141413" />
-  <path d="M11 9.5V26.5H25V22.5H15.5V9.5H11Z" fill="#F7F7F5" />
-  <rect x="20.5" y="9.5" width="4.5" height="4.5" fill="#0E6B4E" />
+  <rect width="36" height="36" rx="8" fill="#4338CA" />
+  <path d="M11 9.5V26.5H25V22.5H15.5V9.5H11Z" fill="#FFFFFF" />
+  <rect x="20.5" y="9.5" width="4.5" height="4.5" rx="1" fill="#F97316" />
 </svg>

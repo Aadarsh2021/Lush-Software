@@ -43,10 +43,10 @@ export function HomeClient() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FBFBF9] text-[#111613]">
+    <div className="min-h-screen bg-white text-[#0C0F1A]">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-[#141413] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-[#4338CA] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
       >
         Skip to main content
       </a>
@@ -76,7 +76,7 @@ export function HomeClient() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat with Lush Software Development on WhatsApp"
-          className="fixed bottom-5 right-5 z-30 inline-flex min-h-11 items-center gap-2 rounded-md border border-[#141413] bg-[#141413] px-4 py-2.5 text-sm font-semibold text-white shadow-[0_4px_0_#0E6B4E] transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#0E6B4E] active:translate-y-0.5 active:shadow-none"
+          className="fixed bottom-5 right-5 z-30 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#4338CA] px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-[#4338CA]/30 transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#3730A3]"
         >
           <MessageCircle className="h-4 w-4" aria-hidden="true" />
           <span className="hidden sm:inline">WhatsApp Us</span>

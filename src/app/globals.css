@@ -10,9 +10,9 @@
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    color: #111613;
-    background-color: #fbfbf9;
-    caret-color: #0c6b4e;
+    color: #0c0f1a;
+    background-color: #ffffff;
+    caret-color: #4338ca;
   }
 
   h1,
@@ -24,12 +24,12 @@
   }
 
   ::selection {
-    background-color: #0c6b4e;
+    background-color: #4338ca;
     color: #ffffff;
   }
 
   :focus-visible {
-    outline: 2px solid #0c6b4e;
+    outline: 2px solid #4338ca;
     outline-offset: 2px;
   }
 
@@ -39,17 +39,17 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: #eeeeec;
+    background: #f4f5fb;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #c4c4be;
+    background: #c7cbe0;
     border-radius: 9999px;
-    border: 2px solid #eeeeec;
+    border: 2px solid #f4f5fb;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #9f9f98;
+    background: #949ab8;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -70,7 +70,7 @@
 @keyframes panelReveal {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -78,8 +78,25 @@
   }
 }
 
+@keyframes marqueeScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 .animate-panel-reveal {
   animation: panelReveal 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-marquee {
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
 }
 
 .tabular-nums {

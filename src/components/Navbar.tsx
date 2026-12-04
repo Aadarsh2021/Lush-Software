@@ -44,26 +44,26 @@ export function Navbar() {
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#E2E5E0] bg-[#FBFBF9]/95 backdrop-blur-sm">
+    <header className="sticky top-0 z-40 border-b border-[#E4E7F2] bg-white/95 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
         <a
           href="#top"
-          className="flex items-center gap-3 text-[#141413] transition-opacity hover:opacity-80"
+          className="flex items-center gap-3 text-[#0C0F1A] transition-opacity hover:opacity-85"
           aria-label={`${COMPANY.name} — Home`}
         >
           <svg
-            width="30"
-            height="30"
+            width="32"
+            height="32"
             viewBox="0 0 36 36"
             fill="none"
             aria-hidden="true"
             className="shrink-0"
           >
-            <rect width="36" height="36" rx="6" fill="#141413" />
-            <path d="M11 9.5V26.5H25V22.5H15.5V9.5H11Z" fill="#F7F7F5" />
-            <rect x="20.5" y="9.5" width="4.5" height="4.5" fill="#0E6B4E" />
+            <rect width="36" height="36" rx="8" fill="#4338CA" />
+            <path d="M11 9.5V26.5H25V22.5H15.5V9.5H11Z" fill="#FFFFFF" />
+            <rect x="20.5" y="9.5" width="4.5" height="4.5" rx="1" fill="#F97316" />
           </svg>
-          <span className="font-['Schibsted_Grotesk'] text-base font-bold tracking-tight text-[#141413]">
+          <span className="font-['Schibsted_Grotesk'] text-base font-bold tracking-tight text-[#0C0F1A]">
             Lush Software Development
           </span>
         </a>
@@ -73,7 +73,7 @@ export function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className="relative py-1 text-sm font-medium text-[#525C56] transition-colors after:absolute after:bottom-0 after:left-0 after:h-[1.5px] after:w-full after:origin-left after:scale-x-0 after:bg-[#0C6B4E] after:transition-transform after:duration-200 hover:text-[#111613] hover:after:scale-x-100"
+              className="relative py-1 text-sm font-medium text-[#475069] transition-colors after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:origin-left after:scale-x-0 after:bg-[#4338CA] after:transition-transform after:duration-200 hover:text-[#0C0F1A] hover:after:scale-x-100"
             >
               {link.label}
             </a>
@@ -83,7 +83,7 @@ export function Navbar() {
         <div className="hidden items-center md:flex">
           <a
             href="#contact"
-            className="inline-flex min-h-10 items-center justify-center rounded-md border border-[#141413] bg-[#141413] px-4 py-2 text-sm font-semibold text-white shadow-[0_3px_0_#0E6B4E] transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#0E6B4E] active:translate-y-0.5 active:shadow-none"
+            className="inline-flex min-h-10 items-center justify-center rounded-lg bg-[#4338CA] px-4 py-2 text-sm font-semibold text-white shadow-sm shadow-[#4338CA]/25 transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#3730A3] active:translate-y-0"
           >
             Start a Project
           </a>
@@ -95,7 +95,7 @@ export function Navbar() {
           aria-expanded={menuOpen}
           aria-controls="mobile-navigation"
           aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-[#C4C4BE] bg-white text-[#141413] transition-colors hover:bg-[#EEEEEC] md:hidden"
+          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-[#D5DAE8] bg-white text-[#0C0F1A] transition-colors hover:bg-[#F4F5FB] md:hidden"
         >
           {menuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
         </button>
@@ -104,7 +104,7 @@ export function Navbar() {
       {menuOpen && (
         <div
           id="mobile-navigation"
-          className="border-t border-[#DCDCD7] bg-white px-4 py-4 md:hidden"
+          className="border-t border-[#E4E7F2] bg-white px-4 py-4 md:hidden"
         >
           <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
             {NAV_LINKS.map((link) => (
@@ -112,23 +112,23 @@ export function Navbar() {
                 key={link.href}
                 href={link.href}
                 onClick={closeMenu}
-                className="flex min-h-11 items-center rounded-md px-3 text-base font-medium text-[#141413] hover:bg-[#EEEEEC]"
+                className="flex min-h-11 items-center rounded-lg px-3 text-base font-medium text-[#0C0F1A] hover:bg-[#F4F5FB]"
               >
                 {link.label}
               </a>
             ))}
           </nav>
-          <div className="mt-4 flex flex-col gap-2.5 border-t border-[#DCDCD7] pt-4">
+          <div className="mt-4 flex flex-col gap-2.5 border-t border-[#E4E7F2] pt-4">
             <a
               href={COMPANY.phones[0].href}
-              className="flex min-h-11 items-center justify-center rounded-md border border-[#C4C4BE] bg-[#F7F7F5] px-4 font-['JetBrains_Mono'] text-sm font-medium text-[#141413]"
+              className="flex min-h-11 items-center justify-center rounded-lg border border-[#D5DAE8] bg-[#F4F5FB] px-4 font-['JetBrains_Mono'] text-sm font-medium text-[#0C0F1A]"
             >
               {COMPANY.phones[0].display}
             </a>
             <a
               href="#contact"
               onClick={closeMenu}
-              className="flex min-h-11 items-center justify-center rounded-md bg-[#141413] px-4 text-sm font-semibold text-white"
+              className="flex min-h-11 items-center justify-center rounded-lg bg-[#4338CA] px-4 text-sm font-semibold text-white"
             >
               Start a Project
             </a>
@@ -138,7 +138,7 @@ export function Navbar() {
 
       <div aria-hidden="true" className="h-[2px] w-full bg-transparent">
         <div
-          className="h-full origin-left bg-[#0E6B4E] transition-transform duration-100 ease-out"
+          className="h-full origin-left bg-gradient-to-r from-[#4338CA] to-[#F97316] transition-transform duration-100 ease-out"
           style={{ transform: `scaleX(${scrollProgress})` }}
         />
       </div>

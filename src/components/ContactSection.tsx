@@ -127,18 +127,18 @@ export function ContactSection({
   };
 
   return (
-    <section id="contact" className="bg-[#F7F7F5] py-16 sm:py-24">
+    <section id="contact" className="bg-white py-16 sm:py-24">
       <div className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-        <Reveal className="lg:col-span-5">
-          <h2 className="text-3xl font-bold text-[#141413] sm:text-4xl">Start a project</h2>
-          <p className="mt-3 text-base leading-relaxed text-[#575752]">
+        <Reveal direction="left" className="lg:col-span-5">
+          <h2 className="text-3xl font-bold text-[#0C0F1A] sm:text-4xl">Start a project</h2>
+          <p className="mt-3 text-base leading-relaxed text-[#475069]">
             Submit your project requirements to open a pre-filled WhatsApp enquiry, or contact our
             New Delhi office directly.
           </p>
 
-          <div className="mt-8 space-y-6 rounded-xl border border-[#C4C4BE] bg-white p-6 shadow-[0_4px_0_#DCDCD7]">
+          <div className="mt-8 space-y-6 rounded-2xl border border-[#D5DAE8] bg-[#F4F5FB] p-6">
             <div>
-              <h3 className="font-['JetBrains_Mono'] text-xs font-semibold uppercase tracking-wider text-[#575752]">
+              <h3 className="font-['JetBrains_Mono'] text-xs font-semibold uppercase tracking-wider text-[#4338CA]">
                 Phone
               </h3>
               <div className="mt-3 space-y-2">
@@ -147,25 +147,25 @@ export function ContactSection({
                   return (
                     <div
                       key={phone.href}
-                      className="flex items-center justify-between gap-2 rounded-md border border-[#DCDCD7] bg-[#F7F7F5] px-3.5 py-2"
+                      className="flex items-center justify-between gap-2 rounded-lg border border-[#D5DAE8] bg-white px-3.5 py-2"
                     >
                       <a
                         href={phone.href}
-                        className="inline-flex min-h-9 items-center gap-2.5 font-['JetBrains_Mono'] tabular-nums text-sm font-medium text-[#141413] hover:text-[#0E6B4E]"
+                        className="inline-flex min-h-9 items-center gap-2.5 font-['JetBrains_Mono'] tabular-nums text-sm font-medium text-[#0C0F1A] hover:text-[#4338CA]"
                       >
-                        <Phone className="h-4 w-4 shrink-0 text-[#0E6B4E]" aria-hidden="true" />
+                        <Phone className="h-4 w-4 shrink-0 text-[#4338CA]" aria-hidden="true" />
                         <span>{phone.display}</span>
                       </a>
                       <button
                         type="button"
                         onClick={() => handleCopyPhone(phone.display)}
                         aria-label={`Copy ${phone.display}`}
-                        className="inline-flex min-h-8 items-center gap-1 px-2 text-xs font-medium text-[#575752] transition-colors hover:text-[#141413]"
+                        className="inline-flex min-h-8 items-center gap-1 rounded px-2 text-xs font-semibold text-[#475069] transition-colors hover:bg-[#EEF2FF] hover:text-[#4338CA]"
                       >
                         {isCopied ? (
                           <>
-                            <Check className="h-3.5 w-3.5 text-[#0E6B4E]" aria-hidden="true" />
-                            <span className="text-[#0E6B4E]">Copied</span>
+                            <Check className="h-3.5 w-3.5 text-[#059669]" aria-hidden="true" />
+                            <span className="text-[#059669]">Copied</span>
                           </>
                         ) : (
                           <>
@@ -180,12 +180,12 @@ export function ContactSection({
               </div>
             </div>
 
-            <div className="border-t border-[#DCDCD7] pt-5">
-              <h3 className="font-['JetBrains_Mono'] text-xs font-semibold uppercase tracking-wider text-[#575752]">
+            <div className="border-t border-[#E4E7F2] pt-5">
+              <h3 className="font-['JetBrains_Mono'] text-xs font-semibold uppercase tracking-wider text-[#4338CA]">
                 Office
               </h3>
-              <p className="mt-2.5 flex items-start gap-2.5 text-sm leading-relaxed text-[#141413]">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#0E6B4E]" aria-hidden="true" />
+              <p className="mt-2.5 flex items-start gap-2.5 text-sm leading-relaxed text-[#0C0F1A]">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#EA580C]" aria-hidden="true" />
                 <span>
                   {COMPANY.addressLine1}
                   <br />
@@ -196,19 +196,19 @@ export function ContactSection({
                 href={COMPANY.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-3 inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-[#141413] underline decoration-[#C4C4BE] underline-offset-4 hover:text-[#0E6B4E] hover:decoration-[#0E6B4E]"
+                className="mt-3 inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-[#4338CA] underline decoration-[#C7D2FE] underline-offset-4 hover:text-[#3730A3]"
               >
                 <span>Google Maps directions</span>
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
             </div>
 
-            <div className="flex flex-col gap-3 border-t border-[#DCDCD7] pt-5 sm:flex-row">
+            <div className="flex flex-col gap-3 border-t border-[#E4E7F2] pt-5 sm:flex-row">
               <a
                 href={COMPANY.whatsappBaseUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-md border border-[#141413] bg-[#141413] px-4 py-2.5 text-sm font-semibold text-white shadow-[0_3px_0_#0E6B4E] transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#0E6B4E] active:translate-y-0.5 active:shadow-none"
+                className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-lg bg-[#4338CA] px-4 py-2.5 text-sm font-semibold text-white transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#3730A3]"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
                 <span>WhatsApp</span>
@@ -218,10 +218,10 @@ export function ContactSection({
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Lush Software Development on Instagram"
-                className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-md border border-[#C4C4BE] bg-[#F7F7F5] px-4 py-2.5 text-sm font-semibold text-[#141413] shadow-[0_3px_0_#DCDCD7] transition-all duration-150 hover:-translate-y-0.5 hover:border-[#141413] active:translate-y-0.5 active:shadow-none"
+                className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-lg border border-[#D5DAE8] bg-white px-4 py-2.5 text-sm font-semibold text-[#0C0F1A] transition-all duration-150 hover:-translate-y-0.5 hover:border-[#EA580C] hover:text-[#EA580C]"
               >
                 <svg
-                  className="h-4 w-4 shrink-0 text-[#141413]"
+                  className="h-4 w-4 shrink-0 text-[#EA580C]"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -240,27 +240,27 @@ export function ContactSection({
           </div>
         </Reveal>
 
-        <Reveal delayMs={90} className="lg:col-span-7">
+        <Reveal direction="right" delayMs={90} className="lg:col-span-7">
           <form
             onSubmit={handleSubmit}
             noValidate
-            className="rounded-xl border border-[#C4C4BE] bg-white p-6 shadow-[0_5px_0_#DCDCD7] sm:p-8"
+            className="rounded-2xl border border-[#D5DAE8] bg-white p-6 shadow-sm sm:p-8"
           >
-            <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#DCDCD7] pb-5">
+            <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#E4E7F2] pb-5">
               <div>
-                <h3 className="text-xl font-bold text-[#141413]">Project Enquiry</h3>
-                <p className="mt-1 text-sm text-[#575752]">
+                <h3 className="text-xl font-bold text-[#0C0F1A]">Project Enquiry</h3>
+                <p className="mt-1 text-sm text-[#475069]">
                   Validates your details and opens WhatsApp with your structured brief.
                 </p>
               </div>
-              <span className="rounded border border-[#0E6B4E]/25 bg-[#E2F2EC] px-2.5 py-1 font-['JetBrains_Mono'] text-xs font-medium text-[#0E6B4E]">
+              <span className="rounded-md bg-[#EEF2FF] px-2.5 py-1 font-['JetBrains_Mono'] text-xs font-semibold text-[#4338CA] ring-1 ring-[#C7D2FE]">
                 {selectedService}
               </span>
             </div>
 
             <div className="mt-6 grid gap-5 sm:grid-cols-2">
               <div className="sm:col-span-2">
-                <label htmlFor="fullName" className="block text-sm font-semibold text-[#141413]">
+                <label htmlFor="fullName" className="block text-sm font-semibold text-[#0C0F1A]">
                   Full Name <span className="text-[#DC2626]">*</span>
                 </label>
                 <input
@@ -273,7 +273,7 @@ export function ContactSection({
                   aria-invalid={Boolean(errors.fullName)}
                   aria-describedby={errors.fullName ? 'fullName-error' : undefined}
                   placeholder="Enter your full name"
-                  className="mt-1.5 block min-h-11 w-full rounded-md border border-[#C4C4BE] bg-[#F7F7F5] px-3.5 py-2.5 text-sm text-[#141413] placeholder:text-[#787872] focus:border-[#0E6B4E] focus:bg-white focus:outline-none"
+                  className="mt-1.5 block min-h-11 w-full rounded-lg border border-[#D5DAE8] bg-[#F4F5FB]/60 px-3.5 py-2.5 text-sm text-[#0C0F1A] placeholder:text-[#64748B] focus:border-[#4338CA] focus:bg-white focus:outline-none"
                 />
                 {errors.fullName && (
                   <p id="fullName-error" className="mt-1.5 text-xs font-medium text-[#DC2626]">
@@ -283,7 +283,7 @@ export function ContactSection({
               </div>
 
               <div>
-                <label htmlFor="email" className="block text-sm font-semibold text-[#141413]">
+                <label htmlFor="email" className="block text-sm font-semibold text-[#0C0F1A]">
                   Email <span className="text-[#DC2626]">*</span>
                 </label>
                 <input
@@ -296,7 +296,7 @@ export function ContactSection({
                   aria-invalid={Boolean(errors.email)}
                   aria-describedby={errors.email ? 'email-error' : undefined}
                   placeholder="you@company.com"
-                  className="mt-1.5 block min-h-11 w-full rounded-md border border-[#C4C4BE] bg-[#F7F7F5] px-3.5 py-2.5 text-sm text-[#141413] placeholder:text-[#787872] focus:border-[#0E6B4E] focus:bg-white focus:outline-none"
+                  className="mt-1.5 block min-h-11 w-full rounded-lg border border-[#D5DAE8] bg-[#F4F5FB]/60 px-3.5 py-2.5 text-sm text-[#0C0F1A] placeholder:text-[#64748B] focus:border-[#4338CA] focus:bg-white focus:outline-none"
                 />
                 {errors.email && (
                   <p id="email-error" className="mt-1.5 text-xs font-medium text-[#DC2626]">
@@ -306,7 +306,7 @@ export function ContactSection({
               </div>
 
               <div>
-                <label htmlFor="phone" className="block text-sm font-semibold text-[#141413]">
+                <label htmlFor="phone" className="block text-sm font-semibold text-[#0C0F1A]">
                   Phone Number <span className="text-[#DC2626]">*</span>
                 </label>
                 <input
@@ -319,7 +319,7 @@ export function ContactSection({
                   aria-invalid={Boolean(errors.phone)}
                   aria-describedby={errors.phone ? 'phone-error' : undefined}
                   placeholder="+91 98765 43210"
-                  className="mt-1.5 block min-h-11 w-full rounded-md border border-[#C4C4BE] bg-[#F7F7F5] px-3.5 py-2.5 text-sm text-[#141413] placeholder:text-[#787872] focus:border-[#0E6B4E] focus:bg-white focus:outline-none"
+                  className="mt-1.5 block min-h-11 w-full rounded-lg border border-[#D5DAE8] bg-[#F4F5FB]/60 px-3.5 py-2.5 text-sm text-[#0C0F1A] placeholder:text-[#64748B] focus:border-[#4338CA] focus:bg-white focus:outline-none"
                 />
                 {errors.phone && (
                   <p id="phone-error" className="mt-1.5 text-xs font-medium text-[#DC2626]">
@@ -329,7 +329,7 @@ export function ContactSection({
               </div>
 
               <div>
-                <label htmlFor="service" className="block text-sm font-semibold text-[#141413]">
+                <label htmlFor="service" className="block text-sm font-semibold text-[#0C0F1A]">
                   Required Service <span className="text-[#DC2626]">*</span>
                 </label>
                 <select
@@ -348,7 +348,7 @@ export function ContactSection({
                   }}
                   aria-invalid={Boolean(errors.service)}
                   aria-describedby={errors.service ? 'service-error' : undefined}
-                  className="mt-1.5 block min-h-11 w-full rounded-md border border-[#C4C4BE] bg-[#F7F7F5] px-3.5 py-2.5 text-sm text-[#141413] focus:border-[#0E6B4E] focus:bg-white focus:outline-none"
+                  className="mt-1.5 block min-h-11 w-full rounded-lg border border-[#D5DAE8] bg-[#F4F5FB]/60 px-3.5 py-2.5 text-sm text-[#0C0F1A] focus:border-[#4338CA] focus:bg-white focus:outline-none"
                 >
                   {SERVICE_OPTIONS.map((option) => (
                     <option key={option} value={option}>
@@ -364,7 +364,7 @@ export function ContactSection({
               </div>
 
               <div>
-                <label htmlFor="budget" className="block text-sm font-semibold text-[#141413]">
+                <label htmlFor="budget" className="block text-sm font-semibold text-[#0C0F1A]">
                   Estimated Budget <span className="text-[#DC2626]">*</span>
                 </label>
                 <select
@@ -383,7 +383,7 @@ export function ContactSection({
                   }}
                   aria-invalid={Boolean(errors.budget)}
                   aria-describedby={errors.budget ? 'budget-error' : undefined}
-                  className="mt-1.5 block min-h-11 w-full rounded-md border border-[#C4C4BE] bg-[#F7F7F5] px-3.5 py-2.5 text-sm text-[#141413] focus:border-[#0E6B4E] focus:bg-white focus:outline-none"
+                  className="mt-1.5 block min-h-11 w-full rounded-lg border border-[#D5DAE8] bg-[#F4F5FB]/60 px-3.5 py-2.5 text-sm text-[#0C0F1A] focus:border-[#4338CA] focus:bg-white focus:outline-none"
                 >
                   {BUDGET_OPTIONS.map((option) => (
                     <option key={option} value={option}>
@@ -401,7 +401,7 @@ export function ContactSection({
               <div className="sm:col-span-2">
                 <label
                   htmlFor="description"
-                  className="block text-sm font-semibold text-[#141413]"
+                  className="block text-sm font-semibold text-[#0C0F1A]"
                 >
                   Project Description <span className="text-[#DC2626]">*</span>
                 </label>
@@ -414,7 +414,7 @@ export function ContactSection({
                   aria-invalid={Boolean(errors.description)}
                   aria-describedby={errors.description ? 'description-error' : undefined}
                   placeholder="Briefly describe what you need built, key features, or your target timeline..."
-                  className="mt-1.5 block w-full rounded-md border border-[#C4C4BE] bg-[#F7F7F5] px-3.5 py-2.5 text-sm text-[#141413] placeholder:text-[#787872] focus:border-[#0E6B4E] focus:bg-white focus:outline-none"
+                  className="mt-1.5 block w-full rounded-lg border border-[#D5DAE8] bg-[#F4F5FB]/60 px-3.5 py-2.5 text-sm text-[#0C0F1A] placeholder:text-[#64748B] focus:border-[#4338CA] focus:bg-white focus:outline-none"
                 />
                 {errors.description && (
                   <p id="description-error" className="mt-1.5 text-xs font-medium text-[#DC2626]">
@@ -428,7 +428,7 @@ export function ContactSection({
               <button
                 type="submit"
                 disabled={isPreparing}
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-[#094E38] bg-[#0E6B4E] px-6 py-3 text-sm font-semibold text-white shadow-[0_4px_0_#094E38] transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#094E38] active:translate-y-0.5 active:shadow-none disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#EA580C] px-6 py-3 text-sm font-semibold text-white shadow-md shadow-[#EA580C]/20 transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#C2410C] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {isPreparing ? (
                   <>
@@ -448,7 +448,7 @@ export function ContactSection({
                   href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-[#141413] underline underline-offset-4 hover:text-[#0E6B4E]"
+                  className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-[#4338CA] underline underline-offset-4 hover:text-[#3730A3]"
                 >
                   <span>Open WhatsApp Enquiry Link</span>
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -459,7 +459,7 @@ export function ContactSection({
             {popupNotice && (
               <p
                 role="status"
-                className="mt-4 rounded-md border border-[#C4C4BE] bg-[#F7F7F5] px-4 py-3 text-xs font-medium text-[#141413]"
+                className="mt-4 rounded-lg border border-[#D5DAE8] bg-[#F4F5FB] px-4 py-3 text-xs font-medium text-[#0C0F1A]"
               >
                 {popupNotice}
               </p>

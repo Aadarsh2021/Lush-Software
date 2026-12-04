@@ -25,71 +25,76 @@ export function HeroCanvas3D() {
     }
 
     const scene = new THREE.Scene();
-    const width = container.clientWidth || 1200;
-    const height = container.clientHeight || 700;
+    const width = container.clientWidth || 560;
+    const height = container.clientHeight || 440;
 
-    const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100);
-    camera.position.set(0, 0.2, 9);
+    const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
+    camera.position.set(0, 0, 6.8);
 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(width, height);
     renderer.setClearColor(0x000000, 0);
     container.appendChild(renderer.domElement);
 
-    // Soft daylight studio lighting for matte-ceramic 3D forms
-    const ambientLight = new THREE.AmbientLight(0xffffff, 1.5);
+    // Rich studio lighting on dark stage
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
     scene.add(ambientLight);
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 1.8);
-    keyLight.position.set(5, 6, 7);
-    scene.add(keyLight);
+    const indigoLight = new THREE.DirectionalLight(0x818cf8, 2.4);
+    indigoLight.position.set(4, 5, 5);
+    scene.add(indigoLight);
 
-    const fillLight = new THREE.DirectionalLight(0x0e6b4e, 0.85);
-    fillLight.position.set(-5, -3, 4);
-    scene.add(fillLight);
+    const coralLight = new THREE.DirectionalLight(0xf97316, 1.9);
+    coralLight.position.set(-5, -3, 4);
+    scene.add(coralLight);
 
-    const sculptureGroup = new THREE.Group();
-    sculptureGroup.position.set(3.4, 0.15, -1.5);
+    const rimLight = new THREE.PointLight(0x38bdf8, 2.2, 18);
+    rimLight.position.set(0, 3, 3);
+    scene.add(rimLight);
 
-    // Smooth matte-ceramic torus knot in subtle Lush Jade tint
-    const knotGeo = new THREE.TorusKnotGeometry(1.45, 0.42, 140, 24);
+    const group = new THREE.Group();
+
+    // Sculptural glossy TorusKnot
+    const knotGeo = new THREE.TorusKnotGeometry(1.28, 0.36, 160, 28);
     const knotMat = new THREE.MeshStandardMaterial({
-      color: 0xd6ebe3,
-      roughness: 0.35,
-      metalness: 0.08,
-      transparent: true,
-      opacity: 0.72,
+      color: 0x4f46e5,
+      roughness: 0.2,
+      metalness: 0.65,
     });
     const knotMesh = new THREE.Mesh(knotGeo, knotMat);
-    sculptureGroup.add(knotMesh);
+    group.add(knotMesh);
 
-    // Crisp floating accent spheres
-    const sphereGeo = new THREE.SphereGeometry(0.28, 32, 32);
-    const emeraldMat = new THREE.MeshStandardMaterial({
-      color: 0x0c6b4e,
-      roughness: 0.28,
-      metalness: 0.12,
+    // Subtle wireframe halo ring
+    const ringGeo = new THREE.TorusGeometry(2.25, 0.018, 16, 96);
+    const ringMat = new THREE.MeshBasicMaterial({
+      color: 0x818cf8,
       transparent: true,
-      opacity: 0.82,
+      opacity: 0.38,
     });
-    const warmMat = new THREE.MeshStandardMaterial({
-      color: 0xc84b24,
-      roughness: 0.35,
-      metalness: 0.1,
-      transparent: true,
-      opacity: 0.72,
+    const ringMesh = new THREE.Mesh(ringGeo, ringMat);
+    ringMesh.rotation.x = Math.PI / 2.6;
+    group.add(ringMesh);
+
+    // Orbiting accent spheres
+    const sphereGeo = new THREE.SphereGeometry(0.16, 24, 24);
+    const coralMat = new THREE.MeshStandardMaterial({
+      color: 0xf97316,
+      roughness: 0.25,
+      metalness: 0.4,
+    });
+    const skyMat = new THREE.MeshStandardMaterial({
+      color: 0x38bdf8,
+      roughness: 0.25,
+      metalness: 0.4,
     });
 
-    const sphereA = new THREE.Mesh(sphereGeo, emeraldMat);
-    sphereA.position.set(-2.3, 1.55, 0.6);
-    sculptureGroup.add(sphereA);
+    const orbitSphere1 = new THREE.Mesh(sphereGeo, coralMat);
+    const orbitSphere2 = new THREE.Mesh(sphereGeo, skyMat);
+    orbitSphere2.scale.setScalar(0.72);
+    group.add(orbitSphere1);
+    group.add(orbitSphere2);
 
-    const sphereB = new THREE.Mesh(sphereGeo, warmMat);
-    sphereB.scale.setScalar(0.68);
-    sphereB.position.set(2.1, -1.45, 0.8);
-    sculptureGroup.add(sphereB);
-
-    scene.add(sculptureGroup);
+    scene.add(group);
 
     const pointer = { x: 0, y: 0, targetX: 0, targetY: 0 };
     const onPointerMove = (e: PointerEvent) => {
@@ -118,17 +123,20 @@ export function HeroCanvas3D() {
       rafId = window.requestAnimationFrame(animate);
       const t = clock.getElapsedTime();
 
-      pointer.x += (pointer.targetX - pointer.x) * 0.05;
-      pointer.y += (pointer.targetY - pointer.y) * 0.05;
+      pointer.x += (pointer.targetX - pointer.x) * 0.06;
+      pointer.y += (pointer.targetY - pointer.y) * 0.06;
 
-      knotMesh.rotation.x = t * 0.16 + pointer.y * 0.28;
-      knotMesh.rotation.y = t * 0.22 + pointer.x * 0.35;
+      knotMesh.rotation.x = t * 0.24 + pointer.y * 0.45;
+      knotMesh.rotation.y = t * 0.34 + pointer.x * 0.55;
 
-      sphereA.position.y = 1.55 + Math.sin(t * 1.1) * 0.18;
-      sphereB.position.y = -1.45 + Math.cos(t * 0.9) * 0.15;
+      ringMesh.rotation.z = t * 0.18;
+      ringMesh.rotation.y = pointer.x * 0.25;
 
-      sculptureGroup.position.x = 3.4 + pointer.x * 0.35;
-      sculptureGroup.position.y = 0.15 - pointer.y * 0.25;
+      orbitSphere1.position.set(Math.cos(t * 0.9) * 2.25, Math.sin(t * 0.9) * 0.85, Math.sin(t * 0.9) * 1.4);
+      orbitSphere2.position.set(Math.cos(t * 0.9 + Math.PI) * 2.25, Math.sin(t * 0.9 + Math.PI) * 0.85, Math.sin(t * 0.9 + Math.PI) * 1.4);
+
+      group.rotation.y = pointer.x * 0.2;
+      group.rotation.x = -pointer.y * 0.15;
 
       renderer.render(scene, camera);
     };
@@ -141,9 +149,11 @@ export function HeroCanvas3D() {
       window.removeEventListener('resize', onResize);
       knotGeo.dispose();
       knotMat.dispose();
+      ringGeo.dispose();
+      ringMat.dispose();
       sphereGeo.dispose();
-      emeraldMat.dispose();
-      warmMat.dispose();
+      coralMat.dispose();
+      skyMat.dispose();
       renderer.dispose();
       if (renderer.domElement.parentNode === container) {
         container.removeChild(renderer.domElement);
@@ -151,11 +161,5 @@ export function HeroCanvas3D() {
     };
   }, []);
 
-  return (
-    <div
-      ref={containerRef}
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-0 overflow-hidden"
-    />
-  );
+  return <div ref={containerRef} aria-hidden="true" className="h-full w-full" />;
 }
