@@ -52,7 +52,7 @@ export function Navbar() {
           <img
             src="/images/lush-gold-logo.png"
             alt={COMPANY.name}
-            className="h-12 w-auto object-contain mix-blend-screen sm:h-14 md:h-16"
+            className="h-9 w-auto max-w-[230px] object-contain mix-blend-screen sm:h-10 sm:max-w-[280px] lg:h-12 lg:max-w-none"
           />
         </a>
 
