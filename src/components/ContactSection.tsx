@@ -193,7 +193,7 @@ export function ContactSection({
   };
 
   return (
-    <section id="contact" className="luxury-section-seam bg-[#0F0E0C] py-10 sm:py-14">
+    <section id="contact" className="luxury-section-seam bg-transparent py-10 sm:py-14">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
         <Reveal direction="left" className="lg:col-span-5">
           <p className="inline-flex items-center gap-2 font-['JetBrains_Mono'] text-xs font-semibold uppercase tracking-wider text-[#F2D06B]">

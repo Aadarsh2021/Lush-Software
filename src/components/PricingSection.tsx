@@ -11,7 +11,7 @@ interface PricingSectionProps {
 
 export function PricingSection({ onSelectPackage }: PricingSectionProps) {
   return (
-    <section id="pricing" className="luxury-section-seam bg-[#1A1714] py-10 sm:py-14">
+    <section id="pricing" className="luxury-section-seam bg-transparent py-10 sm:py-14">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Reveal className="max-w-2xl">
           <p className="inline-flex items-center gap-2 font-['JetBrains_Mono'] text-xs font-semibold uppercase tracking-wider text-[#F2D06B]">

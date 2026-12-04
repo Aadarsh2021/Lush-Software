@@ -67,17 +67,19 @@ export function HomeClient() {
 
       <main id="main-content">
         <Hero />
-        <ProblemsAndWhy />
-        <TechStackSection />
-        <PricingSection onSelectPackage={handleSelectPackage} />
-        <ProcessSection />
-        <FaqSection />
-        <ContactSection
-          selectedService={selectedService}
-          selectedBudget={selectedBudget}
-          onServiceChange={handleServiceChange}
-          onBudgetChange={setSelectedBudget}
-        />
+        <div className="lush-waves-backdrop">
+          <ProblemsAndWhy />
+          <TechStackSection />
+          <PricingSection onSelectPackage={handleSelectPackage} />
+          <ProcessSection />
+          <FaqSection />
+          <ContactSection
+            selectedService={selectedService}
+            selectedBudget={selectedBudget}
+            onServiceChange={handleServiceChange}
+            onBudgetChange={setSelectedBudget}
+          />
+        </div>
       </main>
 
       <Footer />
