@@ -3,27 +3,37 @@ import { getAdminSession } from '../../../../lib/adminAuth';
 import { supabaseRest, type EnquiryRow, type PaymentRow } from '../../../../lib/supabaseServer';
 
 const DEFAULT_PAGE_SIZE = 10;
+const ENQUIRY_STATUSES = new Set(['new', 'contacted', 'closed']);
+const PAYMENT_STATUSES = new Set(['paid', 'pending', 'failed']);
+const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const NO_STORE = { 'Cache-Control': 'no-store' };
 
 export async function GET(request: Request) {
   const session = await getAdminSession();
   if (!session) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401, headers: NO_STORE });
   }
 
   const { searchParams } = new URL(request.url);
-  const pageSize = Math.min(50, Math.max(1, Number(searchParams.get('pageSize') || DEFAULT_PAGE_SIZE)));
-  const enqPage = Math.max(1, Number(searchParams.get('enqPage') || 1));
-  const payPage = Math.max(1, Number(searchParams.get('payPage') || 1));
-  const enqStatus = searchParams.get('enqStatus') || 'all';
-  const payStatus = searchParams.get('payStatus') || 'all';
+  const rawPageSize = Number(searchParams.get('pageSize') || DEFAULT_PAGE_SIZE);
+  const pageSize = Number.isFinite(rawPageSize)
+    ? Math.min(50, Math.max(1, Math.floor(rawPageSize)))
+    : DEFAULT_PAGE_SIZE;
+  const rawEnqPage = Number(searchParams.get('enqPage') || 1);
+  const rawPayPage = Number(searchParams.get('payPage') || 1);
+  const enqPage = Number.isFinite(rawEnqPage) ? Math.max(1, Math.floor(rawEnqPage)) : 1;
+  const payPage = Number.isFinite(rawPayPage) ? Math.max(1, Math.floor(rawPayPage)) : 1;
+
+  const enqStatusParam = searchParams.get('enqStatus') || 'all';
+  const payStatusParam = searchParams.get('payStatus') || 'all';
+  const enqStatus = ENQUIRY_STATUSES.has(enqStatusParam) ? enqStatusParam : 'all';
+  const payStatus = PAYMENT_STATUSES.has(payStatusParam) ? payStatusParam : 'all';
 
   const enqOffset = (enqPage - 1) * pageSize;
   const payOffset = (payPage - 1) * pageSize;
 
-  const enqFilterQuery =
-    enqStatus !== 'all' ? `&status=eq.${encodeURIComponent(enqStatus)}` : '';
-  const payFilterQuery =
-    payStatus !== 'all' ? `&status=eq.${encodeURIComponent(payStatus)}` : '';
+  const enqFilterQuery = enqStatus !== 'all' ? `&status=eq.${enqStatus}` : '';
+  const payFilterQuery = payStatus !== 'all' ? `&status=eq.${payStatus}` : '';
 
   const [enquiriesRes, paymentsRes, totalEnqRes, newEnqRes, payStatsRes] = await Promise.all([
     supabaseRest<EnquiryRow[]>(
@@ -45,7 +55,7 @@ export async function GET(request: Request) {
   if ((enquiriesRes.error || paymentsRes.error) && !tableMissing) {
     return NextResponse.json(
       { error: enquiriesRes.error || paymentsRes.error },
-      { status: 500 }
+      { status: 500, headers: NO_STORE }
     );
   }
 
@@ -70,14 +80,14 @@ export async function GET(request: Request) {
         pendingTotal: pendingRows.reduce((sum, p) => sum + p.amount_inr, 0),
       },
     },
-    { headers: { 'Cache-Control': 'no-store' } }
+    { headers: NO_STORE }
   );
 }
 
 export async function POST(request: Request) {
   const session = await getAdminSession();
   if (!session) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401, headers: NO_STORE });
   }
 
   let body: {
@@ -86,27 +96,27 @@ export async function POST(request: Request) {
     clientPhone?: string;
     projectTitle?: string;
     amountInr?: number;
-    status?: 'paid' | 'pending' | 'failed';
+    status?: string;
     provider?: string;
     referenceId?: string;
   };
   try {
     body = (await request.json()) as typeof body;
   } catch {
-    return NextResponse.json({ error: 'Invalid JSON payload.' }, { status: 400 });
+    return NextResponse.json({ error: 'Invalid JSON payload.' }, { status: 400, headers: NO_STORE });
   }
 
-  const clientName = body.clientName?.trim() || '';
-  const clientEmail = body.clientEmail?.trim() || '';
-  const clientPhone = body.clientPhone?.trim() || '';
-  const projectTitle = body.projectTitle?.trim() || '';
+  const clientName = (body.clientName?.trim() || '').slice(0, 120);
+  const clientEmail = (body.clientEmail?.trim() || '').slice(0, 160);
+  const clientPhone = (body.clientPhone?.trim() || '').slice(0, 30);
+  const projectTitle = (body.projectTitle?.trim() || '').slice(0, 200);
   const amountInr = Number(body.amountInr ?? 0);
-  const status = body.status ?? 'pending';
+  const status = PAYMENT_STATUSES.has(body.status || '') ? body.status! : 'pending';
 
-  if (!clientName || !projectTitle || Number.isNaN(amountInr) || amountInr < 0) {
+  if (!clientName || !projectTitle || !Number.isFinite(amountInr) || amountInr < 0) {
     return NextResponse.json(
       { error: 'Client name, project title, and valid amount are required.' },
-      { status: 400 }
+      { status: 400, headers: NO_STORE }
     );
   }
 
@@ -120,23 +130,26 @@ export async function POST(request: Request) {
       project_title: projectTitle,
       amount_inr: Math.round(amountInr),
       status,
-      provider: body.provider?.trim() || 'Razorpay / UPI',
-      reference_id: body.referenceId?.trim() || null,
+      provider: (body.provider?.trim() || 'Razorpay / UPI').slice(0, 80),
+      reference_id: body.referenceId?.trim().slice(0, 120) || null,
       paid_at: status === 'paid' ? new Date().toISOString() : null,
     },
   });
 
   if (res.error) {
-    return NextResponse.json({ error: res.error }, { status: 500 });
+    return NextResponse.json({ error: res.error }, { status: 500, headers: NO_STORE });
   }
 
-  return NextResponse.json({ ok: true, payment: res.data?.[0] ?? null }, { status: 201 });
+  return NextResponse.json(
+    { ok: true, payment: res.data?.[0] ?? null },
+    { status: 201, headers: NO_STORE }
+  );
 }
 
 export async function PATCH(request: Request) {
   const session = await getAdminSession();
   if (!session) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401, headers: NO_STORE });
   }
 
   let body: {
@@ -148,11 +161,27 @@ export async function PATCH(request: Request) {
   try {
     body = (await request.json()) as typeof body;
   } catch {
-    return NextResponse.json({ error: 'Invalid JSON payload.' }, { status: 400 });
+    return NextResponse.json({ error: 'Invalid JSON payload.' }, { status: 400, headers: NO_STORE });
   }
 
-  if (!body.id || !body.status || (body.type !== 'enquiry' && body.type !== 'payment')) {
-    return NextResponse.json({ error: 'Invalid update parameters.' }, { status: 400 });
+  if (
+    !body.id ||
+    !UUID_PATTERN.test(body.id) ||
+    !body.status ||
+    (body.type !== 'enquiry' && body.type !== 'payment')
+  ) {
+    return NextResponse.json(
+      { error: 'Invalid update parameters.' },
+      { status: 400, headers: NO_STORE }
+    );
+  }
+
+  const validStatus =
+    body.type === 'enquiry'
+      ? ENQUIRY_STATUSES.has(body.status)
+      : PAYMENT_STATUSES.has(body.status);
+  if (!validStatus) {
+    return NextResponse.json({ error: 'Invalid status value.' }, { status: 400, headers: NO_STORE });
   }
 
   const table = body.type === 'enquiry' ? 'enquiries' : 'payments';
@@ -160,48 +189,55 @@ export async function PATCH(request: Request) {
   if (body.type === 'payment') {
     payload.paid_at = body.status === 'paid' ? new Date().toISOString() : null;
     if (body.referenceId !== undefined) {
-      payload.reference_id = body.referenceId.trim() || null;
+      payload.reference_id = body.referenceId.trim().slice(0, 120) || null;
     }
   }
 
-  const res = await supabaseRest<unknown[]>(`${table}?id=eq.${encodeURIComponent(body.id)}`, {
+  const res = await supabaseRest<unknown[]>(`${table}?id=eq.${body.id}`, {
     method: 'PATCH',
     prefer: 'return=representation',
     body: payload,
   });
 
   if (res.error) {
-    return NextResponse.json({ error: res.error }, { status: 500 });
+    return NextResponse.json({ error: res.error }, { status: 500, headers: NO_STORE });
   }
 
-  return NextResponse.json({ ok: true, row: res.data?.[0] ?? null });
+  return NextResponse.json({ ok: true, row: res.data?.[0] ?? null }, { headers: NO_STORE });
 }
 
 export async function DELETE(request: Request) {
   const session = await getAdminSession();
   if (!session) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401, headers: NO_STORE });
   }
 
   let body: { type?: 'enquiry' | 'payment'; id?: string };
   try {
     body = (await request.json()) as typeof body;
   } catch {
-    return NextResponse.json({ error: 'Invalid JSON payload.' }, { status: 400 });
+    return NextResponse.json({ error: 'Invalid JSON payload.' }, { status: 400, headers: NO_STORE });
   }
 
-  if (!body.id || (body.type !== 'enquiry' && body.type !== 'payment')) {
-    return NextResponse.json({ error: 'Invalid delete parameters.' }, { status: 400 });
+  if (
+    !body.id ||
+    !UUID_PATTERN.test(body.id) ||
+    (body.type !== 'enquiry' && body.type !== 'payment')
+  ) {
+    return NextResponse.json(
+      { error: 'Invalid delete parameters.' },
+      { status: 400, headers: NO_STORE }
+    );
   }
 
   const table = body.type === 'enquiry' ? 'enquiries' : 'payments';
-  const res = await supabaseRest<unknown[]>(`${table}?id=eq.${encodeURIComponent(body.id)}`, {
+  const res = await supabaseRest<unknown[]>(`${table}?id=eq.${body.id}`, {
     method: 'DELETE',
   });
 
   if (res.error) {
-    return NextResponse.json({ error: res.error }, { status: 500 });
+    return NextResponse.json({ error: res.error }, { status: 500, headers: NO_STORE });
   }
 
-  return NextResponse.json({ ok: true });
+  return NextResponse.json({ ok: true }, { headers: NO_STORE });
 }

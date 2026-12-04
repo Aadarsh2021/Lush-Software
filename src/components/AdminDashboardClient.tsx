@@ -199,16 +199,21 @@ export function AdminDashboardClient({ adminEmail }: AdminDashboardClientProps) 
   };
 
   const updateEnquiryStatus = async (id: string, status: EnquiryRow['status']) => {
+    setError(null);
     setEnquiries((prev) => prev.map((row) => (row.id === id ? { ...row, status } : row)));
-    await fetch('/api/admin/dashboard', {
+    const res = await fetch('/api/admin/dashboard', {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ type: 'enquiry', id, status }),
     });
+    if (!res.ok) {
+      setError('Failed to update enquiry status.');
+    }
     await loadData();
   };
 
   const updatePaymentStatus = async (id: string, status: PaymentRow['status']) => {
+    setError(null);
     setPayments((prev) =>
       prev.map((row) =>
         row.id === id
@@ -216,37 +221,52 @@ export function AdminDashboardClient({ adminEmail }: AdminDashboardClientProps) 
           : row
       )
     );
-    await fetch('/api/admin/dashboard', {
+    const res = await fetch('/api/admin/dashboard', {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ type: 'payment', id, status }),
     });
+    if (!res.ok) {
+      setError('Failed to update payment status.');
+    }
     await loadData();
   };
 
   const confirmDeleteRecord = async () => {
     if (!deleteTarget) return;
     setDeleting(true);
+    setError(null);
     try {
       const res = await fetch('/api/admin/dashboard', {
         method: 'DELETE',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ type: deleteTarget.type, id: deleteTarget.id }),
       });
-      if (res.ok) {
-        if (deleteTarget.type === 'enquiry' && enquiries.length === 1 && enqPage > 1) {
-          setEnqPage((p) => p - 1);
-        } else if (deleteTarget.type === 'payment' && payments.length === 1 && payPage > 1) {
-          setPayPage((p) => p - 1);
-        } else {
-          await loadData();
-        }
-        setDeleteTarget(null);
+      if (!res.ok) {
+        setError('Failed to delete record.');
+        return;
       }
+      if (deleteTarget.type === 'enquiry' && enquiries.length === 1 && enqPage > 1) {
+        setEnqPage((p) => p - 1);
+      } else if (deleteTarget.type === 'payment' && payments.length === 1 && payPage > 1) {
+        setPayPage((p) => p - 1);
+      } else {
+        await loadData();
+      }
+      setDeleteTarget(null);
     } finally {
       setDeleting(false);
     }
   };
+
+  useEffect(() => {
+    if (!deleteTarget) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && !deleting) setDeleteTarget(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [deleteTarget, deleting]);
 
   const handleAddPayment = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
