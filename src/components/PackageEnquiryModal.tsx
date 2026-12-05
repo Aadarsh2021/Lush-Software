@@ -297,7 +297,7 @@ export function PackageEnquiryModal({
       }}
     >
       <div
-        className="relative w-full max-w-xl rounded-2xl border border-[#3A3128] bg-[#1A1714] p-6 text-[#F7F2EA] shadow-2xl sm:p-7"
+        className="relative w-full max-w-2xl rounded-2xl border border-[#3A3128] bg-[#1A1714] p-6 text-[#F7F2EA] shadow-2xl sm:p-7"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4 border-b border-[#2C2620] pb-4">
