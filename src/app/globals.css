@@ -151,17 +151,16 @@
 
 @media (max-width: 639px) {
   .luxury-hero__image {
-    background-position: right bottom;
-    background-size: 100% auto;
+    background-position: 78% center;
+    background-size: cover;
   }
 
   .luxury-hero__image-wash {
     background: linear-gradient(
       180deg,
-      #050505 0%,
-      rgba(5, 5, 5, 0.92) 48%,
-      rgba(5, 5, 5, 0.58) 76%,
-      rgba(5, 5, 5, 0.16) 100%
+      rgba(5, 5, 5, 0.72) 0%,
+      rgba(5, 5, 5, 0.56) 50%,
+      rgba(5, 5, 5, 0.78) 100%
     );
   }
 }
