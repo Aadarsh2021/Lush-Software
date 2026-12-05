@@ -20,7 +20,11 @@ import {
   SERVICE_OPTIONS,
 } from '../data/lushData';
 
-export function HomeClient() {
+interface HomeClientProps {
+  initialSection?: string;
+}
+
+export function HomeClient({ initialSection }: HomeClientProps = {}) {
   const [selectedService, setSelectedService] = useState<string>(SERVICE_OPTIONS[0]);
   const [selectedBudget, setSelectedBudget] = useState<string>(() =>
     getDefaultBudgetForService(SERVICE_OPTIONS[0])
@@ -40,6 +44,26 @@ export function HomeClient() {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  useEffect(() => {
+    const hashTarget = window.location.hash.replace(/^#/, '');
+    const targetId = initialSection || hashTarget;
+    if (!targetId || targetId === 'top') return;
+
+    const scrollToTarget = () => {
+      const el = document.getElementById(targetId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'auto', block: 'start' });
+      }
+    };
+
+    const raf = window.requestAnimationFrame(scrollToTarget);
+    const timer = window.setTimeout(scrollToTarget, 120);
+    return () => {
+      window.cancelAnimationFrame(raf);
+      window.clearTimeout(timer);
+    };
+  }, [initialSection]);
 
   const handleServiceChange = (serviceOption: string) => {
     setSelectedService(serviceOption);
