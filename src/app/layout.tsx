@@ -64,9 +64,12 @@ export const metadata: Metadata = {
     images: ['/images/lush-hero-editorial.png'],
   },
   icons: {
-    icon: [{ url: '/images/lush-favicon.png?v=2', type: 'image/png' }],
-    shortcut: '/images/lush-favicon.png?v=2',
-    apple: '/images/lush-favicon.png?v=2',
+    icon: [
+      { url: '/favicon.png', type: 'image/png', sizes: '192x192' },
+      { url: '/images/lush-favicon.png?v=2', type: 'image/png' },
+    ],
+    shortcut: [{ url: '/favicon.png', type: 'image/png' }],
+    apple: [{ url: '/favicon.png', type: 'image/png', sizes: '192x192' }],
   },
 };
 
